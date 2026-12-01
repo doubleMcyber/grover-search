@@ -1,0 +1,619 @@
+% v9 appendix B (writer B): lemmas, definitions and full proofs for Sections sec:upper, sec:reset, sec:exact,
+% sec:small and sec:costs, moved verbatim from versions/v8/sections/{upper,exact,costs}.tex.
+
+\section{Proofs for Section~\ref{sec:upper}}\label{app:B-upper}
+
+\subsection{The loop $\mathcal L_m$}\label{app:B-loop}
+
+Notation is that of Section~\ref{sec:upper}, with $N\ge5$. On the marker, for an angle $\eta$,
+\[ \ket{\eta}=\cos\eta\,\ket++\sin\eta\,\ket-,\qquad \ket{\eta^\perp}=-\sin\eta\,\ket++\cos\eta\,\ket-. \]
+These two vectors form an orthonormal basis of $\C^2$, and $\eta=\pi/2$ gives $\ket\eta=\ket-$. We take $K=\C$ in Definition~\ref{def:s-alg}, so $H=\C^N\otimes\C^2$, and $O_x\ket{y,b}=\ket{y,\,b\oplus[y=x]}$ is the bit oracle of that definition.
+
+\begin{lemma}\label{lem:ub-plane}
+For every $x\in[N]$, every angle $\varphi$ and every angle $\eta$:
+\begin{enumerate}
+\item[(i)] $D\ket{w_x(\varphi)}=\ket{w_x(2\theta-\varphi)}$;
+\item[(ii)] $O_x\bigl(\ket{w_x(\varphi)}\otimes\ket-\bigr)=\ket{w_x(-\varphi)}\otimes\ket-$;
+\item[(iii)] $O_x(\ket y\otimes\ket\eta)=\ket y\otimes\ket\eta$ for $y\ne x$, and $O_x(\ket x\otimes\ket\eta)=\ket x\otimes\bigl(\cos2\eta\,\ket\eta-\sin2\eta\,\ket{\eta^\perp}\bigr)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) $\ip s{w_x(\varphi)}=\sin\theta\sin\varphi+\cos\theta\cos\varphi=\cos(\varphi-\theta)$, so $D\ket{w_x(\varphi)}=2\cos(\varphi-\theta)\ket{w_x(\theta)}-\ket{w_x(\varphi)}$. Its coefficient of $\ket x$ is $2\cos(\varphi-\theta)\sin\theta-\sin\varphi=\bigl(\sin\varphi+\sin(2\theta-\varphi)\bigr)-\sin\varphi=\sin(2\theta-\varphi)$, by $2\cos A\sin B=\sin(B+A)+\sin(B-A)$ with $A=\varphi-\theta$, $B=\theta$. Its coefficient of $\ket{r_x}$ is $2\cos(\varphi-\theta)\cos\theta-\cos\varphi=\cos(2\theta-\varphi)$, by $2\cos A\cos B=\cos(A+B)+\cos(A-B)$.
+
+(iii) By Definition~\ref{def:s-alg}, $O_x=I-2\Pi_x$ with $\Pi_x=\ket x\bra x\otimes\ket-\bra-$. For $y\ne x$, $\Pi_x(\ket y\otimes\ket\eta)=0$. For $y=x$, $\Pi_x(\ket x\otimes\ket\eta)=\sin\eta\,\ket x\otimes\ket-$, so $O_x(\ket x\otimes\ket\eta)=\ket x\otimes(\cos\eta\ket+-\sin\eta\ket-)$. In the basis $\ket\eta,\ket{\eta^\perp}$ the vector $\cos\eta\ket+-\sin\eta\ket-$ has coefficients $\cos^2\eta-\sin^2\eta=\cos2\eta$ and $-\sin\eta\cos\eta-\sin\eta\cos\eta=-\sin2\eta$.
+
+(ii) This is (iii) with $\eta=\pi/2$, where $\cos2\eta=-1$ and $\sin2\eta=0$: the marked address changes sign and the others are fixed, which maps $\sin\varphi\ket x+\cos\varphi\ket{r_x}$ to $-\sin\varphi\ket x+\cos\varphi\ket{r_x}$.
+\end{proof}
+
+The parameters are an integer $m\ge1$ (the number of plain Grover iterations) with
+\[ \alpha=(2m+1)\theta<\pi/2, \]
+which is the \emph{loop angle}, and the angle $\eta\in(0,\pi/2)$ defined by
+\[ \cos2\eta=c,\qquad c=-\frac{\tan(\alpha-2\theta)}{\tan\alpha}. \]
+Admissible $m$ exist because $3\theta<\pi/2$ for $N\ge5$. The number $c$ lies in $(-1,1)$: we have $\theta<\alpha<\pi/2$, so $\alpha-2\theta\in(-\theta,\pi/2)$ and $\lvert\alpha-2\theta\rvert<\alpha$ (if $\alpha\ge2\theta$ this is clear, and if $\alpha<2\theta$ it says $2\theta-\alpha<\alpha$, that is $\alpha>\theta$); since $\lvert\tan\rvert$ is increasing in $\lvert\cdot\rvert$ on $(-\pi/2,\pi/2)$, $\lvert\tan(\alpha-2\theta)\rvert<\tan\alpha$. Hence $\eta=\frac12\arccos c\in(0,\pi/2)$. Put
+\[ \lambda=\frac{\cos\alpha}{\cos(\alpha-2\theta)}. \]
+Both cosines are positive since $\lvert\alpha-2\theta\rvert<\alpha<\pi/2$, and $\cos$ is even and decreasing on $[0,\pi/2]$, so $0<\lambda<1$. Let $R$ be the unitary on $\C^2$ with $R\ket-=\ket\eta$ and $R\ket+=\ket{\eta^\perp}$ (it maps one orthonormal basis to another).
+
+\begin{definition}[the loop algorithm $\mathcal L_{m}$]
+Take $K=\C$, $H=\C^N\otimes\C^2$, $\psi_0=\ket s\otimes\ket-$, and the following tree. The initial state, the tree with its output labels and every operator at an operation node are independent of $x$; every query node applies $O_x$ and nothing else.
+\begin{itemize}
+\item Query nodes $q_1,\dots,q_m$, with $q_1$ the root. The child of $q_i$ is an operation node $d_i$ with the single operator $D\otimes I$. The child of $d_i$ is $q_{i+1}$ for $i<m$; the child of $d_m$ is an operation node $\sigma$ with the single operator $I\otimes R$.
+\item The child of $\sigma$ is the query node $\ell_0$. For every $k\ge0$: the child of the query node $\ell_k$ is an operation node $\mu_k$ with the two operators
+\[ A_{\mu_k,0}=I\otimes\ket\eta\bra\eta,\qquad A_{\mu_k,1}=I\otimes\ket{\eta^\perp}\bra{\eta^\perp} \]
+(a measurement of the marker in the basis $\ket\eta,\ket{\eta^\perp}$). The child $\mu_k0$ is an operation node $e_k$ with the single operator $D\otimes I$, whose child is $\ell_{k+1}$. The child $\mu_k1$ is an operation node $a_k$ with the $N$ operators $A_{a_k,y}=\ket y\bra y\otimes I$, $y\in[N]$ (a measurement of the address), and its child $a_ky$ is a halt node $h_{k,y}$ with $\mathrm{out}(h_{k,y})=y$.
+\end{itemize}
+\end{definition}
+
+Every operation node carries either one unitary or a family of orthogonal projectors with sum $I$, so $\sum_jA_{v,j}^*A_{v,j}=I$; every node has finitely many children; and the halt nodes $h_{k,y}$ are the only leaves. The path $\ell_0,\mu_0,e_0,\ell_1,\mu_1,\dots$ is infinite, which Definition~\ref{def:s-alg} allows.
+
+\begin{lemma}[branch vectors]\label{lem:ub-run}
+For every $x\in[N]$, $1\le i\le m$, $k\ge0$ and $y\in[N]$:
+\begin{align*}
+\psi_x(q_i)&=\ket{w_x((2i-1)\theta)}\otimes\ket-,\qquad \psi_x(\sigma)=\ket{w_x(\alpha)}\otimes\ket-,\\
+\psi_x(\ell_k)&=\lambda^k\ket{w_x(\alpha)}\otimes\ket\eta,\\
+\psi_x(h_{k,y})&=-[y=x]\,\lambda^k\sin\alpha\,\sin2\eta\;\ket x\otimes\ket{\eta^\perp}.
+\end{align*}
+Moreover $1-\lambda^2=\sin^2\alpha\,\sin^22\eta$.
+\end{lemma}
+\begin{proof}
+$\psi_x(q_1)=\psi_0=\ket{w_x(\theta)}\otimes\ket-$. If $\psi_x(q_i)=\ket{w_x(\varphi)}\otimes\ket-$, then Lemma~\ref{lem:ub-plane}(ii) gives $\psi_x(d_i)=\ket{w_x(-\varphi)}\otimes\ket-$, and (i) gives $\ket{w_x(2\theta+\varphi)}\otimes\ket-$ at the child of $d_i$. Starting from $\varphi=\theta$, the angle after $i$ iterations is $(2i+1)\theta$, which gives the formulas for $q_i$ and, with $i=m$, for $\sigma$. The operator $I\otimes R$ gives $\psi_x(\ell_0)=\ket{w_x(\alpha)}\otimes\ket\eta$.
+
+Suppose $\psi_x(\ell_k)=\lambda^k\ket{w_x(\alpha)}\otimes\ket\eta$. By Lemma~\ref{lem:ub-plane}(iii), applied to $\sin\alpha\ket x\otimes\ket\eta$ and to $\cos\alpha\ket{r_x}\otimes\ket\eta$ (a combination of $\ket y\otimes\ket\eta$ with $y\ne x$),
+\[ \psi_x(\mu_k)=\lambda^k\Bigl[\bigl(\cos\alpha\ket{r_x}+c\sin\alpha\ket x\bigr)\otimes\ket\eta-\sin\alpha\sin2\eta\,\ket x\otimes\ket{\eta^\perp}\Bigr]. \]
+The operator $A_{\mu_k,1}$ keeps the second term, so $\psi_x(a_k)=-\lambda^k\sin\alpha\sin2\eta\ket x\otimes\ket{\eta^\perp}$, and $\ket y\bra y\otimes I$ gives the formula for $h_{k,y}$. The operator $A_{\mu_k,0}$ keeps the first term. We claim $\cos\alpha\ket{r_x}+c\sin\alpha\ket x=\lambda\ket{w_x(2\theta-\alpha)}$. The $\ket{r_x}$ coefficients agree because $\lambda\cos(2\theta-\alpha)=\cos\alpha$. For the $\ket x$ coefficients, $c\sin\alpha=-\tan(\alpha-2\theta)\cos\alpha$ by the definition of $c$, and $\lambda\sin(2\theta-\alpha)=-\cos\alpha\sin(\alpha-2\theta)/\cos(\alpha-2\theta)=-\cos\alpha\tan(\alpha-2\theta)$. Hence $\psi_x(e_k)=\lambda^{k+1}\ket{w_x(2\theta-\alpha)}\otimes\ket\eta$, and Lemma~\ref{lem:ub-plane}(i) gives $\psi_x(\ell_{k+1})=\lambda^{k+1}\ket{w_x(\alpha)}\otimes\ket\eta$.
+
+Finally $O_x$ is unitary and $A_{\mu_k,0},A_{\mu_k,1}$ are complementary projectors, so $\lambda^{2k}=\norm{\psi_x(\mu_k)}^2=\norm{\psi_x(e_k)}^2+\norm{\psi_x(a_k)}^2=\lambda^{2k+2}+\lambda^{2k}\sin^2\alpha\sin^22\eta$.
+\end{proof}
+
+\begin{lemma}[zero error and exact cost]\label{prop:ub-cost}
+For $N\ge5$ and every admissible $m$, the algorithm $\mathcal L_m$ is zero-error, and for every $x\in[N]$
+\[ T_x=m+\frac1{1-\lambda^2}=m+\frac{\cos^2(\alpha-2\theta)}{\sin2\theta\,\sin(2\alpha-2\theta)}=m+\frac{\cos^2((2m-1)\theta)}{\sin2\theta\,\sin(4m\theta)}. \]
+In particular $T_x$ does not depend on $x$, and $\max_xT_x=T_{\mathrm{avg}}=T_x$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:ub-run}, $p_x(h_{k,y})=0$ for $y\ne x$ and $p_x(h_{k,x})=\lambda^{2k}(1-\lambda^2)$, so $s_x=\sum_{k\ge0}\lambda^{2k}(1-\lambda^2)=1$ because $0<\lambda<1$. The query nodes are $q_1,\dots,q_m$, each with $p_x=1$, and $\ell_k$, $k\ge0$, with $p_x(\ell_k)=\lambda^{2k}$. Hence $T_x=m+\sum_{k\ge0}\lambda^{2k}=m+1/(1-\lambda^2)$. For the second form, $1-\lambda^2=\bigl(\cos^2(\alpha-2\theta)-\cos^2\alpha\bigr)/\cos^2(\alpha-2\theta)$, and $\cos^2B-\cos^2A=\sin(A+B)\sin(A-B)$ (factor the difference of squares and use the sum-to-product formulas) with $A=\alpha$, $B=\alpha-2\theta$ gives $\cos^2(\alpha-2\theta)-\cos^2\alpha=\sin(2\alpha-2\theta)\sin2\theta$. The third form substitutes $\alpha=(2m+1)\theta$. None of these expressions contains $x$.
+\end{proof}
+
+So the number of loop queries is geometric with mean $1/(1-\lambda^2)$, the stopping probability $1-\lambda^2=\sin^2\alpha\sin^22\eta$ being the same in every round. We checked Lemmas~\ref{lem:ub-run} and~\ref{prop:ub-cost} by simulating the algorithm on vectors in $\C^N\otimes\C^2$, for every $x$, at $(N,m)=(16,1),(16,2),(64,3),(64,5),(100,4)$: the simulated $T_x$ and $s_x$ agree with the closed form to $10^{-14}$, and the simulated probability of a wrong output is $0$ to within rounding error. That it is exactly $0$ follows from the formula for $h_{k,y}$ in Lemma~\ref{lem:ub-run}.
+
+\begin{lemma}[upper bound]\label{prop:ub-bound}
+Let $N\ge16$, $m^*=\lfloor\pi/(8\theta)+\frac12\rfloor$, $\alpha=(2m^*+1)\theta$ and $\cos2\eta=-\tan(\alpha-2\theta)/\tan\alpha$. Then $m^*\ge2$, $\alpha<\pi/2$, and the algorithm $\mathcal L_{m^*}$ is zero-error with
+\[ T_x\ \le\ \frac\gam\theta+\frac12+\varepsilon(\theta)\ \le\ \gam\sqrt N+\frac12+\frac5{2\sqrt N}\ \le\ \gam\sqrt N+\frac98\qquad\text{for every }x, \]
+where
+\[ \varepsilon(\theta)=\Bigl(\frac1{2\cos\theta\cos2\theta}-\frac12\Bigr)+\frac\theta4\,\frac{\cos(\pi/4-\theta)}{\sin^3(\pi/4-\theta)}+\frac{\theta\cot(\pi/4-\theta)}{6(1-2\theta^2/3)}. \]
+\end{lemma}
+\begin{proof}
+Let $\theta_{16}=\arcsin(1/4)\approx0.25268$; then $0<\theta\le\theta_{16}$. Put $\varphi=2m^*\theta$. Since $\lvert m^*-\pi/(8\theta)\rvert\le\frac12$, we have $\lvert\varphi-\pi/4\rvert\le\theta$.
+
+\emph{Step 1 (admissibility).} $\pi/(8\theta)\ge\pi/(8\theta_{16})>1.55$, so $m^*\ge2$. Also $\alpha=\varphi+\theta\le\pi/4+2\theta\le\pi/4+0.506<\pi/2$. So Lemma~\ref{prop:ub-cost} applies, and with $(2m^*-1)\theta=\varphi-\theta$ and $4m^*\theta=2\varphi$ it gives
+\[ T_x=m^*+\frac{\cos^2(\varphi-\theta)}{\sin2\theta\,\sin2\varphi}. \]
+
+\emph{Step 2 (splitting).} By $\cos^2B-\cos^2A=\sin(A+B)\sin(A-B)$ with $A=\varphi$, $B=\varphi-\theta$, we have $\cos^2(\varphi-\theta)=\cos^2\varphi+\sin\theta\sin(2\varphi-\theta)$. Using $\sin2\varphi=2\sin\varphi\cos\varphi$ and $\sin2\theta=2\sin\theta\cos\theta$,
+\[ T_x=m^*+\frac{\cot\varphi}{2\sin2\theta}+E,\qquad E=\frac{\sin(2\varphi-\theta)}{2\cos\theta\,\sin2\varphi}. \]
+
+\emph{Step 3 (the term $E$).} We have $\lvert2\varphi-\pi/2\rvert\le2\theta\le\pi/2$, so $\sin2\varphi\ge\cos2\theta>0$; also $\sin(2\varphi-\theta)\le1$. Hence $E\le1/(2\cos\theta\cos2\theta)$.
+
+\emph{Step 4 (the main term).} Let $f(\varphi)=\varphi+\frac12\cot\varphi$ on $(0,\pi/2)$ and $\rho=2\theta/\sin2\theta\ge1$. Since $m^*=\varphi/(2\theta)$,
+\[ m^*+\frac{\cot\varphi}{2\sin2\theta}=\frac{f(\varphi)}{2\theta}+\frac{(\rho-1)\cot\varphi}{4\theta}. \]
+We have $f'(\varphi)=1-1/(2\sin^2\varphi)$, so $f'(\pi/4)=0$ and $f(\pi/4)=\pi/4+1/2=2\gam$, and $f''(\varphi)=\cos\varphi/\sin^3\varphi$, which is positive and decreasing on $(0,\pi/2)$. Taylor's formula with integral remainder, $f(\varphi)=f(\pi/4)+\int_{\pi/4}^{\varphi}(\varphi-t)f''(t)\,dt$, and $f''\le f''(\pi/4-\theta)$ on $[\pi/4-\theta,\pi/4+\theta]$ give
+\[ \frac{f(\varphi)}{2\theta}\le\frac{2\gam}{2\theta}+\frac{\theta^2f''(\pi/4-\theta)}{2\cdot2\theta}=\frac\gam\theta+\frac\theta4\,\frac{\cos(\pi/4-\theta)}{\sin^3(\pi/4-\theta)}. \]
+For the second part put $u=2\theta\in(0,1)$. From $\sin u\ge u-u^3/6>0$ we get $\rho=u/\sin u\le1/(1-u^2/6)$, so $\rho-1\le\frac{u^2/6}{1-u^2/6}=\frac{2\theta^2/3}{1-2\theta^2/3}$. Since $\varphi\ge\pi/4-\theta>0$, $\cot\varphi\le\cot(\pi/4-\theta)$. Hence
+\[ \frac{(\rho-1)\cot\varphi}{4\theta}\le\frac{\theta\cot(\pi/4-\theta)}{6(1-2\theta^2/3)}. \]
+
+\emph{Step 5 (first inequality).} Adding Steps 3 and 4 gives $T_x\le\gam/\theta+\frac12+\varepsilon(\theta)$.
+
+\emph{Step 6 (second inequality).} Since $\theta\ge\sin\theta=1/\sqrt N$, $\gam/\theta\le\gam\sqrt N$. Each of the three terms of $\varepsilon(\theta)/\theta$ is nondecreasing on $(0,\theta_{16}]$. For the second and third this holds because $\cos t/\sin^3t$ and $\cot t$ decrease in $t\in(0,\pi/2)$ and $1/(1-2\theta^2/3)$ increases. For the first, $h(\theta)=1/(\cos\theta\cos2\theta)$ is the product of the two functions $\sec\theta$ and $\sec2\theta$, which are positive, nondecreasing and convex on $[0,\pi/4)$; so $h''=(\sec\theta)''\sec2\theta+2(\sec\theta)'(\sec2\theta)'+\sec\theta(\sec2\theta)''\ge0$, $h$ is convex, and $(h(\theta)-h(0))/(2\theta)$, which is the first term divided by $\theta$, is nondecreasing. Therefore $\varepsilon(\theta)\le\theta\,\varepsilon(\theta_{16})/\theta_{16}$. Also $\theta/\sin\theta$ is nondecreasing on $(0,\pi/2)$ (its derivative has the sign of $\tan\theta-\theta\ge0$), so $\theta\le(\theta_{16}/\sin\theta_{16})\sin\theta=4\theta_{16}/\sqrt N$. Together, $\varepsilon(\theta)\le4\varepsilon(\theta_{16})/\sqrt N$. At $\theta_{16}$ the three terms of $\varepsilon$ are $0.09017$, $0.41539$ and $0.07461$ (to five places), so $\varepsilon(\theta_{16})<0.5802$ and $4\varepsilon(\theta_{16})<2.33<5/2$.
+
+\emph{Step 7.} For $N\ge16$, $\frac5{2\sqrt N}\le\frac58$.
+\end{proof}
+
+The bound is close to the truth for this algorithm: we computed $T_x-\gam\sqrt N-\frac12$ for $\mathcal L_{m^*}$ at every $N$ from $16$ to $200000$ and at the $25$ values $N=c\cdot10^e$ ($c=1,2,5$, $6\le e\le11$), $N=10^{12}$ and $N=2^{e}$ ($e=20,24,\dots,40$), in double precision from the closed form of Lemma~\ref{prop:ub-cost}, and found it positive and at most $0.59/\sqrt N$. The product $\sqrt N\,(T_x-\gam\sqrt N-\frac12)$ is largest at $N=41$ ($0.586$); the difference itself is largest at $N=16$ ($0.139$). For $5\le N\le15$ the algorithm is defined but Lemma~\ref{prop:ub-bound} is not claimed; at $N=4$ no admissible $m$ exists, and one Grover iteration is exact (Section~\ref{sec:s-not}).
+
+\begin{remark}[the gap of the loop]\label{rem:ub-gap}
+For $\mathcal L_{m^*}$, $T_x=\gam\sqrt N+\frac12+O(1/\sqrt N)$, and both forms of the lower bound, $\kappa\gam(1-2/N)$ and $\kappa\gam(1-1/N)$, are $\gam\sqrt N+O(1/\sqrt N)$, so the gap tends to $\frac12$. Indeed, in the proof of Lemma~\ref{prop:ub-bound}, $\lvert\varphi-\pi/4\rvert\le\theta$; since $f'(\pi/4)=0$ and $f''$ is bounded near $\pi/4$, $f(\varphi)=2\gam+O(\theta^2)$, so $f(\varphi)/(2\theta)=\gam/\theta+O(\theta)$; the term $(\rho-1)\cot\varphi/(4\theta)$ is $O(\theta)$ because $\rho-1=O(\theta^2)$; and $E=\frac{\sin2\varphi\cos\theta-\cos2\varphi\sin\theta}{2\cos\theta\sin2\varphi}=\frac12\bigl(1-\tan\theta\cot2\varphi\bigr)=\frac12+O(\theta^2)$, because $\lvert2\varphi-\pi/2\rvert\le2\theta$ gives $\cot2\varphi=O(\theta)$. With $\theta=\arcsin(1/\sqrt N)=1/\sqrt N+O(N^{-3/2})$ this gives the first claim; for the lower bound, $\kappa=2/\arcsin(2/\sqrt N)=\sqrt N+O(1/\sqrt N)$. The reset loop has no term of this kind: by \eqref{eq:rs-angle} its cost is $f(\varphi)/(2\theta)$ minus a nonnegative term, with nothing added.
+\end{remark}
+
+\subsection{The reset loop $\mathcal R_j$}\label{app:B-reset}
+
+\begin{lemma}[equal Gram matrices]\label{lem:rs-iso}
+Let $H$ be a finite-dimensional Hilbert space and $(u_x)_{x\in X}$, $(v_x)_{x\in X}$ two finite families in $H$ with $\ip{u_x}{u_{x'}}=\ip{v_x}{v_{x'}}$ for all $x,x'\in X$. Then there is a unitary $U$ on $H$ with $Uu_x=v_x$ for every $x$.
+\end{lemma}
+\begin{proof}
+Let $S_u$ and $S_v$ be the spans of the two families. For complex numbers $(a_x)$,
+\[ \Bigl\|\sum_xa_xv_x\Bigr\|^2=\sum_{x,x'}\overline{a_x}a_{x'}\ip{v_x}{v_{x'}}=\sum_{x,x'}\overline{a_x}a_{x'}\ip{u_x}{u_{x'}}=\Bigl\|\sum_xa_xu_x\Bigr\|^2. \]
+Define $W:S_u\to S_v$ by $W(\sum_xa_xu_x)=\sum_xa_xv_x$. It is well defined: if $\sum_xa_xu_x=\sum_xb_xu_x$, the display with $a-b$ in place of $a$ gives $\sum_x(a_x-b_x)v_x=0$. It is linear, it maps $S_u$ onto $S_v$, and by the display it preserves norms, so it is an isometry from $S_u$ onto $S_v$; in particular $\dim S_u=\dim S_v$. Hence the orthogonal complements $S_u^\perp$ and $S_v^\perp$ in $H$ have the same finite dimension, and there is a unitary $W':S_u^\perp\to S_v^\perp$ (map an orthonormal basis to an orthonormal basis). Put $U=W$ on $S_u$ and $U=W'$ on $S_u^\perp$. Then $U$ maps the orthogonal decomposition $H=S_u\oplus S_u^\perp$ isometrically onto $H=S_v\oplus S_v^\perp$, so it is unitary, and $Uu_x=Wu_x=v_x$.
+\end{proof}
+
+Throughout this subsection $N\ge2$, $\theta=\arcsin(1/\sqrt N)\in(0,\pi/4]$, and $\ket s$, $D$, $\ket{r_x}$, $\ket{w_x(\varphi)}$, $\ket\pm$ are as in Section~\ref{sec:upper}. Lemma~\ref{lem:ub-plane}(i) and~(ii) hold for every $N\ge2$, with the same proof (it uses only $\ket s=\ket{w_x(\theta)}$ and $O_x=I-2\Pi_x$). We have $\tan\theta=1/\sqrt{N-1}$, since $\sin\theta=1/\sqrt N$ and $\cos\theta=\sqrt{(N-1)/N}$.
+
+\begin{lemma}[Gram matrix of the Grover states]\label{lem:rs-gram}
+For every angle $\varphi$ and all $x\ne x'$ in $[N]$,
+\[ \ip{w_x(\varphi)}{w_{x'}(\varphi)}=c(\varphi):=\frac{2\sin\varphi\cos\varphi}{\sqrt{N-1}}+\cos^2\varphi\,\frac{N-2}{N-1}=\frac{\cos\varphi\,\cos(\varphi-2\theta)}{\cos^2\theta}. \]
+So the Gram matrix of $(\ket{w_x(\varphi)})_{x\in[N]}$ is $(1-c(\varphi))I+c(\varphi)J$, where $J$ is the all-ones matrix.
+\end{lemma}
+\begin{proof}
+Each $\ket{w_x(\varphi)}$ is a unit vector. For $x\ne x'$ we have $\ip x{x'}=0$, $\ip x{r_{x'}}=\ip{r_x}{x'}=1/\sqrt{N-1}$ (the address $x$ occurs in $\ket{r_{x'}}$ with amplitude $1/\sqrt{N-1}$) and $\ip{r_x}{r_{x'}}=(N-2)/(N-1)$ (the $N-2$ addresses other than $x,x'$ are common). Expanding $\sin\varphi\ket x+\cos\varphi\ket{r_x}$ against $\sin\varphi\ket{x'}+\cos\varphi\ket{r_{x'}}$ gives the first form. For the second, $1/\sqrt{N-1}=\tan\theta$ and $(N-2)/(N-1)=1-\tan^2\theta=\cos2\theta/\cos^2\theta$, so
+\[ c(\varphi)=\frac{2\sin\varphi\cos\varphi\sin\theta\cos\theta+\cos^2\varphi\cos2\theta}{\cos^2\theta}=\frac{\cos\varphi\,(\sin\varphi\sin2\theta+\cos\varphi\cos2\theta)}{\cos^2\theta}=\frac{\cos\varphi\cos(\varphi-2\theta)}{\cos^2\theta}.\qedhere \]
+\end{proof}
+
+Put $c_j=c(\varphi_j)$ for integers $j\ge0$; by Lemma~\ref{lem:ub-plane}, $\ket{w_x(\varphi_j)}$ is the address state after $j$ Grover iterations.
+
+\begin{lemma}[the reset probability]\label{lem:rs-p}
+Let $j$ be admissible. Then $c_j>0$, $0\le c_{j+1}<c_j$, $p_j\in(0,1]$ and $c_{j+1}=(1-p_j)c_j$. Moreover $p_j=1$ if and only if $(2j+3)\theta=\pi/2$.
+\end{lemma}
+\begin{proof}
+The angles $(2j-1)\theta$ and $(2j+1)\theta$ lie in $[-\theta,\pi/2-2\theta]\subset(-\pi/2,\pi/2)$, so their cosines are positive, and $(2j+3)\theta\in(0,\pi/2]$, so $\cos((2j+3)\theta)\ge0$. By Lemma~\ref{lem:rs-gram}, $c_j=\cos((2j+1)\theta)\cos((2j-1)\theta)/\cos^2\theta>0$ and $c_{j+1}=\cos((2j+3)\theta)\cos((2j+1)\theta)/\cos^2\theta\ge0$, so
+\[ \frac{c_{j+1}}{c_j}=\frac{\cos((2j+3)\theta)}{\cos((2j-1)\theta)}. \]
+Since $\lvert(2j-1)\theta\rvert<(2j+3)\theta\le\pi/2$ and $\cos$ is even and strictly decreasing on $[0,\pi/2]$, this ratio lies in $[0,1)$. By $\cos A-\cos B=2\sin\frac{A+B}2\sin\frac{B-A}2$ with $A=(2j-1)\theta$, $B=(2j+3)\theta$,
+\[ 1-\frac{c_{j+1}}{c_j}=\frac{\cos((2j-1)\theta)-\cos((2j+3)\theta)}{\cos((2j-1)\theta)}=\frac{2\sin((2j+1)\theta)\sin2\theta}{\cos((2j-1)\theta)}=p_j. \]
+So $p_j\in(0,1]$ and $c_{j+1}=(1-p_j)c_j$. Finally $p_j=1$ if and only if $\cos((2j+3)\theta)=0$, that is $(2j+3)\theta=\pi/2$.
+\end{proof}
+
+For $j=0$ the formula gives $p_0=2\sin2\theta\sin\theta/\cos\theta=4\sin^2\theta=4/N$.
+
+Take $K=\C^2$ with orthonormal basis $\ket0,\ket1$ (the \emph{flag}), so $H=\C^N\otimes\C^2\otimes\C^2$ (address, marker, flag) has dimension $4N$, and $O_x\ket{y,b,f}=\ket{y,\,b\oplus[y=x],\,f}$ is the bit oracle of Definition~\ref{def:s-alg}. Here and below $\ket a\ket b\ket f$ means $\ket a\otimes\ket b\otimes\ket f$. Since $O_x=I-2\ket x\bra x\otimes\ket-\bra-\otimes I_K$ acts as the identity on the flag, tensoring Lemma~\ref{lem:ub-plane}(i) and~(ii) with a flag vector $\ket f$ gives, for every angle $\varphi$,
+\begin{equation}\label{eq:rs-plane}
+(D\otimes I\otimes I)\bigl(\ket{w_x(\varphi)}\ket-\ket f\bigr)=\ket{w_x(2\theta-\varphi)}\ket-\ket f,\qquad O_x\bigl(\ket{w_x(\varphi)}\ket-\ket f\bigr)=\ket{w_x(-\varphi)}\ket-\ket f,
+\end{equation}
+for every unit vector $\ket f$ of the flag.
+
+Fix $N\ge4$ and an admissible $j$, and write $p=p_j$. For $x\in[N]$ let
+\[ u_x=\ket{w_x(\varphi_{j+1})}\ket-\ket0,\qquad v_x=\sqrt p\,\ket x\ket-\ket1+\sqrt{1-p}\,\ket{w_x(\varphi_j)}\ket-\ket0. \]
+By Lemma~\ref{lem:rs-gram}, $\ip{u_x}{u_{x'}}=1$ for $x=x'$ and $c_{j+1}$ for $x\ne x'$. The two summands of $v_x$ are orthogonal (different flags), so $\ip{v_x}{v_{x'}}=p\,\ip x{x'}+(1-p)\ip{w_x(\varphi_j)}{w_{x'}(\varphi_j)}$, which is $p+(1-p)=1$ for $x=x'$ and $(1-p)c_j=c_{j+1}$ for $x\ne x'$ (Lemma~\ref{lem:rs-p}). In matrix form, $G_{j+1}=pI+(1-p)G_j$ for the Gram matrices $G_j$ of $(\ket{w_x(\varphi_j)})_x$. By Lemma~\ref{lem:rs-iso} there is a unitary $U_j$ on $H$ with
+\[ U_ju_x=v_x\qquad\text{for every }x\in[N]. \]
+$U_j$ depends on $N$ and $j$ only, not on the marked item: it is chosen once, from the two families indexed by all $x\in[N]$.
+
+\begin{definition}[the reset loop $\mathcal R_j$]
+Take $K=\C^2$, $H=\C^N\otimes\C^2\otimes\C^2$, $\psi_0=\ket s\ket-\ket0$, and the following tree. The initial state, the tree with its output labels and every operator at an operation node are independent of $x$; every query node applies $O_x$ and nothing else.
+\begin{itemize}
+\item Query nodes $q_1,\dots,q_{j+1}$, with $q_1$ the root. The child of $q_i$ is an operation node $d_i$ with the single operator $D\otimes I\otimes I$. The child of $d_i$ is $q_{i+1}$ for $i\le j$; the child of $d_{j+1}$ is the operation node $\upsilon_0$.
+\item For every $k\ge0$: the operation node $\upsilon_k$ has the single operator $U_j$, and its child is an operation node $\mu_k$ with the two operators
+\[ A_{\mu_k,0}=I\otimes I\otimes\ket0\bra0,\qquad A_{\mu_k,1}=I\otimes I\otimes\ket1\bra1 \]
+(a measurement of the flag). The child $\mu_k1$ is an operation node $a_k$ with the $N$ operators $A_{a_k,y}=\ket y\bra y\otimes I\otimes I$, $y\in[N]$ (a measurement of the address), and its child $a_ky$ is a halt node $h_{k,y}$ with $\mathrm{out}(h_{k,y})=y$. The child $\mu_k0$ is a query node $\ell_k$, whose child is an operation node $e_k$ with the single operator $D\otimes I\otimes I$, whose child is $\upsilon_{k+1}$.
+\end{itemize}
+\end{definition}
+
+As for $\mathcal L_m$, every operation node carries one unitary or a family of orthogonal projectors with sum $I$, every node has finitely many children, the halt nodes $h_{k,y}$ are the only leaves, and the path $\upsilon_0$, $\mu_0$, $\ell_0$, $e_0$, $\upsilon_1$, \dots\ is infinite; so $\mathcal R_j$ is an adaptive query algorithm.
+
+\begin{lemma}[branch vectors]\label{lem:rs-run}
+Let $N\ge4$, $j$ admissible and $p=p_j$, with the convention $0^0=1$. For every $x\in[N]$, $1\le i\le j+1$, $k\ge0$ and $y\in[N]$:
+\begin{align*}
+\psi_x(q_i)&=\ket{w_x((2i-1)\theta)}\ket-\ket0,\qquad \psi_x(\upsilon_k)=(1-p)^{k/2}\,u_x,\qquad \psi_x(\mu_k)=(1-p)^{k/2}\,v_x,\\
+\psi_x(\ell_k)&=(1-p)^{(k+1)/2}\ket{w_x(\varphi_j)}\ket-\ket0,\qquad \psi_x(h_{k,y})=[y=x]\,(1-p)^{k/2}\sqrt p\;\ket x\ket-\ket1.
+\end{align*}
+\end{lemma}
+\begin{proof}
+$\psi_x(q_1)=\psi_0=\ket{w_x(\theta)}\ket-\ket0$. If $\psi_x(q_i)=\ket{w_x(\varphi)}\ket-\ket0$, then \eqref{eq:rs-plane} gives $\ket{w_x(-\varphi)}\ket-\ket0$ at $d_i$ and $\ket{w_x(\varphi+2\theta)}\ket-\ket0$ at the child of $d_i$. Starting from $\varphi=\theta$, the angle after $i$ iterations is $(2i+1)\theta$; this gives the formula for $q_i$ and, with $i=j+1$, $\psi_x(\upsilon_0)=\ket{w_x(\varphi_{j+1})}\ket-\ket0=u_x$.
+
+Suppose $\psi_x(\upsilon_k)=(1-p)^{k/2}u_x$. Then $\psi_x(\mu_k)=(1-p)^{k/2}U_ju_x=(1-p)^{k/2}v_x$. The projector $A_{\mu_k,1}$ keeps the summand of $v_x$ with flag $1$, so $\psi_x(a_k)=(1-p)^{k/2}\sqrt p\ket x\ket-\ket1$, and $\ket y\bra y\otimes I\otimes I$ gives the formula for $h_{k,y}$. The projector $A_{\mu_k,0}$ keeps the other summand, so $\psi_x(\ell_k)=(1-p)^{(k+1)/2}\ket{w_x(\varphi_j)}\ket-\ket0$. By \eqref{eq:rs-plane} the query gives $(1-p)^{(k+1)/2}\ket{w_x(-\varphi_j)}\ket-\ket0$ at $e_k$, and $D\otimes I\otimes I$ gives $(1-p)^{(k+1)/2}\ket{w_x(\varphi_j+2\theta)}\ket-\ket0=(1-p)^{(k+1)/2}u_x$ at $\upsilon_{k+1}$, since $\varphi_j+2\theta=\varphi_{j+1}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rs-cost}]
+By Lemma~\ref{lem:rs-run}, $p_x(h_{k,y})=0$ for $y\ne x$ and $p_x(h_{k,x})=p(1-p)^k$, so $s_x=\sum_{k\ge0}p(1-p)^k=1$ because $0<p\le1$ (if $p=1$ only $k=0$ contributes). The query nodes are $q_1,\dots,q_{j+1}$, each with $p_x=1$, and $\ell_k$, $k\ge0$, with $p_x(\ell_k)=(1-p)^{k+1}$. Hence $T_x=j+1+\sum_{k\ge0}(1-p)^{k+1}=j+1+(1-p)/p=j+1/p$. The second form is the definition of $p_j$. For the third, $\cos(\varphi_j-2\theta)=\cos\varphi_j\cos2\theta+\sin\varphi_j\sin2\theta$, and dividing by $2\sin2\theta\sin\varphi_j>0$ gives $\frac12\cot2\theta\cot\varphi_j+\frac12$. None of these expressions contains $x$.
+\end{proof}
+
+We checked Lemma~\ref{lem:rs-gram}, the identity $G_{j+1}=p_jI+(1-p_j)G_j$ and Theorem~\ref{thm:rs-cost} on explicit matrices at $N=4,5,16,64$ for every admissible $j$ (the ancillary script \texttt{anc/reset\_check.py}, part (A)): we built $U_j$ as in the proof of Lemma~\ref{lem:rs-iso} and simulated $\mathcal R_j$ on vectors in $H$ for every $x$. The Gram identities hold to $6\times10^{-15}$, $U_j$ is unitary to $6\times10^{-15}$, the simulated $T_x$ agree with the closed form to $2\times10^{-12}$, $\lvert1-s_x\rvert\le10^{-13}$, and the simulated probability of a wrong output is below $10^{-28}$. That it is exactly $0$ follows from the formula for $h_{k,y}$ in Lemma~\ref{lem:rs-run}.
+
+\begin{remark}[other $j$]\label{rem:rs-other}
+The proofs of Lemma~\ref{lem:rs-run} and Theorem~\ref{thm:rs-cost} use admissibility only through $c_{j+1}=(1-p)c_j$ with $p\in(0,1]$. So $\mathcal R_j$ is defined, zero-error and of cost $j+1/p$ whenever $j\ge0$ and some $p\in(0,1]$ satisfies $c_{j+1}=(1-p)c_j$. This is used only for small $N$ below.
+\end{remark}
+
+\begin{lemma}[upper bound]\label{lem:rs-bound}
+Let $N\ge16$ and $j^*=\lfloor\pi/(8\theta)\rfloor$. Then $j^*\ge1$, $j^*$ is admissible, and
+\[ T(\mathcal R_{j^*})\ \le\ \frac\gam\theta+\theta B(\theta)\ \le\ \gam\sqrt N+\frac{\Psi(N)}{\sqrt N}, \]
+where
+\[ B(t)=\frac{\cos(\pi/4-t)}{4\sin^3(\pi/4-t)}-\frac{\cot(\pi/4+t)}3,\qquad \Psi(N)=\sqrt{\frac N{N-1}}\;B\Bigl(\frac1{\sqrt{N-1}}\Bigr)-\frac\gam{6+1/N}. \]
+$\Psi$ is nonincreasing on $N\ge16$, $\Psi(16)<1.446$ and $\Psi(10^4)<0.0867$.
+\end{lemma}
+\begin{proof}
+Let $\theta_{16}=\arcsin(1/4)$; then $0<\theta\le\theta_{16}<0.2527<\pi/12$ (we have $\theta_{16}=0.252680\ldots$ and $\pi/12=0.261799\ldots$).
+
+\emph{Step 1 (admissibility).} $\pi/(8\theta)\ge\pi/(8\theta_{16})>1.55$, so $j^*\ge1$. From $\pi/(8\theta)-1<j^*\le\pi/(8\theta)$ we get $\pi/4-2\theta<2j^*\theta\le\pi/4$, so $\varphi:=\varphi_{j^*}=2j^*\theta+\theta$ satisfies $\lvert\varphi-\pi/4\rvert\le\theta$. Then $(2j^*+3)\theta=\varphi+2\theta\le\pi/4+3\theta<\pi/2$, so $j^*$ is admissible, and \eqref{eq:rs-angle} holds.
+
+\emph{Step 2 (the term $f$).} As in Step~4 of the proof of Lemma~\ref{prop:ub-bound}, Taylor's formula $f(\varphi)=f(\pi/4)+\int_{\pi/4}^{\varphi}(\varphi-t)f''(t)\,dt$ and $f''\le f''(\pi/4-\theta)$ on $[\pi/4-\theta,\pi/4+\theta]$ give $f(\varphi)\le2\gam+\frac{\theta^2}2f''(\pi/4-\theta)$.
+
+\emph{Step 3 (the factor $a$).} Let $k(u)=(1-u^2/3)\sin u-u\cos u$. Then $k(0)=0$ and $k'(u)=\frac u3(\sin u-u\cos u)\ge0$ on $[0,\pi/2)$, because $\tan u\ge u$ there. So $k\ge0$, that is $u\cot u\le1-u^2/3$ for $0<u<\pi/2$. With $u=2\theta<\pi/2$ this gives $1-a\ge\frac43\theta^2$. Also $0<\varphi\le\pi/4+\theta<\pi/2$ and $\cot$ is decreasing, so $\cot\varphi\ge\cot(\pi/4+\theta)>0$. Hence $\frac{1-a}2\cot\varphi\ge\frac23\theta^2\cot(\pi/4+\theta)$.
+
+\emph{Step 4 (first inequality).} Inserting Steps 2 and 3 into \eqref{eq:rs-angle},
+\[ T(\mathcal R_{j^*})\le\frac{2\gam+\frac{\theta^2}2f''(\pi/4-\theta)-\frac23\theta^2\cot(\pi/4+\theta)}{2\theta}=\frac\gam\theta+\theta B(\theta). \]
+
+\emph{Step 5 (second inequality).} $B$ is increasing on $[0,\pi/4)$, because $f''(\pi/4-t)$ increases and $\cot(\pi/4+t)$ decreases in $t$; and $B(0)=\frac24-\frac13=\frac16>0$, since $f''(\pi/4)=2$. Put $s=1/\sqrt N$. On the one hand $\theta\le\tan\theta=1/\sqrt{N-1}<\pi/4$, so $\theta B(\theta)\le B(1/\sqrt{N-1})/\sqrt{N-1}=\sqrt{N/(N-1)}\,B(1/\sqrt{N-1})/\sqrt N$. On the other hand $\theta=\arcsin s\ge s+s^3/6$: the function $\arcsin s-s-s^3/6$ vanishes at $0$ and has derivative $(1-s^2)^{-1/2}-1-s^2/2\ge0$, because for $0\le y<1$ we have $\sqrt{1-y}\le1-y/2$ (square both sides) and $(1-y/2)(1+y/2)\le1$, so $(1-y)^{-1/2}\ge(1-y/2)^{-1}\ge1+y/2$. Hence
+\[ \frac\gam\theta\le\frac{\gam\sqrt N}{1+1/(6N)}=\gam\sqrt N-\frac{\gam\sqrt N}{6N+1}=\gam\sqrt N-\frac{\gam}{(6+1/N)\sqrt N}. \]
+Adding the two bounds gives $T(\mathcal R_{j^*})\le\gam\sqrt N+\Psi(N)/\sqrt N$.
+
+\emph{Step 6 ($\Psi$).} As $N$ increases, $\sqrt{N/(N-1)}$ decreases, $B(1/\sqrt{N-1})$ decreases and stays positive, and $\gam/(6+1/N)$ increases; so $\Psi$ is nonincreasing. The values $\Psi(16)\in[1.4457430,1.4457431]$ and $\Psi(10^4)\in[0.08667475,0.08667476]$ were evaluated in interval arithmetic (\texttt{mpmath.iv}, 40 significant digits; part (C) of the script).
+\end{proof}
+
+As $N\to\infty$, $\Psi(N)\to\frac16-\frac\gam6=\frac{1-\gam}6\approx0.05955$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:rs-main}]
+Lemma~\ref{lem:rs-bound} gives $T(\mathcal R_{j^*})\le\gam\sqrt N+\Psi(16)/\sqrt N<\gam\sqrt N+1.446/\sqrt N$ for $N\ge16$, which is the first bound, and $T(\mathcal R_{j^*})\le\gam\sqrt N+\Psi(10^4)/\sqrt N<\gam\sqrt N+0.0867/\sqrt N$ for $N\ge10^4$.
+
+For $16\le N<10^4$ (finitely many $N$) the inequality was verified by computation in interval arithmetic (\texttt{mpmath.iv}, 40 significant digits; part (B) of the script), as follows. Since $\cos\theta+i\sin\theta=(\sqrt{N-1}+i)/\sqrt N$, we have $\cot((2j+1)\theta)=\mathrm{Re}\,z^{2j+1}/\mathrm{Im}\,z^{2j+1}$ with $z=\sqrt{N-1}+i$, and $\cot2\theta=\cos2\theta/\sin2\theta=(N-2)/(2\sqrt{N-1})$. The script computes $\mathrm{Re}\,z^{2j+1}$ and $\mathrm{Im}\,z^{2j+1}$ exactly, as $a+b\sqrt{N-1}$ with integers $a,b$, evaluates the third form of Theorem~\ref{thm:rs-cost} and $\gam\sqrt N+\frac1{10\sqrt N}$ as intervals, and certifies that the upper end of their difference is negative. It certifies admissibility of $j$ through the equivalent condition $1/N\le\sin^2(\pi/(4j+6))$, which says $\sin\theta\le\sin(\pi/(4j+6))$ for two angles in $(0,\pi/2]$. For every one of the $9984$ values of $N$ the candidate $j=j^*$ (computed in $60$-digit arithmetic) passed both checks, so the second bound holds with $j=j^*$. The least margin $\gam\sqrt N+\frac1{10\sqrt N}-T(\mathcal R_{j^*})$ over this range is $4.19\times10^{-4}$ (at $N=9364$). At the $102$ values of $N$ divisible by $97$, where the script records it, the interval for $T(\mathcal R_{j^*})$ has width below $10^{-38}$ and lies within $10^{-38}$ of the $60$-digit value of the closed form; the certificate does not depend on this.
+\end{proof}
+
+\paragraph{Further computations.} Over $16\le N<10^4$ the largest value of $\sqrt N\,(T(\mathcal R_{j^*})-\gam\sqrt N)$ is $0.05952$ (at $N=6232$), close to the limit $(1-\gam)/6$ of $\Psi$ (we do not prove that this limit is the $\limsup$ of $\sqrt N\,(T(\mathcal R_{j^*})-\gam\sqrt N)$); over $16\le N\le2000$ the largest value is $0.05917$ (at $N=785$). It is negative at many $N$, for example at every $N$ from $11$ to $25$ (part (D)). By \eqref{eq:rs-angle}, $T(\mathcal R_j)$ is a convex function of $\varphi\in(0,\pi/2)$ (its second derivative is $a\cos\varphi/(2\theta\sin^3\varphi)>0$, and $a>0$ since $2\theta<\pi/2$), so it suffices to compare neighbouring $j$ to find the least $T(\mathcal R_j)$ in the table of Section~\ref{sec:reset}, which is what the script does for large $N$. At every $N$ from $4$ to $2000$ the least $T(\mathcal R_j)$ is at least the sharper zero-error bound $\kappa\gam(1-1/N)$ of Corollary~\ref{cor:s-sharp}, as it must be. On a sample of $35$ values of $N$ between $2^{11}$ and $2^{30}$ (powers of two, $10^e$, $3\cdot10^e$ and three others; computed with $60$-digit arithmetic; the four sample values below $10^4$ are also in the interval check of Theorem~\ref{thm:rs-main}, and the others are covered by Lemma~\ref{lem:rs-bound}; part (D$'$) of the script) the least $T(\mathcal R_j)$ satisfies the bound of Theorem~\ref{thm:rs-main}, with $\sqrt N\,(T-\gam\sqrt N)\le0.0415$; at $N=2^{30}$ the gap to $\kappa\gam(1-2/N)$ is $5.2\times10^{-5}$.
+
+\paragraph{Small $N$.} For $N=4$, $\theta=\pi/6$ and $j=0$ is the only admissible $j$, with $(2\cdot0+3)\theta=\pi/2$; so $p_0=4/N=1$ and $T(\mathcal R_0)=1$, which is the least possible cost by Lemma~\ref{lem:s-one}. Here $\mathcal R_0$ is one Grover iteration, then $U_0$, which maps $\ket{w_x(\pi/2)}\ket-\ket0=\ket x\ket-\ket0$ to $\ket x\ket-\ket1$, a flag measurement with outcome $1$ with certainty, and a measurement of the address; this is the one-query algorithm of Section~\ref{sec:s-not} with a flag added. For $5\le N\le10$ only $j=0$ is admissible ($5\theta>\pi/2$), and $T(\mathcal R_0)=N/4$. For $N=5,6$ this is $1.25$ and $1.5$, below $\gam\sqrt N$. For $N=7,8,9,10$ it exceeds $\gam\sqrt N+\frac1{10\sqrt N}$ (for example $2.5$ against $2.064$ at $N=10$), and the bound of Theorem~\ref{thm:rs-main} fails for every $\mathcal R_j$ at these four $N$: in the extended sense of Remark~\ref{rem:rs-other}, $j=1$ is not available because $3\theta<\pi/2<5\theta$ gives $c_2<0<c_1$, and every $j\ge2$ costs at least $j+1\ge3$. For $11\le N\le15$ the best is $j=1$, below $\gam\sqrt N$ (computed with $60$-digit arithmetic, part (D), not in interval arithmetic). For $5\le N\le15$ the best $\mathcal R_j$ costs less than the best $\mathcal L_m$ (part (D)); at $N=4$ no $\mathcal L_m$ is defined.
+
+For $N=2,3$ no $j$ is admissible, since $3\theta>\pi/2$. At $N=2$, $\theta=\pi/4$ and Lemma~\ref{lem:rs-gram} gives $c_j=2\cos((2j+1)\pi/4)\cos((2j-1)\pi/4)=\cos(j\pi)=(-1)^j$, so $c_{j+1}=-c_j$ and no $j$ satisfies the condition of Remark~\ref{rem:rs-other}; $\mathcal R_j$ is not defined. At $N=3$ the condition of Remark~\ref{rem:rs-other} holds for some larger $j$; the smallest such $j\le199$ is $j=15$, with cost $16.25$ (computed, part (E)), far above the least cost $1$ of Section~\ref{sec:s-not}. At $N=4$ the condition also holds for every non-admissible $j\equiv0$ or $1\pmod3$, since then $c_{j+1}=0$ and $p=1$ satisfies it (for $j\equiv1$ also $c_j=0$, and $p=1$ is the cheapest choice), at cost $j+1\ge2$.
+
+\subsection{The least expected cost}\label{app:B-exact}
+
+Notation is that of Section~\ref{sec:exact}. The function $E$ satisfies, for every $t$,
+\begin{equation}\label{eq:ex-E}
+E(t)-E(t+2\theta)=\frac{\cos2t-\cos(2t+4\theta)}{2\sin2\theta}=\sin(2t+2\theta),\qquad E'(t)=-\frac{\sin2t}{\sin2\theta}.
+\end{equation}
+\begin{proof}[Proof of Corollary~\ref{cor:ex-exp}]
+By definition $m=\frac\pi{8\theta}-\frac12+\varepsilon$, so $4m\theta=\frac\pi2-2\theta(1-2\varepsilon)$ and $\cos(4m\theta)=\sin(2\theta(1-2\varepsilon))$; inserting this into \eqref{eq:ex-L} gives the first formula. For the expansion put $u=2\theta\in(0,\pi/4)$ and $\delta=1-2\varepsilon\in(-1,1]$. Taylor's theorem gives $\frac12\cot u=\frac1{2u}-\frac u6+O(u^3)$ and $\frac{\sin(\delta u)}{\sin u}=\delta\bigl(1-\frac{\delta^2u^2}6\bigr)\bigl(1+\frac{u^2}6\bigr)+O(u^4)=\delta+\frac{u^2}6\delta(1-\delta^2)+O(u^4)$, with constants independent of $\delta\in[-1,1]$. Since $\delta(1-\delta^2)=4\varepsilon(1-\varepsilon)(1-2\varepsilon)$, adding up gives
+\[ T^*_{\mathrm{avg}}=\frac\pi{8\theta}+\frac1{4\theta}-\frac\theta3+\frac43\theta^2\varepsilon(1-\varepsilon)(1-2\varepsilon)+O(\theta^3)=\frac\gam\theta-\frac\theta3+\frac43\theta^2\varepsilon(1-\varepsilon)(1-2\varepsilon)+O(\theta^3). \]
+Finally $\theta=\arcsin(1/\sqrt N)=N^{-1/2}+\frac16N^{-3/2}+O(N^{-5/2})$, so $\gam/\theta=\gam\sqrt N-\frac\gam6N^{-1/2}+O(N^{-3/2})$, $\theta/3=\frac13N^{-1/2}+O(N^{-3/2})$ and $\theta^2=N^{-1}+O(N^{-2})$; and $-\frac\gam6-\frac13=-\frac\pi{48}-\frac1{24}-\frac13=-\frac\pi{48}-\frac38$. The maximum of $\lvert\varepsilon(1-\varepsilon)(1-2\varepsilon)\rvert$ on $[0,1]$ is attained at $\varepsilon=\frac12\mp\frac1{2\sqrt3}$ and equals $\frac1{6\sqrt3}$.
+\end{proof}
+
+The first formula agrees with \eqref{eq:ex-L} to $10^{-40}$ at $N=7,16,10^3,10^6,10^{10}$, and $(T^*_{\mathrm{avg}}-\text{expansion})\,N^{3/2}$ lies in $[-0.204,-0.161]$ for every integer $16\le N\le10^4$ and equals $-0.1748$ to four digits for $10^{8}\le N\le10^{16}$ (computed at 80 digits). A two-term least-squares fit of the computed values against $a/\sqrt N+b/N^{3/2}$ gives $a=-0.4418\pm0.0027$ (spread over fit ranges); the fit is blurred by the oscillating $1/N$ term and is not needed, since the coefficient is exact.
+
+\paragraph{The upper bound: a loop at the angle $\pi/4$.} Let $c(\varphi)=\cos\varphi\cos(\varphi-2\theta)/\cos^2\theta$ be the off-diagonal Gram entry of the Grover states (Lemma~\ref{lem:rs-gram}). Since $c(\varphi)=(\cos^2(\varphi-\theta)-\sin^2\theta)/\cos^2\theta$, $c$ is strictly decreasing on $[\theta,\pi/2]$, positive on $[\theta,\pi/2)$, and $c(\pi/2)=0$.
+
+Fix $N\ge7$. Then $\sin^2\theta=1/N<\sin^2(\pi/8)=(2-\sqrt2)/4$, so $\theta<\pi/8$ and $\frac\pi4+2\theta<\frac\pi2$. Also $m\ge1$, and $\varphi_m=(2m+1)\theta$ satisfies $\frac\pi4\le\varphi_m<\frac\pi4+2\theta$ by the choice of $m$. Put
+\[ c_e=c(\varphi_m),\quad c_4=c(\pi/4),\quad c_\ell=c(\pi/4+2\theta),\qquad p_e=1-\frac{c_e}{c_4},\quad p=1-\frac{c_\ell}{c_4}. \]
+\begin{lemma}[the two probabilities]\label{lem:ex-p}
+For $N\ge7$: $c_4\ge c_e>c_\ell>0$, $p_e\in[0,1)$, $p\in(0,1)$, and $c_4-c_\ell=2\tan\theta$.
+\end{lemma}
+\begin{proof}
+The angles $\pi/4\le\varphi_m<\pi/4+2\theta<\pi/2$ lie in $[\theta,\pi/2)$, where $c$ is positive and strictly decreasing; this gives the chain and the ranges of $p_e,p$. By $\cos^2A-\cos^2B=\sin(A+B)\sin(B-A)$ with $A=\pi/4-\theta$, $B=\pi/4+\theta$, $c_4-c_\ell=\sin(\pi/2)\sin2\theta/\cos^2\theta=2\tan\theta$.
+\end{proof}
+
+Take $K=\C^2$ (the flag), $H=\C^N\otimes\C^2\otimes\C^2$, and $\ket s$, $D$, $\ket{w_x(\varphi)}$ as in Section~\ref{sec:reset}, so that \eqref{eq:rs-plane} holds. For $x\in[N]$ let
+\begin{align*}
+u^e_x&=\ket{w_x(\varphi_m)}\ket-\ket0, & v^e_x&=\sqrt{p_e}\,\ket x\ket-\ket1+\sqrt{1-p_e}\,\ket{w_x(\pi/4)}\ket-\ket0,\\
+u^\ell_x&=\ket{w_x(\pi/4+2\theta)}\ket-\ket0, & v^\ell_x&=\sqrt p\,\ket x\ket-\ket1+\sqrt{1-p}\,\ket{w_x(\pi/4)}\ket-\ket0.
+\end{align*}
+By Lemma~\ref{lem:rs-gram} all four families consist of unit vectors, and for $x\ne x'$: $\ip{u^e_x}{u^e_{x'}}=c_e=(1-p_e)c_4=\ip{v^e_x}{v^e_{x'}}$ and $\ip{u^\ell_x}{u^\ell_{x'}}=c_\ell=(1-p)c_4=\ip{v^\ell_x}{v^\ell_{x'}}$ (the two summands of $v_x$ have different flags). By Lemma~\ref{lem:rs-iso} there are unitaries $U_e,U_\ell$ on $H$, depending on $N$ only, with $U_eu^e_x=v^e_x$ and $U_\ell u^\ell_x=v^\ell_x$ for every $x$.
+
+\begin{definition}[the $\pi/4$ loop $\mathcal P_N$]\label{def:ex-alg}
+Let $N\ge7$, $\psi_0=\ket s\ket-\ket0$, and take the following tree.
+\begin{itemize}
+\item Query nodes $q_1,\dots,q_m$, with $q_1$ the root; the child of $q_i$ is an operation node $d_i$ with the single operator $D\otimes I\otimes I$; the child of $d_i$ is $q_{i+1}$ for $i<m$, and the child of $d_m$ is the operation node $\upsilon_0$ with the single operator $U_e$.
+\item For $k\ge1$, $\upsilon_k$ is an operation node with the single operator $U_\ell$.
+\item For $k\ge0$: the child of $\upsilon_k$ is an operation node $\mu_k$ with the two operators $I\otimes I\otimes\ket0\bra0$ and $I\otimes I\otimes\ket1\bra1$. The child $\mu_k1$ is an operation node $a_k$ with the operators $\ket y\bra y\otimes I\otimes I$, $y\in[N]$, whose children are halt nodes $h_{k,y}$ with $\mathrm{out}(h_{k,y})=y$. The child $\mu_k0$ is a query node $\ell_k$, whose child is an operation node $e_k$ with the single operator $D\otimes I\otimes I$, whose child is $\upsilon_{k+1}$.
+\end{itemize}
+\end{definition}
+
+As for $\mathcal R_j$, every operation node carries a unitary or a family of orthogonal projectors with sum $I$, the tree and operators do not depend on $x$, and the infinite path is allowed; so $\mathcal P_N$ is an adaptive query algorithm. In words: $m$ Grover iterations, an entry measurement that halts with probability $p_e$ and otherwise leaves the Grover state at the angle $\pi/4$, and then rounds of one Grover iteration (to the angle $\pi/4+2\theta$) and one measurement that halts with probability $p$ and otherwise returns the state to the angle $\pi/4$.
+
+\begin{lemma}[branch vectors]\label{lem:ex-run}
+For every $x$, $1\le i\le m$, $k\ge0$ and $y$, with $\lambda_k=\sqrt{1-p_e}\,(1-p)^{k/2}$:
+\begin{align*}
+\psi_x(q_i)&=\ket{w_x((2i-1)\theta)}\ket-\ket0, & \psi_x(\upsilon_0)&=u^e_x, & \psi_x(\mu_0)&=v^e_x,\\
+\psi_x(\ell_k)&=\lambda_k\ket{w_x(\pi/4)}\ket-\ket0, & \psi_x(\upsilon_{k+1})&=\lambda_ku^\ell_x, & \psi_x(\mu_{k+1})&=\lambda_kv^\ell_x,\\
+\psi_x(h_{0,y})&=[y=x]\sqrt{p_e}\,\ket x\ket-\ket1, & \psi_x(h_{k+1,y})&=[y=x]\,\lambda_k\sqrt p\,\ket x\ket-\ket1.
+\end{align*}
+\end{lemma}
+\begin{proof}
+The first $m$ Grover iterations are as in Lemma~\ref{lem:rs-run}: by \eqref{eq:rs-plane} each query followed by $D$ adds $2\theta$ to the angle, starting from $\ket s=\ket{w_x(\theta)}$, so $\psi_x(\upsilon_0)=\ket{w_x(\varphi_m)}\ket-\ket0=u^e_x$ and $\psi_x(\mu_0)=v^e_x$. The flag projectors split $v^e_x$ into its two summands, which gives $h_{0,y}$ and $\psi_x(\ell_0)=\lambda_0\ket{w_x(\pi/4)}\ket-\ket0$. If $\psi_x(\ell_k)=\lambda_k\ket{w_x(\pi/4)}\ket-\ket0$, then \eqref{eq:rs-plane} gives $\lambda_k\ket{w_x(\pi/4+2\theta)}\ket-\ket0=\lambda_ku^\ell_x$ at $\upsilon_{k+1}$, hence $\lambda_kv^\ell_x$ at $\mu_{k+1}$, whose two summands give $h_{k+1,y}$ and $\psi_x(\ell_{k+1})=\lambda_k\sqrt{1-p}\ket{w_x(\pi/4)}\ket-\ket0=\lambda_{k+1}\ket{w_x(\pi/4)}\ket-\ket0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ex-main}(ii)]
+By Lemma~\ref{lem:ex-run}, $p_x(h_{k,y})=0$ for $y\ne x$, and $s_x=p_e+(1-p_e)\sum_{k\ge0}p(1-p)^k=1$ since $0<p<1$ (Lemma~\ref{lem:ex-p}). The query nodes are $q_1,\dots,q_m$, each with $p_x=1$, and the $\ell_k$, with $p_x(\ell_k)=(1-p_e)(1-p)^k$. Hence
+\[ T_x=m+\frac{1-p_e}p=m+\frac{c_e/c_4}{(c_4-c_\ell)/c_4}=m+\frac{c_e}{2\tan\theta}=m+\frac{\cos((2m+1)\theta)\cos((2m-1)\theta)}{2\sin\theta\cos\theta}=L(N) \]
+by Lemma~\ref{lem:ex-p} and \eqref{eq:ex-L}. No expression contains $x$.
+\end{proof}
+
+We simulated $\mathcal P_N$ on explicit vectors in $H$ for every $x$ at $N=7,8,9,10,16,33,64$, with $U_e,U_\ell$ built by orthogonal Procrustes as in Lemma~\ref{lem:rs-iso} (ancillary file \texttt{exact/sim\_pi4.py}): the Gram identities hold to $3\times10^{-15}$, the unitaries are unitary to $3\times10^{-15}$ and map the families to $8\times10^{-14}$, the simulated $T_x$ agree with $L(N)$ to $3\times10^{-14}$, $\lvert1-s_x\rvert\le6\times10^{-15}$, and the probability of a wrong output is at most $1.2\times10^{-37}$ (\texttt{exact/sim\_pi4.out}).
+
+\paragraph{One query moves the angle by at most $2\theta$.} For a node $v$ with $W_v>0$ let $\omega_v=\arccos\sqrt{C_v/W_v}\in[0,\pi/2]$, with $W_v,C_v$ as in Section~\ref{sec:standard}. For unit vectors $\alpha,\beta$ of a complex Hilbert space let $d(\alpha,\beta)=\arccos\lvert\ip\alpha\beta\rvert\in[0,\pi/2]$.
+
+\begin{lemma}[angle triangle inequality]\label{lem:ex-tri}
+$d(\alpha,\gamma)\le d(\alpha,\beta)+d(\beta,\gamma)$ for unit vectors $\alpha,\beta,\gamma$.
+\end{lemma}
+\begin{proof}
+Multiplying $\beta$ and $\gamma$ by phases changes no $d$, so assume $\ip\alpha\beta\ge0$ and $\ip\beta\gamma\ge0$. Let $s=d(\alpha,\beta)$, $t=d(\beta,\gamma)$, and write $\alpha=\cos s\,\beta+\sin s\,\alpha'$, $\gamma=\cos t\,\beta+\sin t\,\gamma'$ with unit vectors $\alpha',\gamma'$ orthogonal to $\beta$ (any such unit vector if the sine vanishes). Then $\ip\alpha\gamma=\cos s\cos t+\sin s\sin t\ip{\alpha'}{\gamma'}$, so $\lvert\ip\alpha\gamma\rvert\ge\cos s\cos t-\sin s\sin t=\cos(s+t)$. If $s+t\le\pi/2$, then $d(\alpha,\gamma)\le s+t$ because $\arccos$ is decreasing; otherwise $d(\alpha,\gamma)\le\pi/2<s+t$.
+\end{proof}
+
+\begin{lemma}[exact query bound]\label{lem:ex-query}
+Let $v$ be a query node with child $u$ and $W_v>0$. Then $W_u=W_v$ and $\omega_u\le\min(\omega_v+2\theta,\pi/2)$, that is, $C_u\ge W_v\cos^2(\min(\omega_v+2\theta,\pi/2))$. Equality $\omega_u=\omega_v+2\theta$ holds when $\psi_x(v)=\ket{w_x(\varphi)}\ket-\ket f$ with $\theta\le\varphi\le\pi/2-\theta$ and $\ket f$ any unit vector of $K$.
+\end{lemma}
+\begin{proof}
+$W_u=W_v$ is Lemma~\ref{lem:s-mean}(iii). If $\omega_v+2\theta\ge\pi/2$ there is nothing to prove, since $C_u\ge0$; this includes $N=2$, where $2\theta=\pi/2$, and the case $C_v=0$. So let $N\ge3$, $C_v>0$ and $\omega_v+2\theta<\pi/2$.
+
+Let $\mathcal L$ be the Hilbert space of families $\Psi=(\psi_x)_{x\in[N]}$ in $H$ with $\ip\Psi{\Psi'}=\frac1N\sum_x\ip{\psi_x}{\psi'_x}$, let $\mathcal S\subset\mathcal L$ be the closed subspace of constant families, and $O\Psi=(O_x\psi_x)_x$, a unitary on $\mathcal L$. The orthogonal projection onto $\mathcal S$ is $P\Psi=(\mu)_x$ with $\mu=\frac1N\sum_x\psi_x$, because $\Psi-P\Psi$ is orthogonal to every constant family. For $\Psi_v=(\psi_x(v))_x$ we get $\norm{\Psi_v}^2=W_v$ and $\norm{P\Psi_v}^2=C_v$, and $O\Psi_v=\Psi_u$.
+
+Let $\hat\Psi=\Psi_v/\sqrt{W_v}$ and $\Phi=P\Psi_v/\norm{P\Psi_v}=(\hat\mu)_x$ with $\hat\mu=\mu_v/\norm{\mu_v}$. Then $\ip{\hat\Psi}\Phi=\norm{P\Psi_v}/\sqrt{W_v}=\cos\omega_v$, so $d(\hat\Psi,\Phi)=\omega_v$. Next, $O\Phi=(O_x\hat\mu)_x$ and $PO\Phi=(M\hat\mu)_x$ with $M=\frac1N\sum_xO_x=I-\frac2N\Pi$, $\Pi=\sum_x\Pi_x$ an orthogonal projector. Hence
+\[ \norm{PO\Phi}^2=\norm{M\hat\mu}^2=\norm{(I-\Pi)\hat\mu}^2+\Bigl(1-\frac2N\Bigr)^2\norm{\Pi\hat\mu}^2\ge\Bigl(1-\frac2N\Bigr)^2=\cos^22\theta, \]
+using $\cos2\theta=1-2\sin^2\theta=1-2/N\in(0,1)$. So $PO\Phi\ne0$, and $\Phi'=PO\Phi/\norm{PO\Phi}\in\mathcal S$ has $d(O\Phi,\Phi')=\arccos\norm{PO\Phi}\le2\theta$. By Lemma~\ref{lem:ex-tri} and unitarity of $O$,
+\[ d(O\hat\Psi,\Phi')\le d(O\hat\Psi,O\Phi)+d(O\Phi,\Phi')\le\omega_v+2\theta<\frac\pi2. \]
+Since $\Phi'$ is a unit vector in $\mathcal S$, $\sqrt{C_u/W_v}=\norm{PO\hat\Psi}\ge\lvert\ip{O\hat\Psi}{\Phi'}\rvert=\cos d(O\hat\Psi,\Phi')\ge\cos(\omega_v+2\theta)$.
+
+For the equality case, the Gram matrix of $\ket{w_x(\varphi)}$ is $(1-c(\varphi))I+c(\varphi)J$ (Lemma~\ref{lem:rs-gram}), so $W=1$ and $C=\frac1N+\frac{N-1}Nc(\varphi)=\cos^2(\varphi-\theta)$, using $c(\varphi)=(\cos^2(\varphi-\theta)-\sin^2\theta)/\cos^2\theta$; thus $\omega=\varphi-\theta$. By \eqref{eq:rs-plane} the query maps the state to $\ket{w_x(-\varphi)}\ket-\ket f$, with $c(-\varphi)=c(\varphi+2\theta)$, so $\omega_u=\varphi+\theta=\omega_v+2\theta\le\pi/2$.
+\end{proof}
+
+Lemma~\ref{lem:ex-query} sharpens Lemma~\ref{lem:s-query}: in the form $\cos\omega_u\ge(1-\frac2N)\cos\omega_v-\frac{2\sqrt{N-1}}N\sin\omega_v$ it replaces the coefficient $2/\sqrt N$ by $\sin2\theta=2\sqrt{N-1}/N$. This form holds for every $\omega_v$, since for $\omega_v+2\theta>\pi/2$ its right side is $\cos(\omega_v+2\theta)<0$. Like Lemma~\ref{lem:s-query} it uses only $O_x=I-2\Pi_x$ with mutually orthogonal projectors $\Pi_x$.
+
+\paragraph{The potential.} Let $I_0=[a,\pi/2]$ and, for integers $n\ge1$, $I_n=[a-2n\theta,\,a-2(n-1)\theta)\cap[0,\pi/2]$. These sets partition $[0,\pi/2]$; let $n(\omega)$ be the index of the set containing $\omega$, and
+\[ G(\omega)=n(\omega)+E\bigl(\omega+2n(\omega)\theta\bigr)\qquad(0\le\omega\le\pi/2). \]
+$I_n$ is nonempty only if $n\le m$: for $n\ge1$ it needs $a-2(n-1)\theta>0$, i.e.\ $(2n-1)\theta<\pi/4$. For $\omega\in I_n$ the point $t=\omega+2n\theta$ lies in $[a,\pi/2]$ (for $n\ge1$ in $[a,a+2\theta)$, and $a+2\theta=\pi/4+\theta\le\pi/2$), so $2t\in[0,\pi]$.
+
+\begin{lemma}[properties of $G$]\label{lem:ex-G}
+Let $N\ge2$.
+\begin{enumerate}
+\item[(i)] $G$ is continuously differentiable and nonincreasing on $[0,\pi/2]$, $G(0)=L(N)$, $G(\pi/2-\theta)=0$ and $G(\pi/2)=-\frac12\tan\theta$.
+\item[(ii)] The function $g(r)=G(\arccos\sqrt r)$ is convex and nondecreasing on $[0,1]$, with $g(1)=L(N)$, $g(1/N)=0$, and $-\frac12\tan\theta\le g\le L(N)$.
+\item[(iii)] If $0\le\omega\le\pi/2$ and $0\le\omega'\le\min(\omega+2\theta,\pi/2)$, then $G(\omega)-G(\omega')\le1$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) On each $I_n$, $G$ is smooth with $G'(\omega)=E'(t)=-\sin2t/\sin2\theta\le0$, since $2t\in[0,\pi]$. The interior break points are $b_n=a-2n\theta\in(0,a]$ for $0\le n<m$, with $I_{n+1}$ on the left and $I_n$ on the right. By \eqref{eq:ex-E} with $t=a$, the value from the left is $(n+1)+E(a+2\theta)=n+E(a)-\sin(2a+2\theta)+1=n+E(a)$, the value from the right, since $2a+2\theta=\pi/2$. The one-sided derivatives are $-\sin(2a+4\theta)/\sin2\theta=-\sin(\pi/2+2\theta)/\sin2\theta$ and $-\sin2a/\sin2\theta=-\sin(\pi/2-2\theta)/\sin2\theta$, which are equal. So $G$ is $C^1$ and nonincreasing. If $a>0$, $0\in I_n$ for $n=\lceil a/(2\theta)\rceil=\lceil\pi/(8\theta)-1/2\rceil=m$; if $a=0$ ($N=2$), $0\in I_0$ and $m=0$. In both cases $G(0)=m+E(2m\theta)=L(N)$. The points $\pi/2-\theta$ and $\pi/2$ lie in $I_0$, and $E(\pi/2-\theta)=(\cos(\pi-2\theta)+\cos2\theta)/(2\sin2\theta)=0$, $E(\pi/2)=(\cos2\theta-1)/(2\sin2\theta)=-\tan\theta/2$.
+
+(ii) The map $r\mapsto\arccos\sqrt r$ is a decreasing bijection $[0,1]\to[0,\pi/2]$, continuously differentiable on $(0,1)$, so $g$ is continuous, nondecreasing, and continuously differentiable on $(0,1)$. On the image $J_n$ of $I_n$ write $\alpha=2n\theta$. Then $\alpha\in[0,\pi/2)$ (for $n\ge1$, $2n\theta<a+2\theta\le\pi/2$), and with $\cos2\omega=2r-1$, $\sin2\omega=2\sqrt{r(1-r)}$,
+\[ g(r)=n+\frac{(2r-1)\cos2\alpha-2\sqrt{r(1-r)}\,\sin2\alpha+\cos2\theta}{2\sin2\theta}\qquad(r\in J_n). \]
+Since $\sin2\alpha\ge0$ and $\sqrt{r(1-r)}$ is concave, $g$ is convex on each $J_n$, so $g'$ is nondecreasing on each $J_n\cap(0,1)$. There are finitely many $J_n$ and $g'$ is continuous on $(0,1)$, so $g'$ is nondecreasing on $(0,1)$ and $g$ is convex on $(0,1)$, hence on $[0,1]$ by continuity. The values follow from (i), since $\arccos1=0$ and $\arccos(1/\sqrt N)=\pi/2-\theta$, and by monotonicity $g(0)=-\frac12\tan\theta\le g\le g(1)=L(N)$.
+
+(iii) Since $G$ is nonincreasing, it suffices to take $\omega'=\min(\omega+2\theta,\pi/2)$. If $\omega\in I_n$ with $n\ge1$, then $\omega+2\theta\in I_{n-1}$ (for $n=1$ because $a\le\omega+2\theta<a+2\theta\le\pi/2$), so $\omega'=\omega+2\theta$ and $G(\omega+2\theta)=(n-1)+E(\omega+2n\theta)=G(\omega)-1$. If $\omega\in I_0$ and $\omega+2\theta\le\pi/2$, then $\omega+2\theta\in I_0$ and $G(\omega)-G(\omega+2\theta)=E(\omega)-E(\omega+2\theta)=\sin(2\omega+2\theta)\le1$ by \eqref{eq:ex-E}. If $\omega\in I_0$ and $\omega>\pi/2-2\theta$, then $G(\omega)-G(\pi/2)=E(\omega)-E(\pi/2)=\frac{\cos2\omega+1}{2\sin2\theta}=\frac{\cos^2\omega}{\sin2\theta}\le\frac{\cos^2(\pi/2-2\theta)}{\sin2\theta}=\sin2\theta\le1$.
+\end{proof}
+
+In the Grover region ($\omega<a$) the inequality (iii) is an equality, and at $\omega=a$ it is an equality as well ($\sin(2a+2\theta)=1$). This is the reason the bound is attained: $\mathcal P_N$ makes its queries at the angles $\omega<a$ and at $\omega=a$ only. Its measurement nodes are equality cases of the subadditivity in Lemma~\ref{lem:ex-V}(ii) as well: the parent (angle in $[a,a+2\theta)$) and both children (the halted part at $\omega=\pi/2-\theta$ and the continuing part at $\omega=a$) lie in $I_0$, where $g$ is affine.
+
+Define $V(C,W)=W\,g(C/W)$ for $0\le C\le W$, $W>0$, and $V(0,0)=0$, and put $B_N=\max(L(N),\frac12\tan\theta)$.
+
+\begin{lemma}[properties of $V$]\label{lem:ex-V}
+(i) $V(W,W)=L(N)W$, $\lvert V(C,W)\rvert\le B_NW$, and $V$ is continuous on $\mathcal D=\{0\le C\le W\}$. (ii) For a countable family $(C_j,W_j)$ in $\mathcal D$ with $\sum_jW_j<\infty$, $V(\sum_jC_j,\sum_jW_j)\le\sum_jV(C_j,W_j)$, the series converging absolutely.
+\end{lemma}
+\begin{proof}
+The finite case is as in Lemma~\ref{lem:s-V}, with $g$ of Lemma~\ref{lem:ex-G}(ii) in place of the $g$ of Section~\ref{sec:standard}; the infinite case differs, because $V$ can be negative. The two-term case uses only convexity of $g$. In the infinite case the right side converges absolutely because $\lvert V(C_j,W_j)\rvert\le B_NW_j$, so the partial sums of the right side converge to it, and continuity of $V$ on $\mathcal D$ (at $(0,0)$ from $\lvert V\rvert\le B_NW$) gives the limit on the left.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ex-main}(i)]
+Assume $T_{\mathrm{avg}}<\infty$ and use $F_M$, $Q_M$ of Section~\ref{sec:standard}. Put $\Phi_M=\sum_{v\in F_M}V(C_v,W_v)+\sum_{v\in Q_M}W_v$; both sums converge absolutely, because $\sum_{v\in F_M}W_v=1$ (Lemma~\ref{lem:s-tree}(i)) and $\sum_{v\in Q_M}W_v\le T_{\mathrm{avg}}$.
+
+\emph{Start.} At the root $C=W=1$, so $\Phi_0=V(1,1)=L(N)$.
+
+\emph{Monotonicity.} As in Lemma~\ref{lem:s-mono}, $\Phi_{M+1}-\Phi_M=\sum_{v\in D_M}\Delta_v$; the regrouping is allowed because $\sum_{v\in D_M}\sum_{u\text{ child of }v}\lvert V(C_u,W_u)\rvert\le B_N\sum_{u\in F_{M+1}}W_u=B_N$, so the double series converges absolutely, with $\Delta_v=\sum_{u\text{ child of }v}V(C_u,W_u)+[v\text{ query}]\,W_v-V(C_v,W_v)$, and it suffices to show $\Delta_v\ge0$. For an operation node this is Lemma~\ref{lem:s-mean}(ii) with Lemma~\ref{lem:ex-V}(ii). For a query node $v$ with child $u$ and $W_v>0$, Lemma~\ref{lem:ex-query} gives $W_u=W_v$ and $\omega_u\le\min(\omega_v+2\theta,\pi/2)$, and Lemma~\ref{lem:ex-G}(iii) gives $V(C_u,W_u)=W_vG(\omega_u)\ge W_v(G(\omega_v)-1)=V(C_v,W_v)-W_v$. If $W_v=0$ all terms vanish.
+
+\emph{End.} By Lemma~\ref{lem:s-tree}(iii), a halt node $v$ with output $y$ has $\psi_x(v)=0$ for $x\ne y$, hence $C_v=W_v/N$ and $V(C_v,W_v)=W_vg(1/N)=0$ (Lemma~\ref{lem:ex-G}(ii)); this is where zero error is used. With $s_x^{(M)}$ as in the paragraph ``The end'' of Section~\ref{sec:standard}, the same lemma gives $\sum_{v\in F_M\text{ halt}}p_x(v)=s_x^{(M)}$, so by Lemma~\ref{lem:s-tree}(i) the non-halt nodes of $F_M$ have total weight $\frac1N\sum_x(1-s_x^{(M)})$, and $V\le L(N)\,W$ on them (Lemma~\ref{lem:ex-G}(ii)). So
+\[ L(N)=\Phi_0\le\Phi_M\le L(N)\,\frac1N\sum_x\bigl(1-s_x^{(M)}\bigr)+T_{\mathrm{avg}}, \]
+and $s_x^{(M)}\uparrow s_x=1$ as in the proof of Theorem~\ref{thm:S}. Letting $M\to\infty$ gives $T_{\mathrm{avg}}\ge L(N)$.
+\end{proof}
+
+\begin{remark}[how $G$ was found, and the reduced program]\label{rem:ex-reduced}
+$G$ was found from the value function of the following one-dimensional program, which an earlier computation solved on a grid: a state is an angle $\omega$ with weight $W$; a query costs $W$ and moves $\omega$ to $\min(\omega+2\theta,\pi/2)$ (Lemma~\ref{lem:ex-query}, attained by Grover states); halting part of the weight on the diagonal moves a symmetric Gram matrix $W((1-c)I+cJ)$ to $(W-s)((1-c')I+c'J)$ with $c'=Wc/(W-s)>c$, that is, decreases $\omega$ at the price of the weight factor $c/c'$. A grid bracket of the value of this program at the start (lower end by cell relaxation, upper end by grid policies) agrees with $G(0)=L(N)$ to $1.5\times10^{-11}$ at all $339$ tested values $N\ge7$ ($7\le N\le300$ and $45$ log-spaced $N\in(300,10^4]$), with relative bracket width at most $4.4\times10^{-13}$; at $N=5,6$ it agrees with the values of Theorem~\ref{thm:sm}. On $(\pi/2-\theta,\pi/2]$ the function $G$ is negative and lies below the value function of the program, whose values are nonnegative. The proof above does not use the program: Lemma~\ref{lem:ex-V}(ii) replaces the restriction to symmetric Gram matrices, and the potential runs on the branch Gram matrices of an arbitrary algorithm.
+\end{remark}
+
+\begin{remark}[symmetrization]\label{rem:ex-twirl}
+Every zero-error algorithm $\mathcal A$ can be symmetrized without changing $T_{\mathrm{avg}}$. Let $P_\pi$ be the permutation unitary $\ket y\mapsto\ket{\pi(y)}$ on the address, $\pi\in S_N$. The symmetrized algorithm $\mathcal A^{\mathrm{sym}}$ draws $\pi$ uniformly (an operation node with the $N!$ operators $(N!)^{-1/2}I$, Remark~\ref{rem:s-reduce}(b)), applies $P_\pi\otimes I\otimes I$, and then runs a copy of $\mathcal A$ in which every operator $A$ is replaced by $(P_\pi\otimes I\otimes I)A(P_\pi\otimes I\otimes I)^{-1}$ and every output $y$ by $\pi(y)$. This is an adaptive query algorithm: finitely many added outcomes, the same bit oracle, an $x$-independent initial vector, and an $x$-independent tree. Since $(P_\pi\otimes I\otimes I)\Pi_y(P_\pi\otimes I\otimes I)^{-1}=\Pi_{\pi(y)}$, we have $(P_\pi\otimes I\otimes I)O_y(P_\pi\otimes I\otimes I)^{-1}=O_{\pi(y)}$, and by induction on depth the branch vector of the copy $\pi$ at the copy of $v$ is $(N!)^{-1/2}(P_\pi\otimes I\otimes I)\psi_{\pi^{-1}(x)}(v)$. Hence the copies of $v$ have total probability $\frac1{N!}\sum_\pi p_{\pi^{-1}(x)}(v)=W_v$ for every $x$, so $\mathcal A^{\mathrm{sym}}$ is zero-error with $T_x=T_{\mathrm{avg}}(\mathcal A)$ for every $x$; this gives $T^*_{\max}=T^*_{\mathrm{avg}}$ for every $N\ge2$, independently of Theorem~\ref{thm:ex-main}. The sum over $\pi$ of the Gram matrices of the copies of $v$ has entries $\frac1{N!}\sum_\pi\ip{\psi_{\pi^{-1}(x)}(v)}{\psi_{\pi^{-1}(x')}(v)}$, which depend only on whether $x=x'$; so it lies in the span of $I$ and $J$. The proof of Theorem~\ref{thm:ex-main}(i) does not need this step.
+\end{remark}
+
+\subsection{The cases $N=5$ and $N=6$}\label{app:B-small}
+
+Notation is that of Section~\ref{sec:small}.
+
+\paragraph{The upper bound.} Let $p=1-\lambda$, so $p=\frac{19}{24}$ for $N=5$ and $p=\frac58$ for $N=6$. Take $K=\C^2$, $H=\C^N\otimes\C^2\otimes\C^2$, and $\ket s$, $D$, $\ket{w_x(\varphi)}$ as in Section~\ref{sec:reset}. For $x\in[N]$ let
+\[ u_x=\ket{w_x(3\theta)}\ket-\ket0,\qquad v_x=\sqrt p\,\ket x\ket-\ket1+\sqrt{1-p}\,\ket{w_x(\tfrac\pi2-2\theta)}\ket-\ket0. \]
+Each $\ket{w_x(\varphi)}$ is a unit vector, and the two summands of $v_x$ are orthogonal (different flags), so $\lVert u_x\rVert=1$ and $\lVert v_x\rVert^2=p+(1-p)=1$. By Lemma~\ref{lem:rs-gram}, for $x\ne x'$, $\ip{u_x}{u_{x'}}=c(3\theta)$ and $\ip{v_x}{v_{x'}}=(1-p)\,c(\frac\pi2-2\theta)=\lambda\,c(\frac\pi2-2\theta)=c(3\theta)$, since the two summands of $v_x$ have different flags. By Lemma~\ref{lem:rs-iso} there is a unitary $U$ on $H$, depending on $N$ only, with $Uu_x=v_x$ for every $x$.
+
+\begin{definition}[the algorithm $\mathcal Q_N$, $N=5,6$]\label{def:sm-alg}
+Let $\psi_0=\ket s\ket-\ket0$ and take the following finite tree. The root is a query node $q$; its child is an operation node $d$ with the single operator $D\otimes I\otimes I$; the child of $d$ is an operation node $\upsilon$ with the single operator $U$; the child of $\upsilon$ is an operation node $\mu$ with the two operators $I\otimes I\otimes\ket0\bra0$ and $I\otimes I\otimes\ket1\bra1$. The child $\mu1$ is an operation node $a_1$ with the operators $\ket y\bra y\otimes I\otimes I$, $y\in[N]$, whose children are halt nodes $h_{1,y}$ with $\mathrm{out}(h_{1,y})=y$. The child $\mu0$ is a query node $\ell$, whose child is an operation node $e$ with the single operator $D\otimes I\otimes I$, whose child is an operation node $a_2$ with the operators $\ket y\bra y\otimes I\otimes I$, $y\in[N]$, whose children are halt nodes $h_{2,y}$ with $\mathrm{out}(h_{2,y})=y$.
+\end{definition}
+
+Every operation node carries a unitary or a family of orthogonal projectors with sum $I$, and the tree and operators do not depend on $x$, so $\mathcal Q_N$ is an adaptive query algorithm. In words: one Grover iteration, an entry measurement that halts with probability $p$ and otherwise leaves the Grover state at the angle $\frac\pi2-2\theta$, one more Grover iteration, which reaches $\ket x$, and a measurement of the address.
+
+\begin{lemma}[branch vectors of $\mathcal Q_N$]\label{lem:sm-run}
+For every $x$ and $y$: $\psi_x(\upsilon)=u_x$, $\psi_x(\mu)=v_x$, $\psi_x(h_{1,y})=[y=x]\sqrt p\,\ket x\ket-\ket1$, $\psi_x(\ell)=\sqrt{1-p}\,\ket{w_x(\frac\pi2-2\theta)}\ket-\ket0$ and $\psi_x(h_{2,y})=[y=x]\sqrt{1-p}\,\ket x\ket-\ket0$. Hence $\mathcal Q_N$ is zero-error and $T_x=2-p=1+\lambda$ for every $x$.
+\end{lemma}
+\begin{proof}
+$\psi_0=\ket{w_x(\theta)}\ket-\ket0$. By \eqref{eq:rs-plane} the query gives $\ket{w_x(-\theta)}\ket-\ket0$ and $D\otimes I\otimes I$ gives $\ket{w_x(3\theta)}\ket-\ket0=u_x$ at $\upsilon$, so $\psi_x(\mu)=Uu_x=v_x$. The flag projectors split $v_x$ into its two summands; the address measurement of the flag-$1$ summand gives $h_{1,y}$, and $\psi_x(\ell)$ is the flag-$0$ summand. By \eqref{eq:rs-plane} again, the query and $D\otimes I\otimes I$ give $\sqrt{1-p}\,\ket{w_x(\frac\pi2-2\theta+2\theta)}\ket-\ket0=\sqrt{1-p}\,\ket x\ket-\ket0$ at $a_2$, because $\ket{w_x(\pi/2)}=\ket x$; the address measurement gives $h_{2,y}$. So $p_x(h_{i,y})=0$ for $y\ne x$ and $s_x=p+(1-p)=1$. The query nodes are $q$, with $p_x(q)=1$, and $\ell$, with $p_x(\ell)=1-p$; so $T_x=2-p$.
+\end{proof}
+
+We simulated $\mathcal Q_N$ on explicit vectors in $H$ for every $x$, with $U$ built by orthogonal Procrustes as in Lemma~\ref{lem:rs-iso} (ancillary file \texttt{exact/sim\_small.py}): the Gram identity holds to $9\times10^{-16}$, $U$ is unitary to $1.2\times10^{-15}$ and maps $u_x$ to $v_x$ to $1.3\times10^{-15}$, the simulated $T_x$ agree with $\frac{29}{24}$ and $\frac{11}8$ to $7\times10^{-16}$, $\lvert1-s_x\rvert\le2\times10^{-15}$, and the computed probability of a wrong output is $0$ in double precision (\texttt{exact/sim\_small.out}).
+
+\paragraph{The lower bound.} Let $\rho(r)=\frac12\bigl(1+(2r-1)\cos4\theta-2\sqrt{r(1-r)}\,\sin4\theta\bigr)$ for $r\in[0,1]$, and define $g=g_N:[0,1]\to\R$ by
+\[ g(r)=0\quad(0\le r\le r_h),\qquad g(r)=k\,(r-r_h)\quad(r_h\le r\le r_e),\qquad g(r)=1+k\,(\rho(r)-r_h)\quad(r_e\le r\le1), \]
+and $G(\omega)=g(\cos^2\omega)$ for $\omega\in[0,\pi/2]$. For $\omega\in[0,\pi/2]$, $2\cos^2\omega-1=\cos2\omega$ and $2\sqrt{\cos^2\omega\sin^2\omega}=\sin2\omega$, so
+\begin{equation}\label{eq:sm-rho}
+\rho(\cos^2\omega)=\tfrac12\bigl(1+\cos(2\omega+4\theta)\bigr)=\cos^2(\omega+2\theta)\qquad(0\le\omega\le\tfrac\pi2).
+\end{equation}
+Put $\omega_e=\frac\pi2-3\theta$ and $\omega_h=\frac\pi2-\theta$, so $\cos^2\omega_e=r_e$, $\cos^2\omega_h=r_h$, $\cos^22\theta=r_1$, and $0<\omega_e<2\theta<\omega_h$.
+
+\begin{lemma}[properties of $g_N$]\label{lem:sm-g}
+Let $N\in\{5,6\}$.
+\begin{enumerate}
+\item[(i)] $g$ is continuous, convex and nondecreasing on $[0,1]$, with $g(r_h)=0$, $g(1)=1+\lambda$ and $0\le g\le1+\lambda$.
+\item[(ii)] If $0\le\omega\le\pi/2$ and $0\le\omega'\le\min(\omega+2\theta,\pi/2)$, then $G(\omega)-G(\omega')\le1$, with equality when $\omega\le\omega_e$ and $\omega'=\omega+2\theta$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+On $(0,1)$, $\rho'(r)=\cos4\theta+\sin4\theta\,\frac{2r-1}{2\sqrt{r(1-r)}}$ and $\rho''(r)=\frac{\sin4\theta}{4(r(1-r))^{3/2}}>0$, since $\sin4\theta>0$. At $r=\cos^2\omega$ with $0<\omega<\pi/2$ this reads $\rho'(r)=\cos4\theta+\sin4\theta\cot2\omega=\sin(2\omega+4\theta)/\sin2\omega$; at $\omega=\omega_e$ it gives $\rho'(r_e)=\sin(\pi-2\theta)/\sin(\pi-6\theta)=\sin2\theta/\sin6\theta>1$ by the table. By \eqref{eq:sm-rho}, $\rho(r_e)=\cos^2\omega_h=r_h$ and $\rho(1)=\cos^22\theta=r_1$.
+
+(i) The three formulas agree at $r_h$ (value $0$) and at $r_e$ (value $k(r_e-r_h)=1$, and $1+k(\rho(r_e)-r_h)=1$), so $g$ is continuous. Each piece is convex: the first two are affine, the third because $\rho''>0$. The right derivative of $g$ is $0$ on $[0,r_h)$, $k$ on $[r_h,r_e)$ and $k\rho'(r)$ on $[r_e,1)$, where $\rho'$ is increasing and $k\rho'(r_e)>k>0$. So the right derivative $f$ of $g$ is nonnegative and nondecreasing on $[0,1)$. It is integrable, since $k\rho'(r)=O((1-r)^{-1/2})$ as $r\to1$; so $g(r)=\int_0^rf$ for $r<1$, by the fundamental theorem of calculus on each piece, and for $r=1$ by continuity. Hence $g$ is nondecreasing, and it is convex: for $0\le r<s<t\le1$, $\frac{g(s)-g(r)}{s-r}\le f(s)\le\frac{g(t)-g(s)}{t-s}$, because $f\le f(s)$ on $[r,s)$ and $f\ge f(s)$ on $[s,t)$. The values: $g(r_h)=0$, $g(1)=1+k(r_1-r_h)=1+\lambda$, and $0=g(0)\le g\le g(1)$ by monotonicity.
+
+(ii) Since $G$ is nonincreasing ($\cos^2$ decreases on $[0,\pi/2]$ and $g$ is nondecreasing), it suffices to take $\omega'=\min(\omega+2\theta,\pi/2)$. If $\omega\le\omega_e$, then $\omega+2\theta\le\omega_h<\pi/2$, so $\omega'=\omega+2\theta$, and $\cos^2\omega\in[r_e,1]$. Since $\rho$ is increasing on $[r_e,1]$, \eqref{eq:sm-rho} gives $\cos^2(\omega+2\theta)=\rho(\cos^2\omega)\in[\rho(r_e),\rho(1)]=[r_h,r_1]\subset[r_h,r_e]$, so
+\[ G(\omega+2\theta)=k\bigl(\rho(\cos^2\omega)-r_h\bigr)=G(\omega)-1. \]
+If $\omega>\omega_e$, then $\cos^2\omega<r_e$, so $G(\omega)\le g(r_e)=1$; and $\omega'\ge\min(\omega_e+2\theta,\pi/2)=\omega_h$, so $\cos^2\omega'\le r_h$ and $G(\omega')=0$. Hence $G(\omega)-G(\omega')\le1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sm}]
+The upper bound and $T^*_{\max}\le1+\lambda$ are Lemma~\ref{lem:sm-run}. For the lower bound, run the proof of Theorem~\ref{thm:ex-main}(i) with $g_N$ in place of the function $g$ of Lemma~\ref{lem:ex-G}(ii), $G(\omega)=g_N(\cos^2\omega)$ in place of the $G$ of Lemma~\ref{lem:ex-G}, $1+\lambda$ in place of $L(N)$, and $B_N=1+\lambda$. That proof uses the function only through the following facts, which Lemma~\ref{lem:sm-g} supplies: $g$ is continuous and convex on $[0,1]$ with $\lvert g\rvert\le B_N$ (for Lemma~\ref{lem:ex-V}); the step inequality of Lemma~\ref{lem:ex-G}(iii) (at query nodes, with Lemma~\ref{lem:ex-query}); $V(1,1)=g(1)=1+\lambda$ (start); $g(1/N)=0$ (halt nodes, by zero error and Lemma~\ref{lem:s-tree}(iii)); and $g\le g(1)$ (unhalted nodes). So $T_{\mathrm{avg}}\ge1+\lambda$ for every zero-error algorithm, and $T^*_{\max}\ge T^*_{\mathrm{avg}}\ge1+\lambda$.
+\end{proof}
+
+\begin{remark}[why the potential of Lemma~\ref{lem:ex-G} is not tight here]\label{rem:sm-why}
+The function $G$ of Lemma~\ref{lem:ex-G} is negative on $(\omega_h,\pi/2]$, that is, for $C/W<1/N$. No halt node of a zero-error algorithm has $C/W<1/N$, so these negative values lie only in the potential: the step inequality and convexity credit the potential with states that a halting algorithm cannot use, and the bound $L(N)$ is not attained. The function $g_N$ is $0$ on $[0,1/N]$. It is affine on $[r_h,r_e]$, so the entry measurement of $\mathcal Q_N$, which splits the state with $C/W=r_1$ into halted weight ($C/W=r_h$) and the state $\ket{w_x(\frac\pi2-2\theta)}$ ($C/W=r_e$), leaves the potential unchanged, and both queries of $\mathcal Q_N$ are equality cases of Lemma~\ref{lem:sm-g}(ii) (at $\omega=0$ and at $\omega=\omega_e$). For other $N$ the same formulas do not give a convex function: convexity at $r_e$ needs $\rho'(r_e)=\sin2\theta/\sin6\theta\ge1$ with $\sin6\theta>0$, that is $\pi/8\le\theta<\pi/6$, and for $N\ge4$ this holds only at $N=5,6$ (no integer $N$ has $\theta=\pi/8$, since $\sin^2(\pi/8)=(2-\sqrt2)/4$ is irrational). The condition $\theta>\pi/8$ is the condition under which the $\pi/4$ loop of Definition~\ref{def:ex-alg} does not exist.
+\end{remark}
+
+\section{Proofs for Section~\ref{sec:costs}}\label{app:B-costs}
+
+Notation is that of Section~\ref{sec:costs}.
+
+\subsection{The law of the query count}
+
+Two distinct query nodes $v,v'$ with $a(v)=a(v')$ are not ancestor and descendant (otherwise $a$ would differ by at least one), so they form an antichain; since $p_x$ is unchanged by query nodes and splits additively over the children of an operation node (Lemma~\ref{lem:s-tree}), pushing weight down the tree shows that the sum $P_x(Q_x>t)$ is at most $1$.
+$P_x(Q_x>t)$ is nonincreasing in $t$: each query node $v$ with $a(v)=t+1$ lies in the subtree of exactly one query node $v'$ with $a(v')=t$ (its last query ancestor); the query nodes with $a=t+1$ below $v'$ form an antichain, and the push-down argument above, applied in the subtree of $v'$, bounds the sum of their $p_x$ by $p_x(v')$. The query nodes with $a=t$ and the halt nodes with $a\le t$ also form an antichain, so $P_x(Q_x>t)\le1-\sum\{p_x(h): h\text{ a halt node},\ a(h)\le t\}$, which tends to $0$ as $t\to\infty$ when the run halts with probability one. For a zero-error algorithm, which halts with probability one, $P_x(Q_x=t):=P_x(Q_x>t-1)-P_x(Q_x>t)$ for $t\ge1$ and $P_x(Q_x=0)=1-P_x(Q_x>0)$ define a probability distribution on $\{0,1,2,\dots\}$ whose tail is $P_x(Q_x>t)$ and whose mean is $T_x$.
+
+\begin{proof}[Proof of Proposition~\ref{prop:co-law}]
+The query nodes of $\mathcal R_j$ are $q_1,\dots,q_{j+1}$ with $a(q_i)=i-1$ and $p_x(q_i)=1$, and $\ell_k$, $k\ge0$, with $a(\ell_k)=j+1+k$ and $p_x(\ell_k)=(1-p)^{k+1}$ (Lemma~\ref{lem:rs-run}). This gives the tail for $t\le j$ and $P_x(Q_x>j+1+k)=(1-p)^{k+1}$, $k\ge0$; together with $P_x(Q_x>j)=1$ this is $P_x(Q_x>j+t)=(1-p)^t$ for $t\ge0$. Differences give $P_x(Q_x=j+1+k)=(1-p)^k-(1-p)^{k+1}=p(1-p)^k$. Mean and variance are those of $j+1+K$: $\mathbb EK=(1-p)/p$, $\operatorname{Var}K=(1-p)/p^2$. For the median, $P_x(Q_x>m)\le\frac12$ fails for $m\le j$ and, for $m=j+n$ with $n\ge1$, reads $(1-p)^n\le\frac12$, that is $n\ge\ln2/(-\ln(1-p))$ when $p<1$ (always true for $n\ge1$ when $p=1$); the quotient is positive, so the least such $n$ is the ceiling, which is at least $1$. Asymptotics: $(2j^*+1)\theta\to\pi/4$, so $p=2\sin2\theta\sin\varphi_{j^*}/\cos(\varphi_{j^*}-2\theta)=4\theta(1+o(1))$ and $\theta\sqrt N\to1$; then $\sqrt{1-p}/p\sim\sqrt N/4$, $j^*\sim\pi\sqrt N/8$ and $\ln2/(-\ln(1-p))\sim\ln2\cdot\sqrt N/4$.
+\end{proof}
+% Checks (anc/costs): sanity.out part A (tree simulation at N = 16, 64, 37: max |P(Q>t) - formula| <= 1.0e-14, mean and
+% variance agree to 1e-8); closed forms at j*: N = 2^20 gives sd 0.24963 sqrtN, median 580 = 0.56641 sqrtN.
+
+\subsection{Quantiles}
+
+\begin{lemma}[halting capacity]\label{lem:co-cap}
+Let $v$ be a node, $y\in[N]$, and $S=p_y(v)/N$. Then $\sqrt{C_v}\le\sin\theta\,\sqrt S+\cos\theta\,\sqrt{W_v-S}$. If $W_v>0$ and $S=W_v\sin^2\alpha$ with $\alpha\in[0,\pi/2]$, then $\alpha\le\varphi_v+\theta$, and in particular $S\le W_v\sin^2(\min(\varphi_v+\theta,\pi/2))$.
+\end{lemma}
+\begin{proof}
+$N\mu_v=\psi_y(v)+\sum_{x\ne y}\psi_x(v)$, and by the Cauchy--Schwarz inequality with $N-1$ terms
+\[ N\sqrt{C_v}\le\sqrt{p_y(v)}+\sqrt{N-1}\Bigl(\sum_{x\ne y}p_x(v)\Bigr)^{1/2}=\sqrt{NS}+\sqrt{N-1}\sqrt{N(W_v-S)}. \]
+Divide by $N$ and use $\sin\theta=1/\sqrt N$, $\cos\theta=\sqrt{(N-1)/N}$. For the second claim divide by $\sqrt{W_v}$: $\cos\varphi_v\le\sin\theta\sin\alpha+\cos\theta\cos\alpha=\cos(\alpha-\theta)$. If $\alpha\le\theta$ the claim $\alpha\le\varphi_v+\theta$ is clear. If $\alpha>\theta$, then $\alpha-\theta$ and $\varphi_v$ lie in $[0,\pi/2]$, where $\cos$ is decreasing, so $\varphi_v\ge\alpha-\theta$. Finally $\sin^2$ is nondecreasing on $[0,\pi/2]$ and $\alpha\le\min(\varphi_v+\theta,\pi/2)$.
+\end{proof}
+% Check: sanity.out part B, 20000 random families, max of sqrtC - bound = -8.0e-13.
+
+For an integer $m\ge0$ put $\eta_m=\theta+m\beta$ and
+\[ \Lambda_m(r)=\sin^2\bigl(\min(\arccos\sqrt r+\eta_m,\ \pi/2)\bigr)\quad(0\le r\le1), \]
+\[ P_m(C,W)=W\Lambda_m(C/W)\ (W>0),\qquad P_m(0,0)=0, \]
+on $\mathcal D=\{0\le C\le W\}$. In the angle, $P_m(C,W)=W\sin^2(\min(\varphi+\eta_m,\pi/2))$ with $\varphi=\arccos\sqrt{C/W}$.
+
+\begin{lemma}\label{lem:co-Lambda}
+$\Lambda_m$ is continuous, concave and nonincreasing on $[0,1]$, and $\Lambda_m\le\Lambda_{m+1}$. Consequently $P_m$ is continuous on $\mathcal D$ and superadditive: for a countable family $(C_j,W_j)$ in $\mathcal D$ with $\sum_jW_j<\infty$, $\sum_jP_m(C_j,W_j)\le P_m(\sum_jC_j,\sum_jW_j)$.
+\end{lemma}
+\begin{proof}
+$\Lambda_m\le\Lambda_{m+1}$ because $\sin^2$ is nondecreasing on $[0,\pi/2]$. Write $c=\eta_m$. If $c\ge\pi/2$, $\Lambda_m\equiv1$. Otherwise let $r_0=\sin^2c\in(0,1)$. For $r\le r_0$, $\arccos\sqrt r\ge\pi/2-c$ and $\Lambda_m(r)=1$. For $r\ge r_0$, with $\varphi=\arccos\sqrt r$, $\Lambda_m(r)=(\sin\varphi\cos c+\cos\varphi\sin c)^2=(1-r)\cos^2c+r\sin^2c+2\sin c\cos c\sqrt{r(1-r)}$, a linear function plus a nonnegative multiple of the concave function $\sqrt{r(1-r)}$; so it is concave on $[r_0,1]$. Its derivative at $r_0^+$ is $-\cos2c+\sin2c\,\frac{1-2r_0}{2\sqrt{r_0(1-r_0)}}=-\cos2c+\sin2c\frac{\cos2c}{\sin2c}=0$, so the derivative of $\Lambda_m$ is $0$ on $(0,r_0)$, continuous at $r_0$ and nonincreasing on $(r_0,1)$; hence $\Lambda_m$ is concave on $[0,1]$, and nonincreasing since its derivative is $\le0$. Continuity of $P_m$ at points with $W>0$ follows from that of $\Lambda_m$, and at $(0,0)$ from $0\le P_m(C,W)\le W$. For two terms with $W_1,W_2>0$ and $\lambda=W_1/(W_1+W_2)$, concavity gives $(W_1+W_2)\Lambda_m(\lambda r_1+(1-\lambda)r_2)\ge W_1\Lambda_m(r_1)+W_2\Lambda_m(r_2)$; terms with $W_j=0$ have $C_j=0$ and $P_m=0$. Finite families follow by induction, and countable families by passing to the limit of partial sums with continuity, exactly as in the proof of Lemma~\ref{lem:s-V}(ii).
+\end{proof}
+% Check: sanity.out part C, max second difference of Lambda over c in [0, pi/2] = 6.7e-16.
+
+\begin{lemma}[fixed-query bound in the adaptive model]\label{lem:co-fixed}
+Let $N\ge4$, take any algorithm of Definition~\ref{def:s-alg} (no error condition), and let $s_x^{\le t}=\sum\{p_x(h): h\text{ a halt node},\ \mathrm{out}(h)=x,\ a(h)\le t\}$. Then
+\[ \frac1N\sum_xs_x^{\le t}\ \le\ \sin^2\bigl(\min(\theta+t\beta,\ \pi/2)\bigr)\qquad(t=0,1,2,\dots). \]
+\end{lemma}
+\begin{proof}
+For nodes $u$ and $h$ in the subtree of $u$ let $a_u(h)$ be the number of query nodes on the path from $u$ (included) to $h$ (excluded); $a_{\mathrm{root}}=a$. For $m,M\ge0$ put
+\[ S^m_M(u)=\frac1N\sum_x\sum\{p_x(h): h\in F_M(u)\text{ a halt node},\ \mathrm{out}(h)=x,\ a_u(h)\le m\}. \]
+We show $S^m_M(u)\le P_m(C_u,W_u)$ for all $u$ and $m$, by induction on $M$. If $u$ is a halt node, $F_M(u)=\{u\}$ and $S^m_M(u)=p_{\mathrm{out}(u)}(u)/N\le W_u\sin^2(\min(\varphi_u+\theta,\pi/2))=P_0(C_u,W_u)\le P_m(C_u,W_u)$ by Lemma~\ref{lem:co-cap} and Lemma~\ref{lem:co-Lambda} (if $W_u=0$ both sides vanish). This settles $M=0$, where for a non-halt $u$ the left side is $0$. Let $M\ge0$ and $u$ be a non-halt node. If $u$ is an operation node, $F_{M+1}(u)$ is the disjoint union of the $F_M(uj)$ and $a_u=a_{uj}$ below $uj$, so by induction, Lemma~\ref{lem:s-mean}(ii) and superadditivity (Lemma~\ref{lem:co-Lambda}), $S^m_{M+1}(u)=\sum_jS^m_M(uj)\le\sum_jP_m(C_{uj},W_{uj})\le P_m(C_u,W_u)$. If $u$ is a query node with child $u'$, then $a_u(h)=1+a_{u'}(h)$ below $u'$. For $m=0$ no halt node counts and $S^0_{M+1}(u)=0$. For $m\ge1$, $S^m_{M+1}(u)=S^{m-1}_M(u')\le P_{m-1}(C_{u'},W_{u'})$. Here $W_{u'}=W_u$; if $W_u=0$ both sides vanish. If $W_u>0$, Lemma~\ref{lem:s-query} gives $\sqrt{C_{u'}}\ge(1-\frac2N)\sqrt{C_u}-\frac2{\sqrt N}\sqrt{W_u-C_u}$; dividing by $\sqrt{W_u}$ and using $\cos\beta=\sqrt{1-4/N}\le1-\frac2N$ and $\sin\beta=\frac2{\sqrt N}$, $\cos\varphi_{u'}\ge\cos\beta\cos\varphi_u-\sin\beta\sin\varphi_u=\cos(\varphi_u+\beta)$. If $\varphi_u+\beta\ge\pi/2$, then $\varphi_u+\eta_m\ge\pi/2$ and the right side below is $W_u$, so the inequality is trivial. Otherwise $\varphi_{u'}$ and $\varphi_u+\beta$ lie in $[0,\pi/2]$, where $\cos$ decreases, so $\varphi_{u'}\le\varphi_u+\beta$. In both cases, since $\eta_m=\eta_{m-1}+\beta$, $P_{m-1}(C_{u'},W_u)=W_u\sin^2(\min(\varphi_{u'}+\eta_{m-1},\pi/2))\le W_u\sin^2(\min(\varphi_u+\eta_m,\pi/2))=P_m(C_u,W_u)$.
+
+At the root $C=W=1$, so $S^t_M(\mathrm{root})\le P_t(1,1)=\sin^2(\min(\theta+t\beta,\pi/2))$ for every $M$. The halt nodes counted in $S^t_M(\mathrm{root})$ increase with $M$ and exhaust those with $a\le t$, so monotone convergence gives the claim.
+\end{proof}
+% Check: sanity.out part C, 360 random adaptive trees (N = 4, 5, 8; workspace 1, 2): max over t of
+% [succ(<= t) - bound] = 1.7e-16.  Grover at N = 1024, t = 12: 0.495979 against the bound 0.496346.
+
+\begin{lemma}[truncation]\label{lem:co-trunc}
+Let $A$ be an algorithm of Definition~\ref{def:s-alg} and $t\ge0$. Let $A_t$ be the tree obtained by replacing every query node $v$ with $a(v)=t$, together with its subtree, by an operation node with the $N$ operators $N^{-1/2}I$ whose children are halt nodes with outputs $1,\dots,N$. Then $A_t$ is an algorithm of Definition~\ref{def:s-alg}, every query node of $A_t$ has $a\le t-1$, and
+\[ s_x(A_t)=s_x^{\le t}(A)+\tfrac1NP_x(Q_x>t)\qquad\text{for every }x. \]
+\end{lemma}
+\begin{proof}
+The new operation nodes satisfy $\sum_{y}(N^{-1/2}I)^*(N^{-1/2}I)=I$; their children are leaves and halt nodes; nothing depends on $x$; every other surviving node keeps its kind, operators and children. The query nodes of $A$ with $a\ge t$ are removed (each has a query ancestor or itself with $a=t$), so every query node of $A_t$ has $a\le t-1$. Branch vectors of surviving nodes are unchanged, being products of the same operators along the same path. A halt node $h$ of $A$ with $a(h)\le t$ survives (a removed node has a query ancestor-or-self with $a=t$, which would force $a(h)\ge t+1$), and conversely every surviving halt node of $A$ has $a\le t$. The new halt node with output $x$ below the replacement of $v$ has $p_x=p_x(v)/N$; summing over $v$ gives $\frac1NP_x(Q_x>t)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:co-quant}]
+(i) Let $\sigma_t=\sin^2(\min(\theta+t\beta,\pi/2))$. By Lemma~\ref{lem:co-trunc}, $A_t$ is an algorithm of Definition~\ref{def:s-alg} whose halt nodes all have $a\le t$, so Lemma~\ref{lem:co-fixed} applied to $A_t$ gives $\frac1N\sum_xs_x(A_t)\le\sigma_t$. Since $A$ is zero-error, it halts with probability one, its halt nodes with output $\ne x$ have $p_x=0$ (Lemma~\ref{lem:s-tree}(iii)), and the halt nodes with $a>t$ lie in the subtrees of the query nodes with $a=t$; by Lemma~\ref{lem:s-tree}(ii) in each such subtree, $s_x^{\le t}(A)\ge1-P_x(Q_x>t)$. Averaging, $1-\bar P(t)+\bar P(t)/N\le\sigma_t$, which is the first claim. If $t<(u-\theta)/\beta$, then $\theta+t\beta<u<\pi/2$ and $\bar P(t)>\cos^2u/(1-1/N)>\delta$; so $t^{\mathrm{avg}}_\delta\ge\lceil(u-\theta)/\beta\rceil$. For the explicit form, $1/\beta=\kappa/2\ge(\sqrt N-4/\sqrt N)/2$ (Lemma~\ref{lem:s-kappa}, $t=\sqrt N$), so with $u\le\pi/2$
+\[ \frac{u-\theta}\beta\ \ge\ \frac u2\sqrt N-\frac{2u}{\sqrt N}-\frac{\theta\sqrt N}2\ \ge\ \frac u2\sqrt N-\frac\pi{\sqrt N}-0.5054, \]
+because $\theta\sqrt N=\sqrt N\arcsin(1/\sqrt N)$ decreases in $N$ (as $\arcsin y/y$ increases in $y$) and equals $4\arcsin\frac14=1.01073$ at $N=16$. (If $u<\theta$ the right side is negative and the bound is trivial.)
+
+(ii) The algorithm $\mathcal A^*_j$ ($K=\C$, $\psi_0=\ket s\ket-$, notation of Section~\ref{sec:upper}): in each round, $j$ Grover iterations (query node, then the operation node $D\otimes I$), then the address measurement $(\ket y\bra y\otimes I)_{y\in[N]}$; on outcome $y$ the unitary $I\otimes XH$ (it maps $\ket-$ to $\ket0$), a query node, and the marker measurement $(I\otimes\ket b\bra b)_{b=0,1}$; on $b=1$ a halt node with output $y$; on $b=0$ an $x$-independent unitary $V_y$ with $V_y\ket y\ket0=\ket s\ket-$, followed by the next round. Every operator is independent of $x$, so this is an algorithm of Definition~\ref{def:s-alg} (with infinite paths). At the start of a round every branch vector is a multiple of $\ket s\ket-$; after $j$ iterations it is the same multiple of $\ket{w_x(\varphi_j)}\ket-$ (Lemma~\ref{lem:rs-run}'s computation); outcome $y$ has relative probability $|\ip y{w_x(\varphi_j)}|^2$; the verify query maps $\ket y\ket0$ to $\ket y\ket{[y=x]}$, so $b=1$ occurs exactly when $y=x$, the output is then correct, and on $b=0$ the vector is a multiple of $\ket y\ket0$, which $V_y$ returns to a multiple of $\ket s\ket-$. So each round halts, correctly, with probability $p=\sin^2((2j+1)\theta)$, independently of the past, and makes $j+1$ queries on every branch that starts it. Hence $P_x(Q_x>t)=(1-p)^{\lfloor t/(j+1)\rfloor}$, the algorithm is zero-error when $p>0$, and $T_x=(j+1)/p$. In particular $P_x(Q_x>j+1)=1-p$, and $1-p\le\delta$ means $(2j+1)\theta\in[u,\pi-u]$. If $j=0$, then $u\le\theta\le\pi/4<\pi-u$. If $j\ge1$, then $u\le(2j+1)\theta<u+2\theta$, and $u+2\theta\le\pi-u$ is equivalent to $\theta\le\pi/2-u$, that is $\sin\theta\le\cos u$, that is $1/N\le\delta$. Finally $j+1\le(u/\theta-1)/2+2=u/(2\theta)+3/2$, and $1/\theta\le\sqrt N$ because $\theta\ge\sin\theta$. For the last remark, $\sqrt{N-1}\le1/\tan\theta\le1/\theta\le\sqrt N$ and $\sqrt N-\sqrt{N-1}\le1/\sqrt N$.
+\end{proof}
+% Checks (anc/costs): sanity.out part D, N in {16, 64, 256, 1024, 4096, 2^20}, delta in {0.01, 0.1, 0.5, 0.9}: the
+% integer lower bound of (i) and the best A*_j quantile differ by exactly 1 for N >= 64 (e.g. N = 2^20,
+% delta = 0.5: 402 and 403), and both lie in the window.
+
+\subsection{Bounded error}
+
+Here $f$ and $\hat f$ are as in Section~\ref{sec:co-eps}.
+
+\begin{lemma}\label{lem:co-fhat}
+$\hat f$ is concave, nonincreasing and continuous on $[0,1]$, with $\hat f(0)=\gam$ and $\hat f(1)=\frac1{2N}$.
+\end{lemma}
+\begin{proof}
+The constant $\gam=\max f$ is a concave majorant, so $f\le\hat f\le\gam$ and $\hat f(0)=\gam$. If $s<s'$ and $\hat f(s)<\hat f(s')$, concavity on $0<s<s'$ gives $\hat f(s)\ge(1-s/s')\hat f(0)+(s/s')\hat f(s')\ge\hat f(s')$, a contradiction; so $\hat f$ is nonincreasing. A concave function on $[0,1]$ is continuous on $(0,1)$; at $0$ it is continuous because it is nonincreasing, bounded by $\gam=\hat f(0)$, and $\hat f(s)\ge(1-s)\hat f(0)+s\hat f(1)$. At $1$: given $\nu>0$ pick $\rho>0$ with $f\le f(1)+\nu$ on $[1-\rho,1]$ (continuity of $f$) and put $K=\gam/\rho$. The affine function $f(1)+\nu+K(1-s)$ majorizes $f$ on $[0,1]$, so it majorizes $\hat f$; hence $\hat f(1)\le f(1)+\nu$ and $\limsup_{s\to1}\hat f(s)\le f(1)+\nu$ for every $\nu$, while $\hat f(1)\ge f(1)$ and $\hat f(s)\ge(1-s)\hat f(0)+s\hat f(1)\to\hat f(1)$. So $\hat f(1)=f(1)$ and $\hat f$ is continuous at $1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:co-eps-low}]
+Assume $T_{\mathrm{avg}}<\infty$. For $v\in F_M$ with $W_v>0$ put $\sigma_v=p_{\mathrm{out}(v)}(v)/(NW_v)\in[0,1]$ if $v$ is a halt node and $\sigma_v=0$ otherwise. We claim $V(C_v,W_v)\le W_vf(\sigma_v)$. For a non-halt node this is $V\le\gam W_v$ (Lemma~\ref{lem:s-V}(i)). For a halt node write $\sigma_v=\sin^2\alpha$; Lemma~\ref{lem:co-cap} gives $\varphi_v\ge\alpha-\theta$, and also $\varphi_v\ge0$, so $V(C_v,W_v)=W_vG(\varphi_v)\le W_vG(\max(\alpha-\theta,0))=W_vf(\sigma_v)$ because $G$ is nonincreasing. Now $\sum_{v\in F_M}W_v=1$ (Lemma~\ref{lem:s-tree}(i)) and $\sum_{v\in F_M}W_v\sigma_v=\frac1N\sum_xs_x^{(M)}=:\bar s^{(M)}$. Concavity of $\hat f$ with countably many weights (if $\bar s^{(M)}\in(0,1)$ take a supporting line of $\hat f$ at $\bar s^{(M)}$; if $\bar s^{(M)}\in\{0,1\}$ all $\sigma_v$ with $W_v>0$ equal it) gives
+\[ \sum_{v\in F_M}V(C_v,W_v)\le\sum_{v\in F_M}W_v\hat f(\sigma_v)\le\hat f(\bar s^{(M)}). \]
+With Lemma~\ref{lem:s-mono} and $\sum_{v\in Q_M}W_v\le T_{\mathrm{avg}}$, $\kappa\gam=\Phi_0\le\Phi_M\le\kappa\hat f(\bar s^{(M)})+T_{\mathrm{avg}}$. As in the proof of Theorem~\ref{thm:S}, $\bar s^{(M)}\uparrow\bar s$, and $\hat f$ is continuous (Lemma~\ref{lem:co-fhat}), so $T_{\mathrm{avg}}\ge\kappa(\gam-\hat f(\bar s))$. The second statement follows because $\hat f$ is nonincreasing.
+\end{proof}
+
+Corollary~\ref{cor:co-zero} is the zero-error case of Theorem~\ref{thm:co-eps-low}.
+% Numbers (eps_bounds.out): N = 256: kappa(gam - 1/(2N)) = 10.225118 against kappa gam(1-1/N) = 10.216223
+% and T(R_j*) = 10.262624; N = 4096: 41.118233, 41.116004, 41.130152.
+
+\begin{lemma}\label{lem:co-lin}
+Let $N\ge10$ and $c_*=\gam/(2\gam-1)\approx2.251938$. Then $f(s)\le\gam(1-s)+c_*/N$ for every $s\in[0,1]$, hence also $\hat f(s)\le\gam(1-s)+c_*/N$.
+\end{lemma}
+\begin{proof}
+Write $s=\sin^2\alpha$, $\alpha\in[0,\pi/2]$, $\psi=\alpha-\theta$, and $D=f(s)-\gam\cos^2\alpha$. Note $2\gam-1=\pi/4-1/2>0$ and $\gam\le c_*$.
+
+(a) $\alpha\le\theta$: $D=\gam\sin^2\alpha\le\gam/N\le c_*/N$.
+
+(b) $\psi\in[\pi/4,\pi/2-\theta]$: put $\tau=\pi/2-\alpha\in[0,\pi/4-\theta]$, so $\pi/2-\psi=\tau+\theta$ and $D=\frac12\sin^2(\tau+\theta)-\gam\sin^2\tau$. With $a=\sin\tau\ge0$, $b=\sin\theta$ and $\sin(\tau+\theta)\le a+b$,
+\[ D\le\tfrac12(a+b)^2-\gam a^2=c_*b^2-\tfrac{2\gam-1}2\Bigl(a-\frac b{2\gam-1}\Bigr)^2\le c_*b^2=\frac{c_*}N; \]
+the identity holds because $\frac12-c_*=-\frac1{2(2\gam-1)}$.
+
+(c) $\psi\in[0,\pi/4]$: $D=\chi(\psi):=\gam\sin^2(\psi+\theta)-\psi/2$. Here $\chi''(\psi)=2\gam\cos(2\psi+2\theta)\ge0$ on $[0,\pi/4-\theta]$, so $\chi$ is convex there and bounded by its values at the endpoints. On $[\pi/4-\theta,\pi/4]$, $2\psi+2\theta\in[\pi/2,\pi/2+2\theta]$, so $\chi'(\psi)=\gam\sin(2\psi+2\theta)-\frac12\ge\gam\cos2\theta-\frac12=\gam(1-\frac2N)-\frac12>0$, the last step because $N\ge10>2/(1-1/(2\gam))=9.008$. So $\chi\le\max(\chi(0),\chi(\pi/4))$ on $[0,\pi/4]$. Now $\chi(0)=\gam/N$, and $\psi=\pi/4$ is covered by (b).
+
+Since $\alpha\le\pi/2$ forces $\psi\le\pi/2-\theta$, the cases are exhaustive. The affine right side is a concave majorant of $f$, so it majorizes $\hat f$.
+\end{proof}
+% Check: eps_bounds.out, c(N) = N max_s [f(s) - gam(1-s)] = 1.215901 (N = 10), 2.127981 (256), 2.243328 (4096),
+% 2.251903 (10^6), limit 2.251938 = c0; all sampled N >= 4 are below c0.
+
+\begin{proof}[Proof of Corollary~\ref{cor:co-eps-lin}]
+The first inequality is Theorem~\ref{thm:co-eps-low} with Lemma~\ref{lem:co-lin}. For the second, $\kappa\ge\sqrt N-4/\sqrt N$ (Lemma~\ref{lem:s-kappa}) and $\gam\bar s\ge0$ give $\kappa\gam\bar s\ge\gam\bar s\sqrt N-4\gam/\sqrt N$ (using $\bar s\le1$), and $\kappa=2/\arcsin(2/\sqrt N)\le\sqrt N$ gives $\kappa c_*/N\le c_*/\sqrt N$. Finally $4\gam+c_*=4.82274$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:co-mix}]
+Both root operators satisfy $qI+(1-q)I=I$, so this is an algorithm of Definition~\ref{def:s-alg} (Remark~\ref{rem:s-reduce}(b)). The first branch is reached with probability $q$, is zero-error and costs $T(\mathcal R_{j^*})$ (Theorem~\ref{thm:rs-cost}); the second makes no query and outputs $x$ with probability $1/N$. So $s_x=q+(1-q)/N=1-(1-q)(1-1/N)=1-\varepsilon$ and $T_x=qT(\mathcal R_{j^*})$. Finally $q\le1-\varepsilon$ and Theorem~\ref{thm:rs-main}.
+\end{proof}
+% Numbers (eps_bounds.out, columns lower thm:co-eps-low (fhat, computed hull), linear cor:co-eps-lin,
+% mixture, (1-eps)gam, (1-2eps)gam; all divided by sqrt N), N = 4096:
+%   eps = 0.01: 0.635624 0.635619 0.636230 0.636272 0.629845
+%   eps = 0.1 : 0.577825 0.577785 0.578377 0.578429 0.514159
+%   eps = 0.5 : 0.320944 0.320748 0.321251 0.321350 0.000000
+
+\begin{proof}[Proof of Proposition~\ref{prop:co-lossy}]
+$c(\varphi)=\cos\varphi\cos(\varphi-2\theta)/\cos^2\theta=(\cos(2\varphi-2\theta)+\cos2\theta)/(2\cos^2\theta)$ is strictly decreasing on $[\theta,\pi/2+\theta]$. Since $\theta\le\varphi_j<\varphi_{j+1}\le\psi\le\pi/2$, $c_j>c_{j+1}\ge c(\psi)$, so $p'\in(0,1]$. The two summands of $v'_x$ have orthogonal flags, so $\ip{v'_x}{v'_{x'}}=p'c(\psi)+(1-p')c_j=c_j-p'(c_j-c(\psi))=c_{j+1}$ for $x\ne x'$, and $1$ for $x=x'$ (Lemma~\ref{lem:rs-gram}); these are the inner products of the $u_x$. Lemma~\ref{lem:rs-iso} gives $U_{j,\psi}$, independent of $x$. The proof of Lemma~\ref{lem:rs-run} goes through with $p'$ in place of $p$, except that $\psi_x(a_k)=(1-p')^{k/2}\sqrt{p'}\ket{w_x(\psi)}\ket-\ket1$, so the address measurement outputs $y$ with probability $(1-p')^kp'|\ip y{w_x(\psi)}|^2$, which is $(1-p')^kp'\sin^2\psi$ for $y=x$. Summing over $k$, the run halts with probability $1$ and $s_x=\sin^2\psi$. The query nodes are $q_1,\dots,q_{j+1}$ and $\ell_k$ with $p_x(\ell_k)=(1-p')^{k+1}$, so $T_x=j+1/p'$ as in Theorem~\ref{thm:rs-cost}. For $\psi=\pi/2$, $c(\psi)=0$, $\ket{w_x(\pi/2)}=\ket x$ and $p'=1-c_{j+1}/c_j=p_j$ (Lemma~\ref{lem:rs-p}). For $\psi=\varphi_{j+1}$, $p'=1$ and the first round halts surely in the state $\ket{w_x(\varphi_{j+1})}$.
+\end{proof}
+% Check: eps_bounds.out, tree simulation at N = 16 (j = 1), 64 (j = 3), 37 (j = 2), four psi each: Gram error
+% <= 3.8e-15, |T_x - formula| <= 1.1e-14, |s_x - sin^2 psi| <= 1.7e-14.
+
+% ---------------------------------------------------------------------------------------------------------
+% UNPROVED: S_N-reduced dynamic program with error halting (drafts/v5/C/dp_eps.py (not in anc), a copy of the dp_k1
+% model of ideation/opus_e with a Lagrangian error cost; the reduction from all algorithms to the DP
+% is UNPROVED, as for dp_k1).  T*_DP(N, eps)/sqrt N (Legendre transform, golden section in lambda):
+%   N     eps=0.01  0.05      0.1       0.2       0.5       zero-error T0      T(R_j*)
+%   256   0.629818  0.602497  0.570656  0.506973  0.315925  10.2561179         10.2626237
+%   1024  0.634165  0.608507  0.576448  0.512328  0.319970  20.5525348         20.5527771
+%   4096  0.635742  0.610049  0.577933  0.513701  0.321004  41.1258903         41.1301516
+% (dp_eps_N256.out, dp_eps_N1024.out, dp_eps_N4096.out).  DP minus lossy hull: -0.0062..-0.0029 queries
+% (N = 256), -0.0002..-0.0001 (1024), -0.0042..-0.0021 (4096): the DP finds nothing beyond prop:co-lossy
+% except its zero-error advantage T0 < T(R_j*) (stream A's question).  DP minus the proved lower bound
+% thm:co-eps-low: +0.030..+0.015 (256), +0.015..+0.0075 (1024), +0.0076..+0.0038 (4096) queries.
+% ---------------------------------------------------------------------------------------------------------
+
+\subsection{Non-uniform priors}
+
+\begin{proof}[Proof of Theorem~\ref{thm:co-sub}]
+Replace $W_v,\mu_v,C_v$ by $W^X_v=\frac1k\sum_{x\in X}p_x(v)$, $\mu^X_v=\frac1k\sum_{x\in X}\psi_x(v)$, $C^X_v=\norm{\mu^X_v}^2$, and go through Section~\ref{sec:standard} with $X$ in place of $[N]$ and $k$ in place of $N$.
+Lemma~\ref{lem:s-tree}: (i) and (ii) are per $x$; (iii) holds for $x\in X$ with the same proof.
+Lemma~\ref{lem:s-mean}: the proof is an average over the index set; it holds verbatim over $X$.
+Lemma~\ref{lem:s-query}: $\mu^X_u=\mu^X_v-\frac2k\sum_{x\in X}\Pi_x\psi_x$, and $\sum_{x\in X}\Pi_x$ is an orthogonal projector with $\sum_{x\in X}\norm{\Pi_x\mu}^2\le\norm\mu^2$, $\sum_{x\in X}\norm{d_x}^2=k(W^X-C^X)$; so $\sqrt{C^X_u}\ge(1-\frac2k)\sqrt{C^X_v}-\frac2{\sqrt k}\sqrt{W^X_v-C^X_v}$.
+Lemmas~\ref{lem:s-g}, \ref{lem:s-V}, \ref{lem:s-G} do not involve $N$. Lemma~\ref{lem:s-step} holds with $k$, $\beta_k$, $\kappa_k$, since its proof uses only $k\ge4$, $\sin\beta_k=2/\sqrt k$ and $\cos\beta_k\le1-2/k$. Lemma~\ref{lem:s-mono} then holds for $\Phi^X_M=\kappa_k\sum_{F_M}V(C^X_v,W^X_v)+\sum_{Q_M}W^X_v$, with $\Phi^X_0=\kappa_k\gam$ (at the root $\mu^X=\psi_0$) and $\sum_{Q_M}W^X_v\le T^X_{\mathrm{avg}}$.
+End: let $h\in F_M$ be a halt node with output $y$. By (iii) for $x\in X$, $p_x(h)=0$ for $x\in X\setminus\{y\}$. If $y\notin X$, then $W^X_h=0$ and $V=0$. If $y\in X$, then $k\mu^X_h=\psi_y(h)$, $C^X_h=W^X_h/k$ and $V(C^X_h,W^X_h)=W^X_hg(1/k)=W^X_h/(2k)$. Non-halt nodes have $V\le\gam W^X$, and their total weight is $1-H_M$, where $H_M$, the total $W^X$-weight of the halt nodes of $F_M$, is at least $\frac1k\sum_{x\in X}s^{(M)}_x\to1$. So $\kappa_k\gam\le\kappa_k\bigl(\frac{H_M}{2k}+\gam(1-H_M)\bigr)+T^X_{\mathrm{avg}}$, and $M\to\infty$ gives the first inequality. The second is $\gam\ge\frac12$. For the third, Lemma~\ref{lem:s-kappa} with $t=\sqrt k$ gives $\kappa_k\ge\sqrt k-4/\sqrt k$, so $\kappa_k\gam(1-\frac1k)\ge\gam(\sqrt k-\frac4{\sqrt k})(1-\frac1k)\ge\gam\sqrt k-\frac{5\gam}{\sqrt k}$, and $5\gam=3.21\le4$.
+\end{proof}
+% LIT.md (iv) asked whether many idle addresses are allowed: yes; only sum_{x in X} Pi_x being a projector
+% is used, and the N - k other addresses are never marked in the average.
+
+\begin{lemma}\label{lem:co-L}
+For every $k\ge1$ and $X$ with $|X|=k$, every algorithm zero-error on $X$ has $T^X_{\mathrm{avg}}\ge B(k)$, and $B(k)\ge\gam\sqrt k-4/\sqrt k$.
+\end{lemma}
+\begin{proof}
+$k=1$ is trivial. For $k\ge2$, the proof of Lemma~\ref{lem:s-one} with $x\in X\setminus\{y\}$ gives $T_x\ge1$ for $x\in X$. For $k\ge4$ add Theorem~\ref{thm:co-sub}. The last claim is Theorem~\ref{thm:co-sub} for $k\ge4$, and for $k\le3$ its right side is negative ($\gam\sqrt3-4/\sqrt3<0$).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:co-prior}]
+$\lambda_k\ge0$, $\sum_k\lambda_k=\sum_kq_k=1$ (Abel summation), and $\sum_{k\ge x}\lambda_k/k=q_x$. So $T_A(q)=\sum_xT_x\sum_{k\ge x}\lambda_k/k=\sum_k\lambda_kT^{[k]}_{\mathrm{avg}}\ge\sum_k\lambda_kB(k)$ by Lemma~\ref{lem:co-L}, since $A$ is zero-error on $[k]$. By Abel summation again, $\sum_k\lambda_k\sqrt k=\sum_xq_x(x^{3/2}-(x-1)^{3/2})$ and $\sum_k\lambda_k/\sqrt k=\sum_xq_x(\sqrt x-\sqrt{x-1})\le\sum_xq_x/\sqrt x$. Further $x^{3/2}-(x-1)^{3/2}=\frac32\int_{x-1}^x\sqrt y\,dy\ge\frac34(\sqrt x+\sqrt{x-1})\ge\frac32\sqrt x-\frac3{4\sqrt x}$, by the trapezoid inequality for the concave $\sqrt y$ and $\sqrt{x-1}\ge\sqrt x-1/\sqrt x$ (square both sides; $1/x\le1$). With $B(k)\ge\gam\sqrt k-4/\sqrt k$ this gives the middle bound, and $\frac{3\gam}2=0.96405$, $\frac{3\gam}4+4=4.48202$, $\sum_xq_x/\sqrt x\le1$.
+\end{proof}
+% Check: sanity.out part F, priors at N = 10^4 and 10^6 (uniform, x^-0.5, x^-1, x^-1.5, x^-2, geometric):
+% mixture bound, corollary, Montanaro's 0.206 S1 - 1 and the staged algorithm, all consistent.
+
+\begin{proof}[Proof of Proposition~\ref{prop:co-staged}]
+Stages $l=0,1,2,\dots,L$ with $k_l=\min(4^l,N)$ and $L$ least with $k_L=N$. In stage $l$ write $k=k_l$, $\theta_k=\arcsin(1/\sqrt k)$, $m=\lceil\pi/(4\theta_k)-1/2\rceil$ and $\theta'=\pi/(2(2m+1))\le\theta_k$; let $\omega\in[0,\pi/2]$ with $\sin\omega=\sin\theta'/\sin\theta_k$. Use an ancilla qubit $a$ and the spare qubit of Remark~\ref{rem:s-reduce}(f) in the workspace. Start from $\Psi=\ket{s_k}\otimes(\cos\omega\ket0_a+\sin\omega\ket1_a)$ with $\ket{s_k}=k^{-1/2}\sum_{y\le k}\ket y$, marker $\ket-$. One iteration is a query controlled by $a$ (Remark~\ref{rem:s-reduce}(f): operation, query, operation nodes, one query), which multiplies $\ket x\ket1_a\ket-$ by $-1$ and fixes the rest, followed by the reflection $2\ket\Psi\bra\Psi-I$ (on the address and ancilla). If $x\le k$, the component of $\Psi$ on $\ket x\ket1_a$ has amplitude $\sin\theta_k\sin\omega=\sin\theta'$, and $m$ iterations rotate it to angle $(2m+1)\theta'=\pi/2$: the state is exactly $\ket x\ket1_a\ket-$ (up to a phase). If $x>k$, every vector in play has address in $[k]$, the controlled query acts as the identity, and the state after $m$ iterations does not depend on $x$. Then measure the address and the ancilla, apply $XH$ to the marker, make one verify query and measure the marker, as in $\mathcal A^*_j$; on $1$ halt with the measured address; on $0$, if $l<L$, apply an $x$-independent unitary (depending on the measured outcomes) that prepares the initial state of stage $l+1$, and if $l=L$ go to a halt node with output $1$ (it has $p_x=0$ for every $x$, since stage $L$ halts surely when $x\le k_L=N$). Outputs are verified, so the algorithm never errs; for $x\le k_l$ stage $l$ halts with probability one, and $k_L=N$, so it is zero-error.
+Stage $0$ has $k=1$, $m=0$ and costs $1$ query. For $k\ge2$, $\theta_k\ge1/\sqrt k$ gives $m\le\frac\pi4\sqrt k+\frac12$ and the stage costs $m+1\le\frac\pi42^l+\frac32$. If $x\ge2$ and $l(x)\ge1$ is its stage ($4^{l(x)-1}<x$), then $T_x\le1+\sum_{l=1}^{l(x)}(\frac\pi42^l+\frac32)\le1+\frac\pi4(2^{l(x)+1}-2)+\frac32l(x)<\pi\sqrt x-\frac\pi2+1+\frac32(\log_4x+1)$, using $2^{l(x)}<2\sqrt x$ and $l(x)<\log_4x+1$. For $x=1$, $T_1=1$, below the same expression. Average over $q$ and use $\frac52-\frac\pi2\le1$ and $\log_4x\le\frac{2}{e\ln4}\sqrt x\le0.531\sqrt x$ (the maximum of $\ln x/\sqrt x$ is $2/e$); $\pi+1.5\cdot0.531=3.938$.
+\end{proof}
+% Check: sanity.out part F: exactness of every stage at N = 5, 20, 70 to 5.3e-15, x-independence for x > k
+% exact; staged T_x minus the bound <= 0 for N up to 10^6.  At the uniform prior (N = 10^6) the algorithm
+% costs 1361.8 = 2.12 gam sqrt N, so it is not sharp; the sharp constant for general priors is OPEN.
+

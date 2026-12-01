@@ -1,0 +1,60 @@
+% v9 (writer E): condensed from versions/v8/sections/cells_ub.tex; proofs in app_E.tex.
+% Certificate: anc/cells_ub/certify_cells.py (output certify_out.txt); finite-N check: check_exact.py (check_exact_out.txt).
+\subsection{The cells $(4,2)$, $(8,2)$ and $(2,4)$}\label{sec:cells-ub}
+
+For these cells the algorithm searches in \emph{stages}. A stage is labelled by the number $k'\in\{1,\dots,k\}$ of marked items not yet found; it searches the set $R=[N]\setminus F$ of $n=N-k+k'$ addresses, where $F$ is the set of the $k-k'$ marked items found so far. Every quantity of a stage depends on $(m,k',n)$; we write $L=\min(m,k')$, $s=k'+m-2$,
+\[ g_0=\sqrt{mk'},\qquad g_1=\sqrt{2(m-1)(k'-1)},\qquad |g|=\sqrt{g_0^2+g_1^2}. \]
+For the three cells $L\le2$ at every stage, and $L=1$ exactly when $k'=1$. We use $[v]_\times$, $R(v,\alpha)=\exp(\alpha[v]_\times)$ for a unit vector $v\in\R^3$, and the basis $\epsilon_0,\epsilon_1,\epsilon_2$ of $\R^3$ as in Section~\ref{sec:mk-ub}. In the plane, $J=\bigl(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\bigr)$ and $R_2(\alpha)=\exp(\alpha J)$. Norms of matrices are operator norms.
+
+What changes from Section~\ref{sec:mk-ub} is the invariant space. A state of a stage is a function on the $m$-subsets of $R$, and the level projectors $\mathsf P_0,\dots,\mathsf P_m$ split this space by the degree of a function as a symmetric function of $m$ addresses. On the functions invariant under the permutations of $R$ that fix the remaining marked set, the level basis $e_0,\dots,e_L$ consists of orthogonal polynomials of the hypergeometric weights (Lemma~\ref{lem:cu-level}), and one round of an all-on walk is a rotation of $\R^{L+1}$ with explicit angle $\theta_n$ (and axis $v_n$ if $L=2$), while two rounds of a walk with pattern $(0,1)$ or $(1,0)$ are a product of two such rotations (Lemmas~\ref{lem:cu-entries} and~\ref{lem:cu-rot}). A click measures all $m$ address registers and the verification round tells which of them are marked. If $i$ of them are and $0<i<k'$, the algorithm continues with the stage $k'-i$ on the remaining addresses (the \emph{composite rule}).
+
+\paragraph{Plans and the limit model.} A \emph{stage schedule} for $(m,k')$ is a finite sequence of segments $\sigma=1,\dots,T$; segment $\sigma$ is a triple $(\mathbf c_\sigma,\tau_\sigma,\mathcal C_\sigma)$ of a pattern $\mathbf c_\sigma$, which is $(1)$ if $L=1$ and one of $(1,1)$, $(0,1)$, $(1,0)$ if $L=2$, a rational $\tau_\sigma$, and a set $\mathcal C_\sigma$ of clicks $(j,\beta)$ with distinct levels $j\in\{1,\dots,L\}$ and angles $\beta\in(0,\pi/2]$ (the plans below use angles up to $1.4722$; nothing in the proofs uses $\beta\le\pi/2$, as $E_0,E_1$ form an instrument for every real $\beta$). A \emph{plan} $P_{m,k}$ is a stage schedule $P^{(k')}$ for every $k'\in\{1,\dots,k\}$. The plans $P_{4,2}$, $P_{8,2}$, $P_{2,4}$ are the files \texttt{plan\_42.json}, \texttt{plan\_82.json}, \texttt{plan\_24.json} of \texttt{anc/cells\_ub} (stage schedules of $20$ and $60$ segments for $(4,2)$ and $(8,2)$; $16$, $32$, $47$, $48$ for $(2,4)$; read by \texttt{sched.from\_json}). For a pattern $\mathbf c=(c_0,\dots,c_{L-1})$ let
+\[ G_{\mathbf c}=\sum_{j<L}c_jg_j\bigl(\ket{\epsilon_{j+1}}\bra{\epsilon_j}-\ket{\epsilon_j}\bra{\epsilon_{j+1}}\bigr), \]
+so $G_{(1)}=g_0J$, $G_{(1,1)}=|g|[v_\infty]_\times$ with $v_\infty=(g_1,0,g_0)/|g|$, $G_{(0,1)}=g_1[\epsilon_0]_\times$ and $G_{(1,0)}=g_0[\epsilon_2]_\times$.
+
+\begin{definition}[limit model]\label{def:cu-limit}
+For a stage schedule $P^{(k')}$ let $x=\epsilon_0\in\R^{L+1}$, $E=0$, $p_1=\dots=p_L=0$, and for $\sigma=1,\dots,T$: $E\leftarrow E+\frac12|\tau_\sigma|\,|x|^2$; $x\leftarrow\exp(\tau_\sigma G_{\mathbf c_\sigma})x$; then for each $(j,\beta)\in\mathcal C_\sigma$, $p_j\leftarrow p_j+\sin^2\beta\,x_j^2$ and $x_j\leftarrow\cos\beta\,x_j$. Write $E(k')$, $p_j(k')$ for the final values and $d(k')=\sum_{j=1}^Lp_j(k')$. If $d(k')>0$ for all $k'$, put
+\[ V(k')=\frac{E(k')+\sum_{1\le j\le L,\ j<k'}p_j(k')\,V(k'-j)}{d(k')},\qquad F(P_{m,k})=V(k). \]
+\end{definition}
+
+The order of the clicks within a segment does not matter, since they act on different coordinates. Definition~\ref{def:cu-limit} is the recursion of \texttt{cert.py} in \texttt{anc/cells\_ub} (function \texttt{value}).
+
+\paragraph{The algorithm and its cost.} In the algorithm $\mathcal A_N(P)$ (Definition~\ref{def:cu-alg}) a segment with $\tau_\sigma\ne0$ is $K_\sigma$ rounds, where $K_\sigma=\lfloor|\tau_\sigma|\sqrt n/2+\frac12\rfloor$ for the all-on patterns $(1)$ and $(1,1)$ and $K_\sigma=2\lfloor|\tau_\sigma|\sqrt n/4+\frac12\rfloor$ otherwise; the sign of $\tau_\sigma$ sets the order of query and reflection. The reduced recursion of a stage, \eqref{eq:cu-cost} in Appendix~\ref{app:E-cells}, runs the plan on the level-basis matrices at finite $n$; it gives the query weight $E_n$ of an attempt, the weight $d_n(k')$ with which an attempt halts or descends to a lower stage, and the cost $V_n(k')$.
+
+\begin{theorem}[exact cost and zero error]\label{thm:cu-cost}
+Let $N\ge m+k$, and suppose that for every $k'\in\{1,\dots,k\}$ the stage size $n=N-k+k'$ satisfies $n\ge m+k'$, $n>mk'$ and $d_n(k')>0$. Then $\mathcal A_N(P)$ is zero-error and $T_S=T_{\mathrm{avg}}=V_N(k)$ for every $S\in\cS$.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+By induction on $k'$: a copy of the stage-$k'$ tree that receives a vector $\phi$ costs $\norm\phi^2V_n(k')$ and halts correctly with weight $\norm\phi^2$. On the no-click path the branch vector lies in the image of the invariant space, so the attempt follows the reduced recursion. A click at level $j$ lands in the orbit $O_i$ with weight $q_{j,i}$, the verification round reveals $i$ with certainty, and a lower stage costs $V_{n-i}(k'-i)$ whichever $i$ marked items were found, since its reduced matrices depend only on $(m,k'-i,n-i)$. Restarts give a geometric series. The full proof is in Appendix~\ref{app:E-cells}.
+\end{proof}
+
+The bound $B(k',n)$ is defined recursively in $k'$ by \eqref{eq:cu-Bdef} in Appendix~\ref{app:E-cells}, from explicit $O(1/\sqrt n)$ and $O(1/n)$ error terms of the angles, axes and segments.
+
+\begin{theorem}[the limit]\label{thm:cu-limit}
+Let $d(k')>0$ for every $k'$. If $B(k',n)$ is defined, then $d_n(k')>0$, the hypotheses of Theorem~\ref{thm:cu-cost} hold for the stage $(m,k',n)$ and all stages $(m,k'-i,n-i)$ below it, and
+\[ \Bigl|\frac{V_n(k')}{\sqrt n}-V(k')\Bigr|\le B(k',n). \]
+In particular, if $B(k,N)$ is defined, then $|T(\mathcal A_N(P))/\sqrt N-F(P)|\le B(k,N)$.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+The entries $a,b,c$ of the level basis have closed forms (Lemma~\ref{lem:cu-entries}), so the walk angle and axis converge to those of $\exp(\tau G_{\mathbf c})$ with errors bounded in Lemma~\ref{lem:cu-angles}. A walk whose pattern is not all-on is a product of two rotations, controlled by the first-order Trotter bound (Lemma~\ref{lem:cu-rot}). Lemma~\ref{lem:cu-seg} bounds each segment, Lemma~\ref{lem:cu-traj} carries the errors along the recursion, and induction on $k'$ handles the lower stages, which enter through $q_{j,i}$ and the values $V_{n-i}(k'-i)$. The full proof is in Appendix~\ref{app:E-cells}.
+\end{proof}
+
+\begin{theorem}[find-all at $(4,2)$, $(8,2)$, $(2,4)$]\label{thm:cu-ub}
+For each cell $(m,k)$ in $\{(4,2),(8,2),(2,4)\}$, with the plan $P_{m,k}$ above,
+\[ \limsup_{N\to\infty}\frac{\mathrm{opt}(m,k,N)}{\sqrt N}\ \le\ F(P_{m,k})\ <\ c_G(m,k), \]
+and $\mathrm{opt}(m,k,N)\le T(\mathcal A_N(P_{m,k}))<c_G(m,k)\sqrt N$ for every $N\ge N_0(m,k)$. The numbers are:
+\begin{center}
+\begin{tabular}{cccc}
+ $(m,k)$ & $F(P_{m,k})\le$ & $c_G(m,k)\ge$ & $N_0(m,k)$\\\hline
+ $(4,2)$ & $0.37508079232045322702^{(*)}$ & $0.39644468428875118803^{(*)}$ & $19{,}952{,}623{,}150$\\
+ $(8,2)$ & $0.25382279827904891365^{(*)}$ & $0.26787190479425897004^{(*)}$ & $63{,}095{,}734{,}449$\\
+ $(2,4)$ & $0.98050057078697317945^{(*)}$ & $0.98295935217652495420^{(*)}$ & $7{,}943{,}282{,}347{,}243$
+\end{tabular}
+\end{center}
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+Theorems~\ref{thm:cu-cost} and~\ref{thm:cu-limit} give $V_N(k)/\sqrt N\le F(P)+B(k,N)$, and $B(k,N)$ decreases in $N$ and tends to $0$ (Lemma~\ref{lem:cu-mono}). The script \texttt{anc/cells\_ub/certify\_cells.py} encloses $F(P_{m,k})$ and $c_G(m,k)$ and evaluates $B(k,N_0)$ in interval arithmetic; at $N_0$ the bound is below the margin between the starred numbers. The full proof is in Appendix~\ref{app:E-cells}.
+\end{proof}

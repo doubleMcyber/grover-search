@@ -1,0 +1,58 @@
+\section{Several marked items and parallel queries}\label{sec:mk}
+
+Theorem~\ref{thm:S} extends to a general family of oracles, which covers $k$ marked items and rounds of $m$ parallel calls. Theorem~\ref{thm:G} is a paper proof and is not machine-checked; the corresponding bounds for Google's specification, \lean{GroverParallel.fullTargetAny} and \lean{GroverParallel.fullTargetAll}, are proved in Lean (Section~\ref{sec:lean}).
+
+\begin{definition}[generalized adaptive query algorithm]\label{def:g-alg}
+A \emph{generalized adaptive query algorithm} consists of the following data.
+\begin{enumerate}
+\item A finite nonempty set $I$ (the run index), a separable Hilbert space $H$, and for each $i\in I$ a bounded operator $G_i$ on $H$ with $G_i^*=G_i$ and $G_i^2=I_H$ (a self-adjoint involution; it is unitary, since $G_i^*G_i=G_i^2=I_H$). A unit vector $\psi_0\in H$ that does not depend on $i$.
+\item A rooted tree as in Definition~\ref{def:s-alg}, with countably many children at every node, whose nodes are halt nodes, operation nodes and query nodes as there, except that a halt node carries an output $\mathrm{out}(v)\in\mathbb Z$. The tree and the operators $A_{v,j}$ do not depend on $i$.
+\item A relation between integers and run indices, read ``output $z$ is correct for $i$''.
+\end{enumerate}
+The branch vectors are defined as in Definition~\ref{def:s-alg} with $G_i$ in place of $O_x$: $\psi_i(\mathrm{root})=\psi_0$, $\psi_i(vj)=A_{v,j}\psi_i(v)$ at the children of an operation node $v$, and $\psi_i(u)=G_i\psi_i(v)$ at the child $u$ of a query node $v$. Put $p_i(v)=\norm{\psi_i(v)}^2$. The \emph{success probability} is
+\[ s_i=\sum\{p_i(v): v\text{ a halt node whose output }\mathrm{out}(v)\text{ is correct for }i\}, \]
+and the algorithm is \emph{zero-error} if $s_i=1$ for every $i\in I$. The \emph{cost} is $T_i=\sum\{p_i(v):v\text{ a query node}\}\in[0,\infty]$, and the \emph{average cost} is $T_{\mathrm{avg}}=\frac1{|I|}\sum_{i\in I}T_i\le\max_iT_i$.
+\end{definition}
+
+Definition~\ref{def:s-alg} is the case $I=[N]$, $H=\C^N\otimes\C^2\otimes K$, $G_x=O_x$, outputs in $[N]\subseteq\mathbb Z$, and ``$z$ is correct for $x$'' if and only if $z=x$; since $O_x=I-2\Pi_x$ with $\Pi_x$ an orthogonal projector, $O_x^*=O_x$ and $O_x^2=I-4\Pi_x+4\Pi_x^2=I$. An output may be correct for no index. For real $\kappa_e\ge0$, \emph{each output is correct for at most $\kappa_e$ indices} if $|\{i\in I: z\text{ is correct for }i\}|\le\kappa_e$ for every $z\in\mathbb Z$.
+
+\begin{theorem}[Theorem G]\label{thm:G}
+Let a generalized adaptive query algorithm be given, and let $L>0$ and $\kappa_e\ge0$ be real numbers such that
+\begin{enumerate}
+\item[(H1)] $\sum_{i\in I}\norm{G_iu-u}^2\le4L\norm u^2$ for every $u\in H$;
+\item[(H2)] each output is correct for at most $\kappa_e$ indices;
+\item[(H3)] $t=\sqrt{|I|/L}$ satisfies $t\ge2$, and $\kappa_e/|I|\le1/t^2$;
+\item[(H4)] the algorithm is zero-error.
+\end{enumerate}
+Let $\gam=\pi/8+1/4$ and $\kappa=2/\arcsin(2/t)$. Then
+\[ T_{\mathrm{avg}}\ \ge\ \kappa\gam\Bigl(1-\frac{2\kappa_e}{|I|}\Bigr)\ \ge\ \frac{2}{\arcsin(2/t)}\,\gam\,\Bigl(1-\frac2{t^2}\Bigr)\ \ge\ \gam t-\frac4t. \]
+In particular $\max_iT_i$ satisfies the same bounds.
+\end{theorem}
+
+For Definition~\ref{def:s-alg}, (H1) holds with $L=1$, since $\sum_x\norm{O_xu-u}^2=4\sum_x\norm{\Pi_xu}^2=4\norm{\textstyle\sum_x\Pi_xu}^2\le4\norm u^2$ (the $\Pi_x$ have mutually orthogonal ranges). So $t=\sqrt N$, $\kappa_e=1$, $\kappa_e/|I|=1/t^2$, and Theorem~\ref{thm:G} is Theorem~\ref{thm:S}, including its middle term.
+
+\begin{proof}[Proof sketch]
+The proof of Theorem~\ref{thm:S} goes through with the run index $i$ for the marked item, $G_i$ for $O_x$, and $|I|$ for $N$ in averages over runs. Three steps change. In the query lemma, $P_i=\frac12(I-G_i)$ is an orthogonal projector, (H1) reads $\sum_i\norm{P_iu}^2\le L\norm u^2$, and a dual Cauchy--Schwarz bound gives $(1-2/t^2)\sqrt{C_v}-(2/t)\sqrt{W_v-C_v}\le\sqrt{C_u}$ at a query node $v$ with child $u$. The step lemma has $t^2=|I|/L$, not $|I|$, in place of $N$. The end lemma uses (H2), which turns the loss term $2/N$ into $2\kappa_e/|I|$. The full proof is in Appendix~\ref{app:C-mk}.
+\end{proof}
+
+\paragraph{Several marked items and $m$ oracle slots.}
+Fix $N\ge2$, $1\le k\le N$ and $m\ge1$. Let $\mathcal S$ be the set of $k$-element subsets of $[N]$, so $|\mathcal S|=\binom Nk\ge1$. For $S\in\mathcal S$ let $O_S$ be the unitary on $\C^N\otimes\C^2$ with $O_S\ket{y,b}=\ket{y,\,b\oplus[y\in S]}$, and for a separable Hilbert space $K$ let
+\[ O_S^{(m)}=O_S^{\otimes m}\otimes I_K\qquad\text{on}\qquad H_m=(\C^N\otimes\C^2)^{\otimes m}\otimes K. \]
+Factor $l\in[m]$ is slot $l$, with address $y_l$ and marker $b_l$; the vectors $\ket{\bar y,\bar b}=\ket{y_0,b_0}\otimes\dots\otimes\ket{y_{m-1},b_{m-1}}$, $\bar y\in[N]^m$, $\bar b\in\{0,1\}^m$, form an orthonormal basis of $(\C^N\otimes\C^2)^{\otimes m}$. At $m=k=1$, $O^{(1)}_{\{x\}}$ is the oracle $O_x$ of Definition~\ref{def:s-alg}. The two correctness relations for $S\in\mathcal S$ and $z\in\mathbb Z$ are:
+\begin{itemize}
+\item \emph{find-any}: $z$ is correct for $S$ if $z\in S$ (so $0\le z<N$);
+\item \emph{find-all}: $z$ is correct for $S$ if $D(z)=S$, where $D(z)=\{\lfloor z^+/N^j\rfloor\bmod N: j<k\}$ and $z^+=\max(z,0)$.
+\end{itemize}
+
+By Lemma~\ref{lem:par} (Appendix~\ref{app:C-mk}), each $O^{(m)}_S$ is a self-adjoint involution, (H1) holds with $L=m\binom{N-1}{k-1}$, so $t^2=N/(mk)$, and (H2) holds with $\kappa_e=\binom{N-1}{k-1}$ for find-any and $\kappa_e=1$ for find-all, with $\kappa_e/|\mathcal S|\le1/t^2$ in both cases.
+
+\begin{corollary}[$k$ marked items, $m$ slots]\label{cor:g-mk}
+Let $m,k\ge1$ and $N\ge4mk$, and let $t=\sqrt{N/(mk)}$. Every zero-error generalized adaptive query algorithm with $I=\mathcal S$, $H=H_m$, $G_S=O^{(m)}_S$ and the find-any or the find-all relation satisfies
+\[ T_{\mathrm{avg}}=\frac1{\binom Nk}\sum_{S\in\mathcal S}T_S\ \ge\ \frac2{\arcsin(2/t)}\,\gam\,\Bigl(1-\frac2{t^2}\Bigr)\ \ge\ \gam t-\frac4t, \]
+and the same holds for $\max_ST_S$. With the zero-error sharpening, $T_{\mathrm{avg}}\ge\kappa\gam(1-k/N)$ for find-any and $T_{\mathrm{avg}}\ge\kappa\gam(1-1/\binom Nk)$ for find-all, with $\kappa=2/\arcsin(2/t)$.
+\end{corollary}
+\begin{proof}
+$N\ge4mk\ge4k$ gives $1\le k\le N$ (and $N\ge4$), so Lemma~\ref{lem:par} applies: parts (a) and (c) give (H1) with $t^2=N/(mk)\ge4$, and part (d) gives (H2) and $\kappa_e/|I|\le1/t^2$. Theorem~\ref{thm:G} gives the claim. The last sentence is the zero-error sharpening (Appendix~\ref{app:C-sharp}) with $\kappa_e/|I|=k/N$ and $1/\binom Nk$.
+\end{proof}
+
+A round of $m$ parallel calls is one query node, so $T_S$ is the expected number of rounds. The workspace is fixed at the start; unlike Theorem~\ref{thm:S}, the corollary is not claimed for the extensions of Remark~\ref{rem:s-reduce}(c) to (f) (ancillas added during the run, discarding, phase and controlled queries; see Appendix~\ref{app:C-mk}). At $m=k=1$ the find-any case is Theorem~\ref{thm:S}; find-all at $k=1$ has the same bound for a relation that accepts more outputs (Section~\ref{sec:c-mk}). Find-all gets the same displayed bound as find-any because the proof uses the relation only through (H2) and $\kappa_e/|I|\le1/t^2$; its zero-error sharpening is larger (at $N=8$, $k=2$, $m=1$, $1-k/N=3/4$ against $1-1/\binom82=27/28$). We make no claim about how close either bound is to the least cost for $k\ge2$ or $m\ge2$.

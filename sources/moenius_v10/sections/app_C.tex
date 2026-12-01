@@ -1,0 +1,642 @@
+\section{Proofs for Section~\ref{sec:mk}}\label{app:C-mk}
+
+\subsection{Proof of Theorem~\ref{thm:G}}
+
+Throughout, (H1) to (H3) hold, $t=\sqrt{|I|/L}\ge2$, $\beta=\arcsin(2/t)\in(0,\pi/2]$ and $\kappa=2/\beta$; (H4) is used only where named. The tree has countably many nodes, and sums over nodes have nonnegative terms, so they may be regrouped and exchanged. The frontiers $F_M(u)$, $F_M$ and the sets $Q_M$ are those of Section~\ref{sec:standard}; they depend only on the tree. For a node $v$ put
+\[ W_v=\frac1{|I|}\sum_{i\in I}p_i(v),\qquad \mu_v=\frac1{|I|}\sum_{i\in I}\psi_i(v),\qquad C_v=\norm{\mu_v}^2. \]
+
+\begin{remark}[what changes in Section~\ref{sec:standard}]\label{app:C-verb}
+``Verbatim'' means that statement and proof hold word for word with $x\mapsto i$, $[N]\mapsto I$, $O_x\mapsto G_i$, and $N\mapsto|I|$ where $N$ counts the terms of an average over runs. We checked each proof for other uses of $N$, of $O_x=I-2\Pi_x$ and of the outputs.
+\begin{itemize}
+\item Lemma~\ref{lem:s-refine}: verbatim, with mixed initial state and instruments as before it, $\rho_i(u)=G_i\rho_i(v)G_i^*$ below a query node, and $s_i$, $T_i$ as in Definition~\ref{def:g-alg}. Its proof uses only that the oracle is one fixed operator below a query node (``the same computation with the single unitary $O_x$ applies'') and that halt nodes keep their outputs; ``old halt nodes with output $x$'' become the old halt nodes correct for $i$, and the spectral index is renamed to avoid the run index $i$.
+\item Remark~\ref{rem:s-reduce}: (a) (by refinement), (b) ($A_{v,i}=\sqrt{q_i}\,I$) and (g) (a query on some branches only) verbatim. (c) and (d) rest on Lemma~\ref{lem:s-ext}, which conjugates to $\C^N\otimes\C^2\otimes K$, and (e) and (f) on $O_x=I-2\Pi_x$ with the marker $\C^2$; we do not claim (c) to (f) for general $(G_i)$. For $H=H_0\otimes K$, $G_i=G^0_i\otimes I_K$, which includes Lemma~\ref{lem:par}, we expect (c) and (d) with the same proof but have not checked Lemma~\ref{lem:s-ext} there.
+\item Lemma~\ref{lem:s-tree}: (i) and (ii) verbatim; (iii) changes (Lemma~\ref{lem:g-tree}).
+\item Lemma~\ref{lem:s-mean}: verbatim (Lemma~\ref{lem:g-mean}).
+\item Lemma~\ref{lem:s-query}: replaced by Lemma~\ref{lem:g-query}, which puts (H1) in place of $O_x=I-2\Pi_x$ and the orthogonal ranges of the $\Pi_x$, used there through $\norm a^2=\sum_x\norm{\Pi_x\psi_x}^2$ and $\norm{\sum_x\Pi_x\mu}\le\norm\mu$.
+\item Lemmas~\ref{lem:s-g}, \ref{lem:s-V} and~\ref{lem:s-G}: verbatim; they mention neither runs nor $N$. (The $G(\varphi)=g(\cos^2\varphi)$ of Lemma~\ref{lem:s-G} is unrelated to the $G_i$.)
+\item Lemma~\ref{lem:s-step}: $\sqrt N\mapsto t$ and $N\mapsto t^2$ (Lemma~\ref{lem:g-step}).
+\item The potential $\Phi_M=\kappa\sum_{v\in F_M}V(C_v,W_v)+\sum_{v\in Q_M}W_v$, with $\kappa=2/\arcsin(2/t)$, and the bounds $\sum_{v\in F_M}V(C_v,W_v)\le\gam$ and $\sum_{v\in Q_M}W_v\le M$: verbatim (Lemmas~\ref{lem:s-V}(i), \ref{lem:g-mean}(i) and~\ref{lem:g-tree}(i)). Lemma~\ref{lem:s-mono}: Lemma~\ref{lem:g-mono}.
+\item Lemma~\ref{lem:s-end}: uses $|T|\le1$ and $|[N]\setminus T|\le N$; replaced by Lemma~\ref{lem:g-end}.
+\item Lemma~\ref{lem:s-kappa}: verbatim; it is stated for real $t\ge2$, $\kappa\gam(1-2/t^2)\ge\gam t-4/t$, without runs.
+\item Lemma~\ref{lem:s-one}: uses that each output is wrong for some item ($N\ge2$); replaced by Lemma~\ref{lem:g-one}.
+\end{itemize}
+\end{remark}
+
+\begin{lemma}[frontier]\label{lem:g-tree}
+For every node $u$, every $M\ge0$ and every $i\in I$:
+\begin{enumerate}
+\item[(i)] $\sum_{v\in F_M(u)}p_i(v)=p_i(u)$; in particular $\sum_{v\in F_M}p_i(v)=1$.
+\item[(ii)] For every set $\mathcal H$ of halt nodes in the subtree of $u$, $\sum_{v\in\mathcal H}p_i(v)\le p_i(u)$.
+\item[(iii)] If the algorithm is zero-error, then $p_i(v)=0$ for every halt node $v$ whose output is not correct for $i$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) and (ii): Lemma~\ref{lem:s-tree}(i) and (ii), using $\norm{G_ih}=\norm h$. (iii): by (ii) at the root, all halt nodes carry $p_i$ at most $1$, and those correct for $i$ carry $s_i=1$; so the others have $p_i(v)=0$.
+\end{proof}
+
+\begin{lemma}[mean vector]\label{lem:g-mean}
+For every node $v$: (i) $W_v-C_v=\frac1{|I|}\sum_i\norm{\psi_i(v)-\mu_v}^2$, hence $0\le C_v\le W_v$; (ii) if $v$ is an operation node, then $\mu_{vj}=A_{v,j}\mu_v$, $\sum_jC_{vj}=C_v$ and $\sum_jW_{vj}=W_v$; (iii) if $v$ is a query node with child $u$, then $W_u=W_v$.
+\end{lemma}
+\begin{proof}
+Lemma~\ref{lem:s-mean} with $|I|$ for $N$ in the averages; (iii) uses that $G_i$ is unitary.
+\end{proof}
+
+\begin{lemma}[query]\label{lem:g-query}
+Assume (H1). Let $v$ be a query node with child $u$. Then
+\[ \Bigl(1-\frac{2L}{|I|}\Bigr)\sqrt{C_v}-2\sqrt{\frac L{|I|}}\sqrt{W_v-C_v}\ \le\ \sqrt{C_u},\qquad\text{that is,}\qquad \Bigl(1-\frac2{t^2}\Bigr)\sqrt{C_v}-\frac2t\sqrt{W_v-C_v}\ \le\ \sqrt{C_u}. \]
+\end{lemma}
+\begin{proof}
+\emph{Step 1: projectors.} $P_i=\frac12(I-G_i)$ is self-adjoint and $P_i^2=\frac14(I-2G_i+G_i^2)=\frac14(2I-2G_i)=P_i$, so $P_i$ is an orthogonal projector and $G_i=I-2P_i$. Since $G_iu-u=-2P_iu$, (H1) reads
+\begin{equation}\label{lem:g-eq-H1}
+\sum_{i\in I}\norm{P_iu}^2\le L\norm u^2\qquad\text{for every }u\in H.
+\end{equation}
+
+\emph{Step 2: a dual bound.} Let $(w_i)_{i\in I}$ be vectors of $H$ and $a=\sum_iP_iw_i$. Then
+\begin{equation}\label{lem:g-eq-dual}
+\norm a^2\le L\sum_{i\in I}\norm{P_iw_i}^2.
+\end{equation}
+Indeed, since $P_i=P_i^*=P_i^2$,
+\begin{align*} \norm a^2&=\Bigl\langle a,\sum_iP_iw_i\Bigr\rangle=\sum_i\ip{a}{P_iP_iw_i}=\sum_i\ip{P_ia}{P_iw_i}\\ &\le\sum_i\norm{P_ia}\,\norm{P_iw_i}\le\Bigl(\sum_i\norm{P_ia}^2\Bigr)^{1/2}\Bigl(\sum_i\norm{P_iw_i}^2\Bigr)^{1/2}, \end{align*}
+by the Cauchy--Schwarz inequality in $H$ and then in $\R^{|I|}$. By \eqref{lem:g-eq-H1} with $u=a$ the first factor is at most $\sqrt L\norm a$; divide by $\norm a$ if $a\ne0$.
+
+\emph{Step 3: the mean after the query.} Write $\psi_i=\psi_i(v)$, $\mu=\mu_v$, $C=C_v$, $W=W_v$ and $d_i=\psi_i-\mu$. Since $\psi_i(u)=G_i\psi_i=\psi_i-2P_i\psi_i$,
+\[ \mu_u=\mu-\frac2{|I|}a,\qquad a=\sum_iP_i\psi_i=a_1+a_2,\quad a_1=\sum_iP_i\mu,\quad a_2=\sum_iP_id_i. \]
+By \eqref{lem:g-eq-dual} with $w_i=\mu$ and then \eqref{lem:g-eq-H1} with $u=\mu$, $\norm{a_1}^2\le L\sum_i\norm{P_i\mu}^2\le L^2\norm\mu^2$, so $\norm{a_1}\le L\sqrt C$. By \eqref{lem:g-eq-dual} with $w_i=d_i$, then $\norm{P_id_i}\le\norm{d_i}$ and Lemma~\ref{lem:g-mean}(i), $\norm{a_2}^2\le L\sum_i\norm{d_i}^2=L|I|(W-C)$. Hence
+\[ \sqrt{C_u}=\norm{\mu_u}\ge\norm\mu-\frac2{|I|}\bigl(\norm{a_1}+\norm{a_2}\bigr)\ge\sqrt C-\frac{2L}{|I|}\sqrt C-\frac2{|I|}\sqrt{L|I|(W-C)}, \]
+which is the first form of the claim. The second form follows from $L/|I|=1/t^2$.
+
+For Definition~\ref{def:s-alg}, $P_x=\Pi_x$, $L=1$, $|I|=N$, and this is Lemma~\ref{lem:s-query}; (H1), used in Step~2 for $u=a$ and in Step~3 for $u=\mu$, is then the statement that $\sum_x\Pi_x$ is a projector.
+\end{proof}
+
+\begin{lemma}[step]\label{lem:g-step}
+Let $t\ge2$, $\beta=\arcsin(2/t)$ and $\kappa=2/\beta$. Let $(C,W)\in\mathcal D$ and $(C',W)\in\mathcal D$ with $(1-2/t^2)\sqrt C-(2/t)\sqrt{W-C}\le\sqrt{C'}$. Then $\kappa V(C,W)-W\le\kappa V(C',W)$.
+\end{lemma}
+\begin{proof}
+The proof of Lemma~\ref{lem:s-step} with $\sqrt N\mapsto t$ and $N\mapsto t^2=|I|/L$ (not $|I|$; they agree when $L=1$). That proof uses its hypothesis only through $\cos\varphi'\ge(1-2/N)\cos\varphi-(2/\sqrt N)\sin\varphi$, the hypothesis divided by $\sqrt W$, and $N$ only through $\sin\beta=2/\sqrt N$ and $\cos\beta=\sqrt{1-4/N}\le1-2/N$. Now $\sin\beta=2/t$ and $\cos\beta=\sqrt{1-4/t^2}\le1-2/t^2$, as both sides are nonnegative ($t\ge2$) and $(1-2/t^2)^2=1-4/t^2+4/t^4$. The rest (the case $\varphi'\le\varphi$, $\varphi'\le\varphi+\beta$, Lemma~\ref{lem:s-G}(ii)) does not involve $N$, and $\kappa\beta/2=1$.
+\end{proof}
+
+\begin{lemma}[monotonicity]\label{lem:g-mono}
+Assume (H1) and $t\ge2$. Then $\Phi_0=\kappa\gam$ and $\Phi_{M+1}\ge\Phi_M$ for every $M\ge0$.
+\end{lemma}
+\begin{proof}
+The proof of Lemma~\ref{lem:s-mono}, with Lemmas~\ref{lem:g-mean}, \ref{lem:g-query} and~\ref{lem:g-step} for Lemmas~\ref{lem:s-mean}, \ref{lem:s-query} and~\ref{lem:s-step}. At the root $W=C=1$. At a query node Lemma~\ref{lem:g-query} is the hypothesis of Lemma~\ref{lem:g-step} with $C=C_v$, $C'=C_u$ and $W=W_v=W_u$.
+\end{proof}
+
+Let $s_i^{(M)}$ be the sum of $p_i(v)$ over the halt nodes $v\in F_M$ correct for $i$, and $T_i^{(M)}=\sum_{v\in Q_M}p_i(v)\le T_i$; then $\sum_{v\in Q_M}W_v=\frac1{|I|}\sum_iT^{(M)}_i\le T_{\mathrm{avg}}$.
+
+\begin{lemma}[end]\label{lem:g-end}
+For every node $v$ and every $T\subseteq I$ with $|T|\le\kappa_e$,
+\[ C_v\le\frac{2\kappa_e}{|I|^2}\sum_{i\in T}p_i(v)+\frac2{|I|}\sum_{i\in I\setminus T}p_i(v). \]
+If (H2) holds, then consequently $\sum_{v\in F_M}C_v\le\frac{2\kappa_e}{|I|}+\frac2{|I|}\sum_i\bigl(1-s_i^{(M)}\bigr)$ and
+\[ \Phi_M\le\kappa\gam\Bigl(\frac{2\kappa_e}{|I|}+\frac2{|I|}\sum_{i\in I}\bigl(1-s^{(M)}_i\bigr)\Bigr)+T_{\mathrm{avg}}. \]
+\end{lemma}
+\begin{proof}
+Write $|I|\mu_v=\sum_{i\in T}\psi_i(v)+\sum_{i\in I\setminus T}\psi_i(v)$ and use $\norm{a+b}^2\le2\norm a^2+2\norm b^2$ and $\norm{\sum_{i\in S}\psi_i}^2\le|S|\sum_{i\in S}\norm{\psi_i}^2$ with $|T|\le\kappa_e$, $|I\setminus T|\le|I|$:
+\[ |I|^2C_v\le2\kappa_e\sum_{i\in T}p_i(v)+2|I|\sum_{i\in I\setminus T}p_i(v). \]
+For $v\in F_M$ let $T_v$ be the set of $i$ for which $\mathrm{out}(v)$ is correct if $v$ is a halt node, and $T_v=\emptyset$ otherwise; $|T_v|\le\kappa_e$ by (H2). Summed over $v\in F_M$, the first terms give at most $\frac{2\kappa_e}{|I|^2}\sum_i\sum_{v\in F_M}p_i(v)=\frac{2\kappa_e}{|I|}$ (Lemma~\ref{lem:g-tree}(i)). In the second, the $v\in F_M$ with $i\in T_v$ are the halt nodes of $F_M$ correct for $i$, so $\sum_{v\in F_M,\,i\notin T_v}p_i(v)=\sum_{v\in F_M}p_i(v)-s_i^{(M)}=1-s_i^{(M)}$. The bound on $\Phi_M$ follows from $V(C_v,W_v)\le\gam C_v$ (Lemma~\ref{lem:s-V}(i)) and $\sum_{v\in Q_M}W_v\le T_{\mathrm{avg}}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:G}]
+If $T_{\mathrm{avg}}=\infty$ there is nothing to prove. Otherwise Lemmas~\ref{lem:g-mono} and~\ref{lem:g-end} give, for every $M$,
+\[ \kappa\gam=\Phi_0\le\Phi_M\le\kappa\gam\Bigl(\frac{2\kappa_e}{|I|}+\frac2{|I|}\sum_{i\in I}\bigl(1-s_i^{(M)}\bigr)\Bigr)+T_{\mathrm{avg}}. \]
+The halt nodes in $F_M$ correct for $i$ increase with $M$ and each has finite depth, so $s^{(M)}_i\uparrow s_i=1$ by (H4); as $I$ is finite, $\sum_i(1-s_i^{(M)})\to0$, and $\kappa\gam(1-2\kappa_e/|I|)\le T_{\mathrm{avg}}$. By (H3) and $\kappa\gam>0$, $T_{\mathrm{avg}}\ge\kappa\gam(1-2/t^2)\ge\gam t-4/t$ (Lemma~\ref{lem:s-kappa}), and $\max_iT_i\ge T_{\mathrm{avg}}$.
+\end{proof}
+
+\begin{lemma}[one query]\label{lem:g-one}
+If the algorithm is zero-error and no integer is correct for every $i\in I$ (for example if (H2) holds with $\kappa_e<|I|$), then $T_i\ge1$ for every $i$.
+\end{lemma}
+\begin{proof}
+As for Lemma~\ref{lem:s-one}, except here: a halt node $v$ with no query ancestor has $\psi_i(v)$ independent of $i$, and $\mathrm{out}(v)$ is wrong for some $i'$, so $p_{i'}(v)=0$ (Lemma~\ref{lem:g-tree}(iii)) and hence $p_i(v)=0$ for every $i$. The rest uses Lemma~\ref{lem:g-tree}(ii).
+\end{proof}
+
+\subsection{Zero-error sharpening and bounded error}\label{app:C-sharp}
+
+\begin{remark}[sharpening]\label{app:C-sharp-r}
+The sharpening after Lemma~\ref{lem:s-end} holds with $\kappa_e$ for $1$. Under (H4) and (H2), a halt node $v$ has $\psi_i(v)=0$ for $i\notin T_v$ (Lemma~\ref{lem:g-tree}(iii)), so $|I|\mu_v=\sum_{i\in T_v}\psi_i(v)$ and, by Cauchy--Schwarz,
+\[ C_v\le\frac{|T_v|}{|I|^2}\sum_{i\in T_v}p_i(v)=\frac{|T_v|}{|I|}W_v\le\frac{\kappa_e}{|I|}W_v. \]
+(In Definition~\ref{def:s-alg}, $|T_v|=1$ and this is the equality $C_v=W_v/N$ stated there.) A non-halt node has $C_v\le W_v$. The halt nodes of $F_M$ have total weight at most $1$, and the others $\frac1{|I|}\sum_i(1-h_i^{(M)})\to0$, where $h_i^{(M)}\ge s_i^{(M)}$ is the probability of halting by depth $M$. So $\limsup_M\sum_{v\in F_M}C_v\le\kappa_e/|I|$, and $\Phi_M\le\kappa\gam\sum_{v\in F_M}C_v+T_{\mathrm{avg}}$ gives
+\[ T_{\mathrm{avg}}\ge\kappa\gam\Bigl(1-\frac{\kappa_e}{|I|}\Bigr)\ge\kappa\gam\Bigl(1-\frac1{t^2}\Bigr). \]
+This is $\kappa\gam(1-1/N)$ for one item, as in Section~\ref{sec:standard}, and $\kappa\gam(1-k/N)$ (find-any) and $\kappa\gam(1-1/\binom Nk)$ (find-all) for Lemma~\ref{lem:par}.
+\end{remark}
+
+\begin{remark}[bounded error]\label{app:C-bdd}
+Lemmas~\ref{lem:g-mono} and~\ref{lem:g-end} do not use (H4), and $s_i^{(M)}\uparrow s_i$ always. So under (H1), (H2) and $t\ge2$, every generalized adaptive query algorithm has
+\[ T_{\mathrm{avg}}\ \ge\ \kappa\gam\Bigl(2\bar s-1-\frac{2\kappa_e}{|I|}\Bigr),\qquad \bar s=\frac1{|I|}\sum_{i\in I}s_i, \]
+since $1-\frac{2\kappa_e}{|I|}-\frac2{|I|}\sum_i(1-s_i)=2\bar s-1-\frac{2\kappa_e}{|I|}$. If $\kappa_e/|I|\le1/t^2$ this is at least $\kappa\gam(2\bar s-1-2/t^2)$, and correctness with probability at least $1-\varepsilon$ for every $i$ (or on average) gives $T_{\mathrm{avg}}\ge\kappa\gam(1-2\varepsilon-2\kappa_e/|I|)$: the constants of the remark after Theorem~\ref{thm:S} with $2\kappa_e/|I|$ for $2/N$.
+\end{remark}
+
+\subsection{The $m$-slot oracles}
+
+\begin{lemma}[$m$-slot oracles]\label{lem:par}
+\begin{enumerate}
+\item[(a)] Each $O_S^{(m)}$ is a self-adjoint involution of $H_m$.
+\item[(b)] For every $u\in H_m$, $\sum_{S\in\mathcal S}\norm{O^{(m)}_Su-u}^2\le4m\binom{N-1}{k-1}\norm u^2$.
+\item[(c)] Hence (H1) holds with $I=\mathcal S$ and $L=m\binom{N-1}{k-1}>0$, and $t^2=|\mathcal S|/L=N/(mk)$.
+\item[(d)] Under find-any, each output is correct for at most $\kappa_e=\binom{N-1}{k-1}$ sets, and $\kappa_e/|\mathcal S|=k/N=1/(mt^2)\le1/t^2$. Under find-all, each output is correct for at most $\kappa_e=1$ set, and $\kappa_e/|\mathcal S|=1/\binom Nk\le k/N\le mk/N=1/t^2$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) $O_S$ permutes the orthonormal basis $\{\ket{y,b}\}$ of $\C^N\otimes\C^2$, and twice gives $\ket{y,\,b\oplus[y\in S]\oplus[y\in S]}=\ket{y,b}$; so $O_S$ is unitary and $O_S^*=O_S^{-1}=O_S$. Since $(A\otimes B)^*=A^*\otimes B^*$ and $(A\otimes B)(A'\otimes B')=AA'\otimes BB'$, $O^{(m)}_S$ is self-adjoint and $(O^{(m)}_S)^2=(O_S^2)^{\otimes m}\otimes I_K=I$.
+
+(b) Every $u\in H_m$ is uniquely $u=\sum_{\bar y\in[N]^m}u_{\bar y}$ with $u_{\bar y}\in E_{\bar y}=\mathrm{span}\{\ket{\bar y,\bar b}:\bar b\in\{0,1\}^m\}\otimes K$, and the $E_{\bar y}$ are mutually orthogonal. $O^{(m)}_S$ maps $\ket{\bar y,\bar b}\otimes h$ to $\ket{\bar y,\bar b\oplus\chi_S(\bar y)}\otimes h$, where $\chi_S(\bar y)_l=[y_l\in S]$; so it maps each $E_{\bar y}$ into itself and is the identity on it unless some $y_l\in S$. With $A_S=\{\bar y\in[N]^m:\ y_l\in S\text{ for some }l\}$,
+\[ O^{(m)}_Su-u=\sum_{\bar y\in A_S}\bigl(O^{(m)}_Su_{\bar y}-u_{\bar y}\bigr),\qquad \norm{O^{(m)}_Su-u}^2=\sum_{\bar y\in A_S}\norm{O^{(m)}_Su_{\bar y}-u_{\bar y}}^2\le4\sum_{\bar y\in A_S}\norm{u_{\bar y}}^2, \]
+by orthogonality and unitarity. Summing over $S$,
+\[ \sum_{S\in\mathcal S}\norm{O^{(m)}_Su-u}^2\le4\sum_{\bar y\in[N]^m}\norm{u_{\bar y}}^2\cdot\bigl|\{S\in\mathcal S:\bar y\in A_S\}\bigr|. \]
+For fixed $\bar y$, such an $S$ contains some $y_l$, and for each $l$ exactly $\binom{N-1}{k-1}$ sets contain $y_l$; the union bound gives $|\{S:\bar y\in A_S\}|\le m\binom{N-1}{k-1}$, hence (b).
+
+(c) (H1) is (b) with $L=m\binom{N-1}{k-1}>0$ ($k\le N$). Since $\binom Nk=\frac Nk\binom{N-1}{k-1}$, $t^2=\binom Nk/(m\binom{N-1}{k-1})=N/(mk)$.
+
+(d) Find-any: an integer outside $[0,N)$ is correct for no set, and $z\in[N]$ for the $\binom{N-1}{k-1}$ sets containing it, so $\kappa_e/|\mathcal S|=\binom{N-1}{k-1}/\binom Nk=k/N=1/(mt^2)\le1/t^2$. Find-all: $D(z)$ is one set, so $z$ is correct for at most one $S$ (none if $|D(z)|<k$), and $1/\binom Nk\le k/N\le mk/N=1/t^2$ since $\binom Nk\ge\frac Nk$.
+\end{proof}
+
+\begin{remark}[the constant in (b)]\label{app:C-par-r}
+For $m=1$ it cannot be lowered: for $u=\ket{y,-}\otimes h$, $O_Su=-u$ for the $\binom{N-1}{k-1}$ sets $S\ni y$ and $O_Su=u$ for the others, so the left side of (b) is $4\binom{N-1}{k-1}\norm u^2$. For $m\ge2$ and $k\ge2$ the union bound can be strict: numerically, the largest eigenvalue of $\sum_S\frac12(I-O^{(m)}_S)$ for $N=8$, $k=3$, $m=2$ and $\dim K=2$ is $30$, against $L=42$.
+\end{remark}
+\section{Google's specification in full}\label{app:C-spec}
+
+\begin{sloppypar}Footnotes give the place of each definition in Google's library at commit \lean{489edc7}. Paths are relative to \lean{QuantumComputation/}, except that \lean{Grover.lean} is \lean{QuantumComputationSpecs/Algorithms/Grover.lean} and \lean{Statement.lean}, \lean{FullStatement.lean}, \lean{ParallelStatement.lean} are the statement files in \lean{LowerBounds/Grover} of \cite{specs}. Quoted Lean text has its Unicode symbols transcribed (for example $\omega$); the verbatim text is in the public sources at the commits named.\end{sloppypar}
+
+\paragraph{Notation.} $[d]=\{0,\dots,d-1\}$; $e_0,\dots,e_{d-1}$ is the standard basis of $\C^d$; $\mathrm{bit}_t(i)=\lfloor i/2^t\rfloor\bmod 2$ for $i\in[2^Q]$ and a wire $t\in[Q]$ (little-endian).\footnote{\lean{Maths/Basis.lean:33--35}, \lean{basisBits}: ``The binary expansion of a computational-basis index, least-significant bit first.''} The bracket $[\,\cdot\,]$ is also the indicator of a statement, as in $[y=x]$.
+
+\subsection{The semantics}
+
+\paragraph{Stores.} A store is a map $\sigma:\mathit{Var}\to\mathbb Z$, an expression a map $e$ from stores to $\mathbb Z$, and $\sigma[x:=e]$ agrees with $\sigma$ except that $x$ has the value $e(\sigma)$.\footnote{\lean{QuantumHoareLogic/Store.lean:32} (\lean{Store}), \lean{:38} (\lean{Expr}), \lean{:41--42} (\lean{subst}, defined as \lean{Function.update}).} The specification has $\mathit{Var}=\{\mathit{res}\}$,\footnote{\lean{Grover.lean:51--52}: ``By default we allow only a single variable.'' followed by \lean{inductive Grover.Var where | res}.} so a store is an integer $\sigma(\mathit{res})$ and there are countably many.
+
+\paragraph{Classical-quantum states.} $\mathcal D_d$ is the set of Hermitian $d\times d$ matrices $\rho\ge0$ with $\operatorname{tr}\rho\le1$, with the Loewner order.\footnote{\lean{Maths/PartialDensityOperator.lean:68--69}: the subtype of \lean{HermitianMat} with \lean{0 <= B} and \lean{B.trace <= 1}; its order is the Loewner order (\lean{physlib/QuantumInfo/ForMathlib/HermitianMat/Order.lean:24--27}, \lean{le\_iff} at 34--35; \lean{Mathlib/Analysis/Matrix/Order.lean:44--50}).}
+
+\begin{definition}[cq-state]\label{def:c-cq}
+A \emph{cq-state} of dimension $d$ is a function $\Delta$ from stores to $\mathcal D_d$ such that the family of nonnegative reals $(\operatorname{tr}\Delta(\sigma))_\sigma$ has a sum $c$ with $c\le1$.\footnote{\lean{QuantumHoareLogic/CQState.lean:55--56}: \lean{def CQState (State) (d) := \{Delta : State -> D (Fin d) // exists c, HasSum (fun sigma => (Delta sigma).trace) c /\textbackslash{} c <= 1\}}. The comment at lines 52--54 says that a support condition is omitted and that countability of the support follows from \lean{HasSum}.} Its trace is $\operatorname{tr}\Delta=\sum_\sigma\operatorname{tr}\Delta(\sigma)$.\footnote{\lean{CQState.lean:75--76}.} The order is pointwise: $\Delta\le\Delta'$ if $\Delta(\sigma)\le\Delta'(\sigma)$ for every $\sigma$.\footnote{\lean{CQState.lean:210}, the subtype order of the function space.}
+\end{definition}
+
+A cq-state is nonzero at countably many stores, since a summable nonnegative family has countable support; $\rho[\sigma]$ is $\rho$ at $\sigma$ and $0$ elsewhere. The library defines pointwise: $\Delta+\Delta'$ when $\operatorname{tr}\Delta+\operatorname{tr}\Delta'\le1$; the restriction $\Delta|_b(\sigma)=\Delta(\sigma)$ if $b(\sigma)$ and $0$ otherwise;\footnote{\lean{CQState.lean:342--346}, \lean{restrict}: \lean{fun sigma => if cond sigma then Delta sigma else 0}.} the push-forward $(f_*\Delta)(\sigma')=\sum_{\sigma:f(\sigma)=\sigma'}\Delta(\sigma)$;\footnote{\lean{CQState.lean:299--306}, \lean{map}.} and $(A\Delta A^*)(\sigma)=A\Delta(\sigma)A^*$ for $A^*A\le I$.\footnote{\lean{CQState.lean:164--167}, \lean{conj}.} A countable family of cq-states with $\sum_i\operatorname{tr}\Delta_i\le1$ has a cq-state as sum, converging absolutely in trace norm at each store (the trace norm of a positive matrix is its trace). Restriction and conjugation commute with such sums (linear and continuous at each store), push-forward too (a double series of positive matrices with finite total trace may be summed in any order), and the trace is countably additive.
+
+\paragraph{Programs.} \lean{QProg} has the constructors $\mathbf{skip}$, $\mathbf{abort}$, $x:=e$, $x:=\mathbf{meas}\,\mathcal M$, $\mathbf{qset}$, $\mathbf{U}$ (apply the unitary $U$), $P_1;P_2$, $\mathbf{if}\,b\,\mathbf{then}\,P_1\,\mathbf{else}\,P_0$ and $\mathbf{while}\,b\,\mathbf{do}\,P$, with $b$ a decidable predicate on stores and $\mathcal M=(M_o)_{o\in[i]}$ a family of $d\times d$ matrices with $\sum_oM_o^*M_o\le I$.\footnote{\lean{QuantumHoareLogic/Syntax.lean:41--85} (\lean{skip}, \lean{abort}, \lean{assign}, \lean{qMeasure}, \lean{qSet}, \lean{qAssign}, \lean{qSeq}, \lean{qIf}, \lean{qWhile}); \lean{Maths/LinearAlgebra.lean:196--197} (\lean{Measurement}); \lean{:203--204} (\lean{CompleteMeasurement}, with equality).}
+
+\paragraph{Denotations.} $\mathcal Q$ is the set of maps $F$ from cq-states to cq-states with $\operatorname{tr}F(\Delta)\le\operatorname{tr}\Delta$, ordered pointwise.\footnote{\lean{QuantumHoareLogic/QMonad.lean:39--41} (\lean{Q}, with the trace condition); \lean{:78--79} (\lean{toStateFun}); \lean{:96--97} (order lifted through \lean{toStateFun}); \lean{:92--94} (sequencing is composition).} The denotation $[\![ P]\!]\in\mathcal Q$ is, by recursion on $P$,\footnote{\lean{Syntax.lean:129--139} (\lean{interp}); clauses in \lean{QuantumHoareLogic/Semantics.lean}: \lean{abort} 153--154, \lean{assign} 46--48 and 160, \lean{qMeasurement} 125--128 and 190, \lean{qSet} 102--104 and 200, \lean{qAssign} 73--74 and 170, \lean{cqIf} 212--222, \lean{whileRec} 248--252.}
+\begin{align*}
+[\![\mathbf{skip}]\!]\Delta&=\Delta, &
+[\![\mathbf{abort}]\!]\Delta&=0,\\
+{}[\![ x:=e]\!]\Delta&=(\sigma\mapsto\sigma[x:=e])_*\Delta, &
+[\![ x:=\mathbf{meas}\,\mathcal M]\!]\Delta&=\textstyle\sum_{o\in[i]}(\sigma\mapsto\sigma[x:=o])_*(M_o\Delta M_o^*),\\
+{}[\![\mathbf{qset}]\!]\Delta(\sigma)&=\operatorname{tr}(\Delta(\sigma))\,e_0e_0^*, &
+[\![\mathbf U]\!]\Delta&=U\Delta U^*,\\
+{}[\![ P_1;P_2]\!]&=[\![ P_2]\!]\circ[\![ P_1]\!], &
+[\![\mathbf{if}\,b\,\mathbf{then}\,P_1\,\mathbf{else}\,P_0]\!]\Delta&=[\![ P_1]\!](\Delta|_b)+[\![ P_0]\!](\Delta|_{\neg b}).
+\end{align*}
+with the outcome $o$ stored as the integer $o$; $\mathbf{qset}$ keeps the store and the weight. The loop has the finite unrollings\footnote{\lean{Semantics.lean:248--252}: \lean{| .zero => abort d} and \lean{| .succ n => cqIf b (do body; whileRec body b n) (pure ())}. The comment at 244--247 reads ``Finite unrollings $(\mathbf{while})^n$ \dots\ mapping \lean{0} to \lean{abort d} \dots; its \lean{OmegaCompletePartialOrder.}$\omega$\lean{Sup} gives the loop semantics.''}
+\[
+\mathrm{whileRec}_0=[\![\mathbf{abort}]\!],\qquad
+\mathrm{whileRec}_{n+1}=[\![\mathbf{if}\,b\,\mathbf{then}\,(P;\mathrm{whileRec}_n)\,\mathbf{else}\,\mathbf{skip}]\!],
+\]
+and $[\![\mathbf{while}\,b\,\mathbf{do}\,P]\!]$ is the $\omega$-supremum of $n\mapsto\mathrm{whileRec}_n$ in $\mathcal Q$.\footnote{\lean{Syntax.lean:138--139}: \lean{| @QProg.qWhile \_ \_ b \_ c => OmegaCompletePartialOrder.}$\omega$\lean{Sup <whileRec (interp c) b, whileRec\_monotone (interp c) b>}.} Written out, $W_n=\mathrm{whileRec}_n$ satisfies
+\begin{equation}\label{eq:c-W}
+W_0(\Delta)=0,\qquad W_{n+1}(\Delta)=W_n\bigl([\![ P]\!](\Delta|_b)\bigr)+\Delta|_{\neg b}.
+\end{equation}
+It increases: $W_0=0\le W_1$, and $W_n\le W_{n+1}$ gives $W_{n+1}(\Delta)=W_n(X)+Y\le W_{n+1}(X)+Y=W_{n+2}(\Delta)$ with $X=[\![ P]\!](\Delta|_b)$, $Y=\Delta|_{\neg b}$.
+
+\begin{lemma}[suprema are limits]\label{lem:c-sup}
+(a) Every increasing sequence in $\mathcal D_d$ has a least upper bound, and it is the limit of the sequence. (b) Every increasing sequence $(\Delta_n)$ of cq-states has a least upper bound, the pointwise limit $\Delta(\sigma)=\lim_n\Delta_n(\sigma)$. (c) Every increasing sequence $(F_n)$ in $\mathcal Q$ has a least upper bound, $F(\Delta)=\lim_nF_n(\Delta)$ pointwise. Consequently $[\![\mathbf{while}\,b\,\mathbf{do}\,P]\!](\Delta)(\sigma)=\lim_nW_n(\Delta)(\sigma)$ for every $\Delta$ and $\sigma$.
+\end{lemma}
+\begin{proof}
+(a) Let $\rho_1\le\rho_2\le\cdots$ in $\mathcal D_d$; each $\rho_n\le I$. For $u\in\C^d$ the numbers $\ip u{\rho_nu}$ increase and are at most $\norm u^2$, so they converge, and by polarization $\rho_n\to\rho$ entrywise. Then $\rho$ is Hermitian, $\rho\ge0$, $\operatorname{tr}\rho\le1$; $\rho-\rho_m=\lim_n(\rho_n-\rho_m)\ge0$ as the positive cone is closed, and $\rho'\ge\rho_n$ for all $n$ gives $\rho'-\rho=\lim_n(\rho'-\rho_n)\ge0$. (b) Define $\Delta(\sigma)$ by (a). For each finite set $F$ of stores, $\sum_{\sigma\in F}\operatorname{tr}\Delta(\sigma)=\lim_n\sum_{\sigma\in F}\operatorname{tr}\Delta_n(\sigma)\le1$, so $\Delta$ is a cq-state, least because the order is pointwise. (c) Define $F(\Delta)$ by (b); the same argument gives $\operatorname{tr}F(\Delta)\le\operatorname{tr}\Delta$, and $F$ is least as the order is pointwise. The $\omega$-supremum of a chain in an $\omega$-complete partial order is its least upper bound, which is unique, so the library's $\omega$-supremum is this limit however it is constructed.\footnote{\lean{PartialDensityOperator.lean:170--171} (\lean{.ofCompactSpace}), \lean{CQState.lean:250--259} (transferred from the function space), \lean{QMonad.lean:106--113} (lifted through \lean{toStateFun}). We use only that each is an $\omega$-complete partial order for the orders above.}
+\end{proof}
+
+\paragraph{Expectations and the triple.} An observable is a Hermitian $A$ with $0\le A\le I$; an assertion $\Theta$ maps stores to observables.\footnote{\lean{Maths/Observable.lean:45--46} (\lean{Set.Icc 0 1}); \lean{QuantumHoareLogic/CQAssertion.lean:50}.} The expectation of $\Theta$ in $\Delta$ is
+\[ \mathbb E[\Delta\models\Theta]=\sum_\sigma\operatorname{tr}\bigl(\Theta(\sigma)\Delta(\sigma)\bigr), \]
+the real Hilbert-Schmidt inner product, summed over stores.\footnote{\lean{QuantumHoareLogic/Expectation.lean:41--42}.} For a predicate $p$, $\ulcorner p\urcorner(\sigma)$ is $I$ if $p(\sigma)$ and $0$ otherwise, and $\top$ is the constant $I$.\footnote{\lean{Observable.lean:190} (\lean{ofProp}), \lean{:195} (notation), \lean{:197} (\lean{ofProp\_eq}: \lean{if p then T else B}).} So $\mathbb E[\Delta\models\top]=\operatorname{tr}\Delta$ and $\mathbb E[\Delta\models\ulcorner p\urcorner]=\operatorname{tr}(\Delta|_p)$.\footnote{Also proved in the library: \lean{Expectation.lean:81} (\lean{expect\_top}) and \lean{:239--240} (\lean{expect\_ofProp}).} The triple is
+\[ \{\Theta\}\,P\,\{\Psi\}\quad:\Longleftrightarrow\quad \mathbb E[\Delta\models\Theta]\le\mathbb E[[\![ P]\!]\Delta\models\Psi]\ \text{ for every cq-state }\Delta.\]
+\footnote{\lean{QuantumHoareLogic/WP.lean:504--506} (\lean{Triple}), notation at \lean{:509}. The library also defines a weakest precondition (\lean{:374}, loop clause \lean{:441--444}) with $\mathbb E[\Delta\models\mathrm{wp}\,P\,\Psi]=\mathbb E[[\![ P]\!]\Delta\models\Psi]$ (\lean{:457--458}); the triple is stated with expectations, and we use only that.}For $\Theta=\top$, $\Psi=\ulcorner p\urcorner$ it says $\operatorname{tr}\Delta\le\operatorname{tr}\bigl(([\![ P]\!]\Delta)|_p\bigr)\le\operatorname{tr}[\![ P]\!]\Delta\le\operatorname{tr}\Delta$, so all are equal: total correctness (no weight lost, all final weight in stores satisfying $p$).
+
+\paragraph{Expected cost.} A cost model $\mu$ assigns natural numbers $\mu_{\mathrm{as}}$ to assignments, $\mu_{\mathrm{me}}(\mathcal M)$ to measurements, $\mu_{\mathrm{re}}$ to resets and $\mu_{\mathrm u}(U)$ to unitaries.\footnote{\lean{QuantumHoareLogic/ResourceCounting.lean:42--50} (\lean{CostModel}).} The expected cost $\mathrm E_\mu(P,\Delta)\in[0,\infty]$ is, by recursion on $P$,\footnote{\lean{ResourceCounting.lean:140--157} (\lean{expectedCost}); \lean{:116--123} (\lean{whileRecCost}).}
+\begin{gather*}
+\mathrm E_\mu(\mathbf{skip},\Delta)=\mathrm E_\mu(\mathbf{abort},\Delta)=0,\quad
+\mathrm E_\mu(x:=e,\Delta)=\operatorname{tr}\Delta\cdot\mu_{\mathrm{as}},\quad
+\mathrm E_\mu(x:=\mathbf{meas}\,\mathcal M,\Delta)=\operatorname{tr}\Delta\cdot\mu_{\mathrm{me}}(\mathcal M),\\
+\mathrm E_\mu(\mathbf{qset},\Delta)=\operatorname{tr}\Delta\cdot\mu_{\mathrm{re}},\quad
+\mathrm E_\mu(\mathbf U,\Delta)=\operatorname{tr}\Delta\cdot\mu_{\mathrm u}(U),\quad
+\mathrm E_\mu(P_1;P_2,\Delta)=\mathrm E_\mu(P_1,\Delta)+\mathrm E_\mu(P_2,[\![ P_1]\!]\Delta),\\
+\mathrm E_\mu(\mathbf{if}\,b\,\mathbf{then}\,P_1\,\mathbf{else}\,P_0,\Delta)=\mathrm E_\mu(P_1,\Delta|_b)+\mathrm E_\mu(P_0,\Delta|_{\neg b}),\qquad
+\mathrm E_\mu(\mathbf{while}\,b\,\mathbf{do}\,P,\Delta)=\sup_nR_n(\Delta),
+\end{gather*}
+where $R_0(\Delta)=0$ and $R_{n+1}(\Delta)=\mathrm E_\mu(P,\Delta|_b)+R_n\bigl([\![ P]\!](\Delta|_b)\bigr)$; $R_n(\Delta)$ increases in $n$ by the induction for $W_n$, so the supremum is a limit. A number $q\ge0$ is a \emph{cost bound} for $P$ under $\mu$ if
+\[ \mathrm E_\mu(P,\Delta)\le\operatorname{tr}\Delta\cdot q\qquad\text{for every cq-state }\Delta\]
+(\lean{CostBound}),\footnote{\lean{QuantumHoareLogic/ResourceCounting/CostBounds.lean:38--41}: ``A finite bound on the expected cost of \lean{program}, valid for every input state \lean{state}.''} a worst case over input states, scaled by the trace.
+
+\paragraph{The oracle cost model.} For a unitary $O$ on $k$ qubits and a system of $Q$ qubits, $\mathrm{ofEmbeddedOracle}(O)$ charges $0$ for assignments, measurements and resets, and a unitary $U$ on $Q$ qubits
+\[ \mu_{\mathrm u}(U)=\begin{cases}1&\text{if }U=\mathrm{emb}_r(O)\text{ for some register }r\text{ of }k\text{ wires},\\0&\text{otherwise},\end{cases}\]
+with $\mathrm{emb}_r$ as below.\footnote{\lean{ResourceCounting.lean:97--107}. The comment reads ``Charge one for each application of \lean{oracle} to a \lean{k}-qubit register of an \lean{n}-qubit system, and nothing for other operations, so that \lean{expectedCost} under it is the expected number of oracle calls. Any other unitary that coincides with such an application is charged too.''} The charge is an indicator: a unitary with $\mathrm{emb}_r(O)=\mathrm{emb}_{r'}(O)$ for $r\ne r'$ is charged once, which happens for the single-item oracle at $x=0$ under any permutation of the address wires. If $\mathrm{emb}_r(O)$ were the identity, every step $\mathbf I$ would cost one unit ($\mathbf{skip}$, not a unitary instruction, is free); but $\mathrm{emb}_r(O)$ is $O\otimes I$ up to a relabelling of the basis, so this needs $O=I$, which the marking oracle of a nonempty set is not. A step $\mathbf U$ whose matrix happens to equal some $\mathrm{emb}_r(O)$ is charged, though it is not an oracle instruction.
+
+\paragraph{Average cost bounds.} $\mathcal S$ is the set of $k$-element subsets of $[N]$, $N=2^n$ (\lean{groverTargetSets n k}).\footnote{\lean{Grover.lean:85--86}.} For cost models $\mu_S$ and programs $P_S$, a real $\mathit{bound}$ is an \emph{average cost bound} if some $q_S\ge0$ are cost bounds for $P_S$ under $\mu_S$ with $\frac1{|\mathcal S|}\sum_{S\in\mathcal S}q_S\le\mathit{bound}$ (\lean{AvgOracleCostBound}).\footnote{\lean{Grover.lean:94--101}.}
+
+\paragraph{Registers.} A register of $k$ wires in a $Q$-qubit system is an injective $r:[k]\to[Q]$.\footnote{\lean{Registers/Basic.lean:40--44} (\lean{QRegister}); \lean{:79--80} (\lean{block offset width}, the wires $j\mapsto\mathit{offset}+j$).} It reads $\mathrm{ext}_r(i)=\sum_{j<k}\mathrm{bit}_{r(j)}(i)\,2^j\in[2^k]$ from $i\in[2^Q]$.\footnote{\lean{Registers/Basis.lean:75--77} (\lean{extractIndex}), with the little-endian \lean{basisBits}.} Write $i\sim_ri'$ if $i$ and $i'$ agree on every wire outside the range of $r$. The embedding of a $2^k\times2^k$ matrix $A$ is
+\[ \mathrm{emb}_r(A)_{i,i'}=A_{\mathrm{ext}_r(i),\,\mathrm{ext}_r(i')}\cdot[\,i\sim_ri'\,].\]
+\footnote{\lean{Registers/Embed.lean:40--45} (\lean{embedMatrix}, the reindexing of $A\otimes I$ along \lean{basisSplitEquiv}, \lean{Basis.lean:68--73}); the entry formula is \lean{embedMatrix\_apply}, \lean{Embed.lean:47--53}, whose environment condition compares the environment bits (\lean{Basis.lean:62--65}). For unitaries, \lean{embedUnitary}, \lean{Embed.lean:504--512}.}This is $A\otimes I$ after the relabelling of the basis given by $i\mapsto(\mathrm{ext}_r(i),\text{bits of }i\text{ outside }r)$, which is a bijection. Measuring a register $r$ of $k$ wires into a variable $v$ is $v:=\mathbf{meas}\,(P^r_o)_{o\in[2^k]}$, where $P^r_o=\mathrm{emb}_r(e_oe_o^*)$ is the diagonal projector onto the span of $\{e_i:\mathrm{ext}_r(i)=o\}$; these projectors sum to $I$, and the outcome stored is the integer $o$.\footnote{\lean{Registers/Measurement.lean:41--46} (\lean{basisOutcomeProjector}), \lean{:119--121} (sum is $1$), \lean{:123--126} (\lean{computationalBasisMeasurement}), \lean{:137--141} (\lean{measureRegister}: ``Measure a selected register in the computational basis and store its little-endian numeric outcome in classical variable \lean{result}.'').}It is $A\otimes I$ after the bijective relabelling $i\mapsto(\mathrm{ext}_r(i),\text{bits of }i\text{ outside }r)$. Measuring $r$ into $v$ is $v:=\mathbf{meas}\,(P^r_o)_{o\in[2^k]}$ with $P^r_o=\mathrm{emb}_r(e_oe_o^*)$, the diagonal projector onto the span of $\{e_i:\mathrm{ext}_r(i)=o\}$; they sum to $I$, and the integer $o$ is stored.\footnote{\lean{Registers/Measurement.lean:41--46} (\lean{basisOutcomeProjector}), \lean{:119--121} (sum is $1$), \lean{:123--126} (\lean{computationalBasisMeasurement}), \lean{:137--141} (\lean{measureRegister}: ``Measure a selected register in the computational basis and store its little-endian numeric outcome in classical variable \lean{result}.'').}
+
+\paragraph{Circuits.} Fix $n\ge1$, $N=2^n$, $m\ge1$ oracle slots and $Q$ qubits. A circuit is a term of
+\[ c::=\mathbf{skip}\mid\mathbf{step}\,U\mid\mathbf{oracle}\,r\mid\mathbf{measure}\,v\,r'\mid\mathbf{if}\,b\,\mathbf{then}\,c_1\,\mathbf{else}\,c_0\mid\mathbf{while}\,b\,\mathbf{do}\,c\mid c_1;c_2,\]
+with $U$ a unitary on $\C^{2^Q}$, $r$ a register of $(n+1)m$ wires, $r'$ a register of any width, $v\in\mathit{Var}$ and $b$ a decidable predicate on stores.\footnote{\lean{Circuits/DynamicCircuit.lean:57--70} (\lean{OracleDynamicCircuit Step Var n oracleWidth}) with \lean{Step = Unitary (2\^{}Q)}, $n=Q$ and \lean{oracleWidth} $=(n+1)m$. The comment at 54 reads ``As with \lean{DynamicCircuit}, there is no classical assignment.''} Compiling $c$ against a unitary $G$ on $(n+1)m$ qubits gives $c^G$: $\mathbf{step}\,U$ becomes $\mathbf U$, $\mathbf{oracle}\,r$ the unitary instruction $\mathrm{emb}_r(G)$, $\mathbf{measure}\,v\,r'$ becomes $v:=\mathbf{meas}\,(P^{r'}_o)_o$, and $\mathbf{skip}$ and the composite constructors are kept.\footnote{\lean{DynamicCircuit.lean:191--208} (\lean{compile}); the specification passes \lean{QProg.qAssign} as \lean{compileStep}. The comment reads ``An \lean{.oracle register} source node becomes one unitary assignment of \lean{oracleUnitary} embedded in \lean{register}; no other source node has access to \lean{oracleUnitary}.''} A compiled circuit has no assignment, $\mathbf{abort}$ or $\mathbf{qset}$.
+
+\paragraph{The oracle.} For $S\subseteq[N]$ the marking oracle $O^{(1)}_S$ on $n+1$ qubits is the permutation unitary $e_{b+2y}\mapsto e_{(b\oplus[y\in S])+2y}$ ($b\in\{0,1\}$, $y\in[N]$): wire $0$ is the marker, wires $1,\dots,n$ the address.\footnote{\lean{Grover.lean:59--67}: \lean{permutationUnitary (tableAddPerm fun x => if x in S then 1 else 0)}. The comment says ``Under \lean{tableAddPerm} (\lean{finProdFinEquiv : (x, b) => b + 2 * x}) and the little-endian \lean{QRegister} convention, logical wire \lean{0} is the marker bit \lean{b} and logical wires \lean{1..n} hold the \lean{n}-bit index \lean{x}, mapping basis state \lean{(b, x)} to \lean{(b xor [x in S], x)}.'' We checked the index convention against \lean{Maths/Basis.lean:81--82} (\lean{splitBasisEquiv}), \lean{Maths/Basis.lean:76--77} (\lean{addRightShear}), Mathlib's \lean{finProdFinEquiv} ($(a,c)\mapsto c+2\,a$ here) and \lean{Maths/LinearAlgebra.lean:141--146} (\lean{permutationUnitary}, ``forward basis action $\ket x\mapsto\ket{e\,x}$'').} The $m$-slot oracle $O^{(m)}_S$ on $(n+1)m$ qubits is $\prod_{i\in[m]}\mathrm{emb}_{\beta_i}(O^{(1)}_S)$, with $\beta_i$ the block of wires $i(n+1),\dots,i(n+1)+n$.\footnote{\lean{Grover.lean:69--82} (\lean{groverParallelMarkingOracle}).} For $m=1$, $\beta_0:j\mapsto j$ has $\mathrm{ext}_{\beta_0}(i)=i$ and no wire outside, so $\mathrm{emb}_{\beta_0}(A)=A$ and $O^{(m)}_S=O^{(1)}_S$. The program for $S$ is $\mathrm{prog}_S(c)$ of Section~\ref{sec:correspondence} (\lean{programOf}; at $m=1$ \lean{findAnyProgramOf}).\footnote{\lean{ParallelStatement.lean:54--57}; \lean{Statement.lean:50--53}; it is the shape of Google's \lean{groverFindAnyProgram}, \lean{Grover.lean:149--153}.} The postcondition $\exists x'\in\{x\}:\sigma(\mathit{res})=x'$ of \lean{MeetsFindAnySpec} at $m=k=1$ is $\sigma(\mathit{res})=x$.\footnote{\lean{Statement.lean:57--60}; \lean{ParallelStatement.lean:59--63} for general $(m,k)$.}
+\section{Proofs for Section~\ref{sec:correspondence}}\label{app:C-corr}
+
+Until Appendix~\ref{app:C-mkcorr}, $m=k=1$, and $c$, $O_x$, $c_x$, $P_x$ and $\mathrm E_x$ are as in Section~\ref{sec:correspondence}; $\mathrm E_x$ uses $k=n+1$ wires in $Q\ge n+1$ qubits.
+
+Let $r_0=\beta_0$ be the register $j\mapsto j$ of wires $0,\dots,n$, $K=\C^{2^{Q-n-1}}$ and $H=\C^N\otimes\C^2\otimes K$. Each $i\in[2^Q]$ is uniquely $i=b+2y+2^{n+1}w$ with $b\in\{0,1\}$, $y\in[N]$, $w\in[2^{Q-n-1}]$; $J:\C^{2^Q}\to H$ is the unitary $Je_i=\ket y\otimes\ket b\otimes\ket w$.
+
+\begin{lemma}[query identification]\label{lem:c-id}
+(a) For every $2^{n+1}\times2^{n+1}$ matrix $A$, $J\,\mathrm{emb}_{r_0}(A)\,J^*=\tilde A\otimes I_K$, where $\bra{y,b}\tilde A\ket{y',b'}=A_{b+2y,\,b'+2y'}$. In particular $J\,\mathrm{emb}_{r_0}(O_x)\,J^*$ is the oracle $O_x$ of Definition~\ref{def:s-alg}.
+
+(b) For every register $r$ of $n+1$ wires there is a permutation unitary $W_r$ on $\C^{2^Q}$, depending on $r$ but not on $x$, with $\mathrm{emb}_r(A)=W_r^*\,\mathrm{emb}_{r_0}(A)\,W_r$ for every $A$.
+\end{lemma}
+\begin{proof}
+(a) $\mathrm{ext}_{r_0}(i)=i\bmod2^{n+1}=b+2y$, and $i\sim_{r_0}i'$ means $w=w'$, so $\mathrm{emb}_{r_0}(A)_{i,i'}=A_{b+2y,b'+2y'}[w=w']$. For $A=O^{(1)}_{\{x\}}$, $\tilde A\ket{y,b}=\ket{y,b\oplus[y=x]}$.
+
+(b) Let $\pi$ be a permutation of $[Q]$ with $\pi(r(j))=j$ for $j\le n$ (mapping the other wires onto $\{n+1,\dots,Q-1\}$, say in increasing order), $\pi\cdot i$ the index with $\mathrm{bit}_{\pi(t)}(\pi\cdot i)=\mathrm{bit}_t(i)$ for every wire $t$, and $W_re_i=e_{\pi\cdot i}$. Then $\mathrm{ext}_{r_0}(\pi\cdot i)=\sum_{j\le n}\mathrm{bit}_j(\pi\cdot i)2^j=\sum_{j\le n}\mathrm{bit}_{r(j)}(i)2^j=\mathrm{ext}_r(i)$, and $\pi\cdot i\sim_{r_0}\pi\cdot i'$ if and only if $i$ and $i'$ agree on $\pi^{-1}(\{n+1,\dots,Q-1\})$, the wires outside $r$, that is, $i\sim_ri'$. Hence
+$(W_r^*\mathrm{emb}_{r_0}(A)W_r)_{i,i'}=\mathrm{emb}_{r_0}(A)_{\pi\cdot i,\pi\cdot i'}=A_{\mathrm{ext}_r(i),\mathrm{ext}_r(i')}[i\sim_ri']=\mathrm{emb}_r(A)_{i,i'}$.
+\end{proof}
+
+We work on $\C^{2^Q}$, write $O_x$ also for $\mathrm{emb}_{r_0}(O_x)$, and transport to $H$ by $J$. By Lemma~\ref{lem:c-id}(b) each oracle instruction, whatever its register, is an $x$-independent permutation, the fixed oracle on wires $0,\dots,n$, and the inverse permutation.
+
+An \emph{item} is a circuit or one of the symbols $\star$ (query) and $\circlearrowleft_r$ (undo the permutation of $r$). A \emph{configuration} $\gamma=(\lambda,\sigma)$ is a finite list $\lambda$ of items with a store $\sigma$; $h::\kappa$ has head $h$ and tail $\kappa$, $\mathbin{+\!\!+}$ is concatenation, $[c]$ the one-element list, and $\lambda=[\,]$ is \emph{final}. A non-final configuration has the kind, operators and successors of its head:
+
+\smallskip
+\begin{tabular}{lll}
+head $h$ & kind and operators & successor configurations\\\hline
+$\mathbf{skip}$ & operation, $(I)$ & $(\kappa,\sigma)$\\
+$\mathbf{step}\,U$ & operation, $(U)$ & $(\kappa,\sigma)$\\
+$\mathbf{measure}\,v\,r'$ & operation, $(P^{r'}_o)_{o\in[2^{k'}]}$ & $(\kappa,\sigma[v:=o])$ for outcome $o$\\
+$\mathbf{oracle}\,r$ & operation, $(W_r)$ & $(\star::\circlearrowleft_r::\kappa,\sigma)$\\
+$\star$ & query & $(\kappa,\sigma)$\\
+$\circlearrowleft_r$ & operation, $(W_r^*)$ & $(\kappa,\sigma)$\\
+$c_1;c_2$ & operation, $(I)$ & $(c_1::c_2::\kappa,\sigma)$\\
+$\mathbf{if}\,b\,\mathbf{then}\,c_1\,\mathbf{else}\,c_0$ & operation, $(I)$ & $(c_1::\kappa,\sigma)$ if $b(\sigma)$, else $(c_0::\kappa,\sigma)$\\
+$\mathbf{while}\,b\,\mathbf{do}\,c'$ & operation, $(I)$ & $(c'::\mathbf{while}\,b\,\mathbf{do}\,c'::\kappa,\sigma)$ if $b(\sigma)$, else $(\kappa,\sigma)$
+\end{tabular}
+\smallskip
+
+Here $k'$ is the width of $r'$. Guards are read from the store and need no operator; the identity nodes only keep the form of Definition~\ref{def:s-alg}.
+
+\begin{definition}[tree of a configuration]\label{def:c-tree}
+The tree $\mathcal T(\gamma)$ has a root labelled $\gamma$. A node labelled with a final configuration $([\,],\sigma)$ is a halt node with store $\sigma_v=\sigma$. A node labelled with a non-final configuration is an operation or query node with the operators of the table and one child for each operator (one child for a query node), labelled with the corresponding successor. The tree is defined level by level, so it is well defined; it may be infinite, and every node has at most $2^Q$ children. For a vector $\varphi\in\C^{2^Q}$ with $\norm\varphi\le1$ and $x\in[N]$, the branch vectors $\psi^\varphi_x(v)$ are defined by the rules of Definition~\ref{def:s-alg} from $\psi^\varphi_x(\mathrm{root})=\varphi$, with the query operator $O_x$. A halt node $v$ has output $\mathrm{out}(v)=\sigma_v(\mathit{res})$ if $0\le\sigma_v(\mathit{res})<N$, and $\mathrm{out}(v)=0$ otherwise.
+\end{definition}
+
+A run that never leaves a loop is an infinite path: no halt node, so no output, but its query nodes are counted.
+
+\begin{definition}[the algorithm of a circuit]\label{def:c-alg}
+Let $\sigma_0$ be a store and $\psi_{\mathrm{in}}\in\C^{2^Q}$ a unit vector. The tree $\mathcal A(c,\sigma_0,\psi_{\mathrm{in}})$ has a root operation node with the operators $R_j=e_0e_j^*$, $j\in[2^Q]$, and below child $j$ a copy of $\mathcal T(([c],\sigma_0))$. Its initial vector is $\psi_0=\psi_{\mathrm{in}}$, and halt nodes and outputs are those of the copies.
+\end{definition}
+
+The root is the reset as an instrument: $\sum_jR_j^*R_j=\sum_je_je_j^*=I$ and $\sum_jR_j\rho R_j^*=\operatorname{tr}(\rho)\,e_0e_0^*$, which is $[\![\mathbf{qset}]\!]$ at each store. After conjugation by $J$, $\mathcal A(c,\sigma_0,\psi_{\mathrm{in}})$ is an adaptive query algorithm (Definition~\ref{def:s-alg}): its operators ($I$, $U$, $P^{r'}_o$, $W_r$, $W_r^*$, $R_j$) and initial vector do not depend on $x$, each family has $\sum A^*A=I$, and query nodes apply the oracle by Lemma~\ref{lem:c-id}(a). By linearity, the node of copy $j$ corresponding to $v'$ in $\mathcal T(([c],\sigma_0))$ has the vector $\ip{e_j}{\psi_{\mathrm{in}}}\psi^{e_0}_x(v')$.
+
+\begin{remark}[out-of-range outputs]\label{app:C-out}
+Definition~\ref{def:s-alg} needs $\mathrm{out}(v)\in[N]$, so values of $\sigma_v(\mathit{res})$ outside $[0,N)$ are mapped to $0$. This never helps the algorithm: under the specification such halt nodes have $p_x(v)=0$ for every $x$ (Lemma~\ref{lem:c-main}(ii)), so no $s_x$ changes. An extra output symbol correct for no $x$ would also work, since the end lemma uses only that a halt node is correct for at most one item, but it would amend Definition~\ref{def:s-alg}; mapping to $0$ does not.
+\end{remark}
+
+\subsection{The correspondence}
+
+For a configuration $\gamma$, a vector $\varphi$ with $\norm\varphi\le1$ and $x\in[N]$ put
+\[ \mathrm{Out}_x(\gamma,\varphi)=\sum_{v\text{ halt in }\mathcal T(\gamma)}\psi^\varphi_x(v)\psi^\varphi_x(v)^*\,[\sigma_v],\qquad
+\mathrm{Cost}_x(\gamma,\varphi)=\sum_{v\text{ query in }\mathcal T(\gamma)}\norm{\psi^\varphi_x(v)}^2\in[0,\infty].\]
+By Lemma~\ref{lem:s-tree}(ii), $\sum_{v\text{ halt}}\norm{\psi^\varphi_x(v)}^2\le\norm\varphi^2\le1$, so $\mathrm{Out}_x(\gamma,\varphi)$ is a cq-state and every branch vector has norm at most $\norm\varphi$. The lemma applies on $\C^{2^Q}$ with a root vector of norm at most $1$ and the query operator $\mathrm{emb}_{r_0}(O_x)$: its proof uses only linearity and $\sum_jA_j^*A_j=I$ for each family, which holds for every row of the table, and after conjugation by $J$ the query operator is the oracle (Lemma~\ref{lem:c-id}(a)); scaling the root vector scales every branch vector.
+
+\begin{lemma}[grafting]\label{lem:c-graft}
+Let $\lambda\ne[\,]$ and $\kappa$ be lists of items and $\sigma$ a store. The tree $\mathcal T((\lambda\mathbin{+\!\!+}\kappa,\sigma))$ is obtained from $\mathcal T((\lambda,\sigma))$ by replacing every halt node $u$ with a copy of $\mathcal T((\kappa,\sigma_u))$. Hence, writing $\psi(u)=\psi^\varphi_x(u)$ for the halt nodes $u$ of $\mathcal T((\lambda,\sigma))$,
+\begin{align*} \mathrm{Out}_x((\lambda\mathbin{+\!\!+}\kappa,\sigma),\varphi)&=\sum_u\mathrm{Out}_x((\kappa,\sigma_u),\psi(u)),\\
+\mathrm{Cost}_x((\lambda\mathbin{+\!\!+}\kappa,\sigma),\varphi)&=\mathrm{Cost}_x((\lambda,\sigma),\varphi)+\sum_u\mathrm{Cost}_x((\kappa,\sigma_u),\psi(u)).\end{align*}
+\end{lemma}
+\begin{proof}
+In the table, kind, operators and successors of $(h::\lambda',\sigma)$ depend only on $h$ and $\sigma$, and the successors are $(\lambda''\mathbin{+\!\!+}\lambda',\sigma')$ with $\lambda''$ determined by $h$ and $\sigma$. So if $(\lambda_1,\sigma')$ is non-final with successors $(\lambda_2,\sigma'')$, then $(\lambda_1\mathbin{+\!\!+}\kappa,\sigma')$ has the same kind and operators and successors $(\lambda_2\mathbin{+\!\!+}\kappa,\sigma'')$. By induction on depth, non-final nodes $(\lambda_1,\sigma')$ of $\mathcal T((\lambda,\sigma))$ correspond to nodes $(\lambda_1\mathbin{+\!\!+}\kappa,\sigma')$ of the large tree with the same kinds and operators, and a halt node $u$ to a node $(\kappa,\sigma_u)$ with subtree $\mathcal T((\kappa,\sigma_u))$; every node of the large tree arises exactly once. Branch vectors agree, computed by the same operators from the same root vector, and the subtree below $u$ starts with $\psi(u)$. Grouping halt (query) nodes of the large tree by the halt node $u$ above them gives the formulas; the terms are positive matrices with finite total trace (nonnegative numbers).
+\end{proof}
+
+\begin{lemma}[additivity]\label{lem:c-add}
+For every circuit $c$ and every $x$, the maps $\Delta\mapsto[\![ c_x]\!]\Delta$ and $\Delta\mapsto\mathrm E_x(c_x,\Delta)$ are countably additive: if $\Delta=\sum_i\Delta_i$ is a countable sum of cq-states with $\sum_i\operatorname{tr}\Delta_i\le1$, then $[\![ c_x]\!]\Delta=\sum_i[\![ c_x]\!]\Delta_i$ and $\mathrm E_x(c_x,\Delta)=\sum_i\mathrm E_x(c_x,\Delta_i)$. The same holds for the maps $W_n$ and $R_n$ of a loop in $c_x$. In particular $[\![ c_x]\!]0=0$ and $\mathrm E_x(c_x,0)=0$.
+\end{lemma}
+\begin{proof}
+By induction on $c$; the right-hand sums make sense as $\operatorname{tr}[\![ c_x]\!]\Delta_i\le\operatorname{tr}\Delta_i$. For $\mathbf{skip}$, a unitary instruction and a measurement, the denotation is built from conjugation and push-forward, and the cost is $\operatorname{tr}\Delta$ times a constant. For $c_1;c_2$, $\mathrm E_x(c_x,\Delta)=\mathrm E_x(c_{1,x},\Delta)+\mathrm E_x(c_{2,x},\sum_i[\![ c_{1,x}]\!]\Delta_i)$. For a conditional, restriction commutes with sums. For $w=\mathbf{while}\,b\,\mathbf{do}\,c'$, $W_n$ and $R_n$ are additive by induction on $n$ from \eqref{eq:c-W}, the recursion for $R_n$ and the statement for $c'$, and both increase in $n$. For a store $\sigma$ and $u\in\C^{2^Q}$, $a_{n,i}=\ip u{W_n(\Delta_i)(\sigma)u}$ is nonnegative and increasing in $n$, so $\lim_n\sum_ia_{n,i}=\sum_i\lim_na_{n,i}$ by monotone convergence; with Lemma~\ref{lem:c-sup} and polarization, $[\![ w_x]\!]\Delta=\sum_i[\![ w_x]\!]\Delta_i$. Likewise $\sup_n\sum_iR_n(\Delta_i)=\sum_i\sup_nR_n(\Delta_i)$ in $[0,\infty]$.
+\end{proof}
+
+\begin{lemma}[one circuit, one store]\label{lem:c-step}
+For every circuit $c$, store $\sigma$, vector $\varphi$ with $\norm\varphi\le1$ and $x\in[N]$, with $\Delta=\varphi\varphi^*[\sigma]$:
+\[ \text{(a)}\ \ [\![ c_x]\!]\Delta=\mathrm{Out}_x(([c],\sigma),\varphi),\qquad\qquad
+\text{(b)}\ \ \mathrm E_x(c_x,\Delta)\ge\mathrm{Cost}_x(([c],\sigma),\varphi).\]
+Equality holds in (b) if no step $\mathbf{step}\,U$ of $c$ has $U=\mathrm{emb}_r(O_x)$ for a register $r$.
+\end{lemma}
+\begin{proof}
+By induction on $c$, with $\mathcal T=\mathcal T(([c],\sigma))$.
+
+$\mathbf{skip}$: an identity node, then a halt node with store $\sigma$; $\mathrm{Out}=\Delta=[\![\mathbf{skip}]\!]\Delta$, $\mathrm{Cost}=0=\mathrm E_x$.
+
+$\mathbf{step}\,U$: an operation node $(U)$, then a halt node. $\mathrm{Out}=U\varphi\varphi^*U^*[\sigma]=[\![\mathbf U]\!]\Delta$, $\mathrm{Cost}=0\le\norm\varphi^2\mu_{\mathrm u}(U)=\mathrm E_x$, with equality when $\mu_{\mathrm u}(U)=0$.
+
+$\mathbf{oracle}\,r$: nodes $(W_r)$, query, $(W_r^*)$, halt with store $\sigma$. The halt vector is $W_r^*O_xW_r\varphi=\mathrm{emb}_r(O_x)\varphi$ (Lemma~\ref{lem:c-id}(b)), so $\mathrm{Out}=[\![\mathrm{emb}_r(O_x)]\!]\Delta$. The query node has weight $\norm{W_r\varphi}^2=\norm\varphi^2=\operatorname{tr}\Delta\cdot\mu_{\mathrm u}(\mathrm{emb}_r(O_x))=\mathrm E_x$. Equality.
+
+$\mathbf{measure}\,v\,r'$: an operation node $(P_o)_o$, $P_o=P^{r'}_o$, whose child $o$ is a halt node with store $\sigma[v:=o]$ and vector $P_o\varphi$. So $\mathrm{Out}=\sum_oP_o\varphi\varphi^*P_o[\sigma[v:=o]]=[\![ v:=\mathbf{meas}\,(P_o)_o]\!]\Delta$, as the push-forward of $\rho[\sigma]$ along $\sigma'\mapsto\sigma'[v:=o]$ is $\rho[\sigma[v:=o]]$. Both costs are $0$.
+
+$c_1;c_2$: an identity node, then $\mathcal T(([c_1]\mathbin{+\!\!+}[c_2],\sigma))$. By Lemma~\ref{lem:c-graft}, (a) for $c_2$ at each halt node $u$ of $\mathcal T(([c_1],\sigma))$, Lemma~\ref{lem:c-add} for $c_2$, and (a) for $c_1$:
+\[ \mathrm{Out}=\sum_u[\![ c_{2,x}]\!]\bigl(\psi(u)\psi(u)^*[\sigma_u]\bigr)=[\![ c_{2,x}]\!]\Bigl(\sum_u\psi(u)\psi(u)^*[\sigma_u]\Bigr)=[\![ c_{2,x}]\!][\![ c_{1,x}]\!]\Delta.\]
+Likewise, with (b) for $c_1$ and $c_2$,
+$\mathrm{Cost}\le\mathrm E_x(c_{1,x},\Delta)+\sum_u\mathrm E_x(c_{2,x},\psi(u)\psi(u)^*[\sigma_u])=\mathrm E_x(c_{1,x},\Delta)+\mathrm E_x(c_{2,x},[\![ c_{1,x}]\!]\Delta)$,
+which is $\mathrm E_x((c_1;c_2)_x,\Delta)$.
+
+$\mathbf{if}\,b\,\mathbf{then}\,c_1\,\mathbf{else}\,c_0$: if $b(\sigma)$, then $\Delta|_b=\Delta$, $\Delta|_{\neg b}=0$, and $\mathcal T$ is an identity node above $\mathcal T(([c_1],\sigma))$; by Lemma~\ref{lem:c-add} the denotation is $[\![ c_{1,x}]\!]\Delta+0$ and $\mathrm E_x=\mathrm E_x(c_{1,x},\Delta)+0$, so the hypothesis for $c_1$ applies. The other case is symmetric.
+
+$w=\mathbf{while}\,b\,\mathbf{do}\,c'$: for a node $v$ of $\mathcal T=\mathcal T(([w],\sigma))$ let $h(v)$ count the nodes on the path from the root to $v$, both included, whose list is $[w]$, and let $\mathrm{Out}^{(n)}$, $\mathrm{Cost}^{(n)}$ be the sums for $\mathrm{Out}_x$, $\mathrm{Cost}_x$ over nodes with $h(v)\le n$. By induction on $n$, for all $\sigma$ and $\varphi$ at once,
+\[ W_n(\Delta)=\mathrm{Out}^{(n)}(([w],\sigma),\varphi),\qquad R_n(\Delta)\ge\mathrm{Cost}^{(n)}(([w],\sigma),\varphi),\]
+with equality in the second under the condition of the lemma. For $n=0$ both sides vanish, as the root has $h=1$. If $b(\sigma)$ fails, $\mathcal T$ is an identity node above a halt node with store $\sigma$ and $h=1$, so $\mathrm{Out}^{(n+1)}=\Delta$ and $\mathrm{Cost}^{(n+1)}=0$, while $W_{n+1}(\Delta)=W_n([\![ c'_x]\!]0)+\Delta=\Delta$ and $R_{n+1}(\Delta)=\mathrm E_x(c'_x,0)+R_n([\![ c'_x]\!]0)=0$ (Lemma~\ref{lem:c-add}). If $b(\sigma)$ holds, $\mathcal T$ is an identity node above $\mathcal T(([c']\mathbin{+\!\!+}[w],\sigma))$, which is $\mathcal T(([c'],\sigma))$ with a copy of $\mathcal T(([w],\sigma_u))$ at each halt node $u$ (Lemma~\ref{lem:c-graft}). Nodes in the first part have lists $\lambda'\mathbin{+\!\!+}[w]$ with $\lambda'\ne[\,]$, so $h=1$; a node in the copy below $u$ has $h(v)=1+h_u(v)$, with $h_u$ computed in $\mathcal T(([w],\sigma_u))$. So the halt nodes with $h\le n+1$ are those of the copies with $h_u\le n$, and the query nodes with $h\le n+1$ are those of $\mathcal T(([c'],\sigma))$ and of the copies with $h_u\le n$. By the hypothesis for $n$, Lemma~\ref{lem:c-add}, (a) for $c'$ and $\Delta|_b=\Delta$:
+\[ \mathrm{Out}^{(n+1)}=\sum_u\mathrm{Out}^{(n)}(([w],\sigma_u),\psi(u))=\sum_uW_n\bigl(\psi(u)\psi(u)^*[\sigma_u]\bigr)=W_n\bigl([\![ c'_x]\!]\Delta\bigr)=W_{n+1}(\Delta),\]
+\[ \mathrm{Cost}^{(n+1)}=\mathrm{Cost}_x(([c'],\sigma),\varphi)+\sum_u\mathrm{Cost}^{(n)}(([w],\sigma_u),\psi(u))\le\mathrm E_x(c'_x,\Delta)+R_n\bigl([\![ c'_x]\!]\Delta\bigr)=R_{n+1}(\Delta),\]
+the inequality by (b) for $c'$ and the hypothesis for $n$. Each $h(v)$ is finite, so $\{h\le n\}$ increases to all nodes; $\mathrm{Out}^{(n)}\to\mathrm{Out}_x(([w],\sigma),\varphi)$ at each store (partial sums of a convergent series of positive matrices) and $\mathrm{Cost}^{(n)}\uparrow\mathrm{Cost}_x(([w],\sigma),\varphi)$. By Lemma~\ref{lem:c-sup}, $W_n(\Delta)\to[\![ w_x]\!]\Delta$, and $R_n(\Delta)\uparrow\mathrm E_x(w_x,\Delta)$ by definition, which proves (a) and (b) for $w$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:c-main}]
+Write $\eta_j=\ip{e_j}{\psi_{\mathrm{in}}}$, so $\sum_j|\eta_j|^2=1$.
+
+(i) $[\![\mathbf{qset}]\!]\Delta_0=e_0e_0^*[\sigma_0]$, so $[\![ P_x]\!]\Delta_0=[\![ c_x]\!](e_0e_0^*[\sigma_0])=\mathrm{Out}_x(([c],\sigma_0),e_0)$ (Lemma~\ref{lem:c-step}(a)). The halt nodes of $\mathcal A$ are copies, one in each subtree $j$, of the halt nodes $v'$ of $\mathcal T(([c],\sigma_0))$, with vectors $\eta_j\psi^{e_0}_x(v')$ and the same store; so $\sum_{v\text{ halt in }\mathcal A}\psi_x(v)\psi_x(v)^*[\sigma_v]=\sum_j|\eta_j|^2\,\mathrm{Out}_x(([c],\sigma_0),e_0)=\mathrm{Out}_x(([c],\sigma_0),e_0)$. Restricting to $B$ and taking traces gives the second statement.
+
+(ii) By the triple at $\Delta_0$ and (i),
+$1=\operatorname{tr}\Delta_0\le\operatorname{tr}\bigl(([\![ P_x]\!]\Delta_0)|_{\{\sigma(\mathit{res})=x\}}\bigr)=\sum\{p_x(v):v\text{ halt},\ \sigma_v(\mathit{res})=x\}$.
+Such halt nodes have $\mathrm{out}(v)=x$, so $s_x\ge1$; all halt nodes carry at most $1$ (Lemma~\ref{lem:s-tree}(ii)). Hence $s_x=1$, and every other halt node, including any with $\sigma_v(\mathit{res})\notin[0,N)$, has $p_x(v)=0$.
+
+(iii) Resets are free, so $\mathrm E_x(P_x,\Delta_0)=\mathrm E_x(c_x,e_0e_0^*[\sigma_0])\ge\mathrm{Cost}_x(([c],\sigma_0),e_0)$ (Lemma~\ref{lem:c-step}(b)). The query nodes of $\mathcal A$ are copies of those of $\mathcal T(([c],\sigma_0))$ with weights $|\eta_j|^2\norm{\psi^{e_0}_x(v')}^2$, so $T_x=\mathrm{Cost}_x(([c],\sigma_0),e_0)$. A cost bound $q_x$ gives $\mathrm E_x(P_x,\Delta_0)\le\operatorname{tr}\Delta_0\cdot q_x=q_x$, so $T_x\le q_x$.
+
+(iv) Each $\{x\}$ is in $\mathcal S$, and \lean{MeetsFindAnySpec} gives the triple of (ii), so $s_x=1$. If $(q_S)$ witnesses the average cost bound, then $T_x\le q_{\{x\}}$ by (iii), and $\mathcal S=\{\{x\}:x\in[N]\}$ has $N$ elements, so $T_{\mathrm{avg}}=\frac1N\sum_xT_x\le\frac1N\sum_{S\in\mathcal S}q_S\le\mathit{bound}$.
+\end{proof}
+
+\begin{remark}[which input state is used]\label{rem:c-input}
+The proof uses one input state per $x$: $\Delta_0=\psi_{\mathrm{in}}\psi_{\mathrm{in}}^*[\sigma_0]$ of trace $1$, with any store $\sigma_0$ (for example $\sigma_0(\mathit{res})=0$) and unit vector $\psi_{\mathrm{in}}$; after the reset the quantum part is $e_0=\ket{0\cdots0}$. The triple and \lean{CostBound} must hold for every $\Delta$, so the hypotheses are stronger than what is used. A mixed initial density operator gives the same result, since $[\![\mathbf{qset}]\!]$ depends only on the trace at each store.
+\end{remark}
+
+\begin{remark}[equality in (iii)]\label{rem:c-equality}
+Equality in Lemma~\ref{lem:c-main}(iii) can fail. If $c$ executes with positive probability a step $\mathbf{step}\,U$ with $U=\mathrm{emb}_r(O_{x_0})$, the cost model for $x_0$ charges it while the tree has an operation node there. For $c=\mathbf{step}\,\mathrm{emb}_{r_0}(O_{x_0})$, $\mathrm E_{x_0}(P_{x_0},\Delta_0)=1>0=T_{x_0}$. (For a general circuit one expects $\mathrm E_{x_0}-T_{x_0}$ to be the total weight of such steps, by the case analysis of Lemma~\ref{lem:c-step}(b) with equality throughout; we do not write this out, and strictness needs $T_{x_0}<\infty$.) This is the safe direction for a lower bound: every cost bound is at least the charged cost, hence at least $T_x$. An oracle instruction is never charged less than one unit: it compiles to $\mathrm{emb}_r(O_x)$, charged $1$ (immediate from the definition; Google's library states it as \lean{ofEmbeddedOracle\_unitaryCost\_embedUnitary}, \lean{ResourceCounting.lean:110--112}).
+\end{remark}
+
+\begin{remark}[$Q\le n$]\label{rem:c-small}
+If $Q<n+1$ there is no injective map $[n+1]\to[Q]$, so $c$ has no oracle instruction and $P_x$ is one program $P$ for all $x$. For $N\ge2$ it cannot satisfy \lean{MeetsFindAnySpec}: for $x\ne x'$ the triples at $\Delta_0$ give $\operatorname{tr}(([\![ P]\!]\Delta_0)|_{\{\mathit{res}=x\}})=1=\operatorname{tr}(([\![ P]\!]\Delta_0)|_{\{\mathit{res}=x'\}})$, so $\operatorname{tr}[\![ P]\!]\Delta_0\ge2$, which is impossible. (With $H=\C^N\otimes\C^2\otimes\C^{2^Q}$, initial vector $\ket0\otimes\ket0\otimes\psi_{\mathrm{in}}$ and each operator $A$ replaced by $I\otimes I\otimes A$, the construction still gives an adaptive query algorithm with $T_x=0$, and Lemma~\ref{lem:c-main} holds with a simpler proof: no query nodes, no $J$, and Lemmas~\ref{lem:c-graft}, \ref{lem:c-add} and~\ref{lem:c-step} apply to the tree with the replaced operators.)
+\end{remark}
+
+\begin{proof}[Proof of Corollary~\ref{lem:c-full}]
+Let $n\ge2$, so $N\ge4$. If $Q\le n$ the hypothesis fails (Remark~\ref{rem:c-small}). Otherwise, for any $\sigma_0$ and $\psi_{\mathrm{in}}$, $\mathcal A(c,\sigma_0,\psi_{\mathrm{in}})$ is a zero-error adaptive query algorithm with $T_{\mathrm{avg}}\le\mathit{bound}$ (Lemma~\ref{lem:c-main}(iv)), and Theorem~\ref{thm:S} gives $T_{\mathrm{avg}}\ge\gam\sqrt N-4/\sqrt N$.
+\end{proof}
+
+\subsection{Which algorithms the specification contains}\label{app:C-which}
+
+\begin{remark}[classical memory and finite-state control]\label{app:C-which-a}
+A compiled circuit has no assignment (Lean's comment: ``there is no classical assignment''), and the store is the single integer $\sigma(\mathit{res})$. Only $\mathbf{measure}\,\mathit{res}\,r'$ writes it, overwriting it with $o\in[2^{k'}]$, and guards read it. So between instructions the classical state of a run is the continuation list of the configuration together with one integer, the last outcome or $\sigma_0(\mathit{res})$. The reachable lists are finitely many: by induction along a run from $([c],\sigma)$, each is $[d_1,\dots,d_m]$, possibly preceded by a loop marker or, inside an oracle instruction, by its at most two auxiliary items, where each $d_i$ is a subterm of $c$ and $d_{i+1}$ a continuation of a proper superterm of $d_i$; so $m$ is at most twice the nesting depth of $c$ plus $2$ (each pending item is the right part of a sequence or the return to a loop, from distinct enclosing occurrences). A quantum register can hold more classical memory: steps chosen by conditionals on $\mathit{res}$ write data into it as a basis state, and a measurement copies it back into $\mathit{res}$ with a deterministic outcome. Lemma~\ref{lem:c-sim} uses this.
+\end{remark}
+
+An adaptive query algorithm is \emph{finite-state} if its tree is the unfolding of: a finite set $L=L_{\mathrm{op}}\cup L_{\mathrm q}\cup L_{\mathrm h}$ of control states (disjoint) with an initial state $\ell_{\mathrm{in}}$; a workspace $K=\C^{2^a}$; for $\ell\in L_{\mathrm{op}}$ a finite family $(A_{\ell,j})_{j\in[J_\ell]}$ on $H=\C^N\otimes\C^2\otimes K$ with $\sum_jA_{\ell,j}^*A_{\ell,j}=I$ and successors $\nu(\ell,j)\in L$; for $\ell\in L_{\mathrm q}$ a successor $\nu(\ell)$; for $\ell\in L_{\mathrm h}$ an output $\mathrm{out}(\ell)\in[N]$; and an initial vector $\psi_0\in H$. (A node in state $\ell\in L_{\mathrm{op}}$ is an operation node with the family $A_{\ell,\cdot}$, and so on.) Instruments with several Kraus operators per outcome reduce to this form by Lemma~\ref{lem:s-refine}, keeping the data finite: the new families are indexed by the pairs $(j,k)$, and $(\ell,(j,k))$ has successor $\nu(\ell,j)$.
+
+\begin{lemma}[simulation]\label{lem:c-sim}
+For every finite-state adaptive query algorithm there are $Q$ and a circuit $c$ on $Q$ qubits such that, for every $\sigma_0$ and $\psi_{\mathrm{in}}$, $\mathcal A(c,\sigma_0,\psi_{\mathrm{in}})$ has the same $T_x$ and the same $s_x$ as the given algorithm, for every $x$.
+\end{lemma}
+\begin{proof}
+Number the states $L=\{0,\dots,|L|-1\}$. Use four registers on disjoint wires: the main register $M$ on wires $0,\dots,n+a$ (so $r_0$ is its address and marker part and $J$ identifies it with $H$), a control register $C$ of $\lceil\log_2|L|\rceil$ wires, an ancilla $R$ of $\alpha$ wires with $2^\alpha\ge\max_\ell J_\ell$ ($\alpha=0$ if $L_{\mathrm{op}}=\emptyset$), and an output register $Z$ of $n$ wires. $T_{\ell,\ell'}$ is the permutation of the basis of $C$ swapping $e_\ell$ and $e_{\ell'}$ (the identity if $\ell=\ell'$), and $X^{(j)}$ the product of bit flips mapping $e_j$ to $e_0$ on a register. For $\ell\in L_{\mathrm{op}}$, $\psi\mapsto\sum_{j<J_\ell}e_j\otimes A_{\ell,j}\psi$ is an isometry $H\to R\otimes H$, so it extends to a unitary $U_\ell$ on $R\otimes M$ with $U_\ell(e_0\otimes\psi)=\sum_{j<J_\ell}e_j\otimes A_{\ell,j}\psi$. Let $V_0$ be a unitary on $M$ with $V_0e_0=\psi_0$. The circuit is
+\[ c=\mathbf{step}\,(V_0\otimes X^{(\ell_{\mathrm{in}})}_C)\,;\ \mathbf{measure}\,\mathit{res}\,C\,;\ \bigl(\mathbf{while}\ \sigma(\mathit{res})\notin L_{\mathrm h}\ \mathbf{do}\ \mathrm{BODY}\bigr)\,;\ \mathrm{FIN},\]
+where $X^{(\ell)}_C$ maps $e_0$ to $e_\ell$ on $C$. $\mathrm{BODY}$ is a chain $\mathbf{if}\dots\mathbf{else}\ \mathbf{if}\dots$ of conditionals on $\sigma(\mathit{res})=\ell$ over $\ell\in L\setminus L_{\mathrm h}$ selecting $B_\ell$, where for $\ell\in L_{\mathrm q}$
+\[ B_\ell=\mathbf{oracle}\,r_0\,;\ \mathbf{step}\,T_{\ell,\nu(\ell)}\,;\ \mathbf{measure}\,\mathit{res}\,C,\]
+and for $\ell\in L_{\mathrm{op}}$
+\begin{multline*} B_\ell=\mathbf{step}\,U_\ell\,;\ \mathbf{measure}\,\mathit{res}\,R\,;\\ \bigl(\text{chain over }j<J_\ell\text{ of }\mathbf{if}\ \sigma(\mathit{res})=j\ \mathbf{then}\ \mathbf{step}\,(X^{(j)}_R\otimes T_{\ell,\nu(\ell,j)})\bigr)\,;\ \mathbf{measure}\,\mathit{res}\,C.\end{multline*}
+$\mathrm{FIN}$ is a chain of conditionals on $\sigma(\mathit{res})=\ell$ over $\ell\in L_{\mathrm h}$ running $\mathbf{step}\,X^{(\mathrm{out}(\ell))}_Z$; $\mathbf{measure}\,\mathit{res}\,Z$, with $X^{(o)}_Z$ mapping $e_0$ to $e_o$. $U_\ell$ acts on $R\otimes M$, the others on the registers named, tensored with the identity elsewhere. A product of bit flips is an involution, so $X^{(j)}$, $X^{(\ell)}_C$ and $X^{(o)}_Z$ are of one kind.
+
+Fix $x$ and a child $i$ of the reset root; its subtree is a copy of $\mathcal T(([c],\sigma_0))$ with vectors scaled by $\eta_i=\ip{e_i}{\psi_{\mathrm{in}}}$, $\sum_i|\eta_i|^2=1$; drop the scaling. A \emph{head} is a node whose configuration is the loop with continuation $[\mathrm{FIN}]$. We claim an injective map $u\mapsto h(u)$ from the nodes of the given tree to heads such that at $h(u)$ the store has $\sigma(\mathit{res})=\ell(u)$, the state of $u$, and the vector is $e_0^R\otimes e^C_{\ell(u)}\otimes e_0^Z\otimes\psi_x(u)$. For the root this holds after the first step and measurement, whose outcome is $\ell_{\mathrm{in}}$ with certainty (other outcomes give zero vectors). Suppose it holds at $h(u)$. If $\ell(u)\in L_{\mathrm q}$, the run passes identity nodes, $W_{r_0}=I$, one query node of weight $p_x(u)$, $W_{r_0}^*=I$, the step $T$ and a measurement of $C$ whose only nonzero outcome is $\nu(\ell)$, reaching a head with $e_0\otimes e_{\nu(\ell)}\otimes e_0\otimes O_x\psi_x(u)$, the claim for the child. If $\ell(u)\in L_{\mathrm{op}}$, $U_\ell$ and the measurement of $R$ give $e_j\otimes e_\ell\otimes e_0\otimes A_{\ell,j}\psi_x(u)$ for $j<J_\ell$ and zero for $j\ge J_\ell$; the conditional step resets $R$ and moves $C$ to $\nu(\ell,j)$; the measurement of $C$ is deterministic; the next head carries the claim for child $j$, and no query node is passed. If $\ell(u)\in L_{\mathrm h}$, the guard fails and $\mathrm{FIN}$ writes $\mathrm{out}(\ell)$ into $Z$ and measures it deterministically, reaching a halt node with $\sigma(\mathit{res})=\mathrm{out}(\ell)\in[N]$ and weight $p_x(u)$. Every query or halt node off these paths (which otherwise pass only uncharged identity and operation nodes) descends from an outcome with zero vector and contributes nothing. So the query nodes with possibly nonzero vector correspond one to one to the query nodes $u$ of the given tree, with weight $p_x(u)$, and likewise halt nodes with their outputs. Restoring the scaling and summing over $i$ gives the same $T_x$ and $s_x$.
+\end{proof}
+
+\begin{remark}[cost of the simulation]\label{app:C-which-cost}
+Its charged cost $\mathrm E_x$ is at least $T_x$ (Lemma~\ref{lem:c-main}(iii)), and exceeds it if a step above happens to equal an embedding of $O_x$; Lemma~\ref{lem:c-sim} claims equality of $T_x$ only.
+\end{remark}
+
+\begin{remark}[algorithms outside the specification]\label{app:C-which-b}
+Every operator at a node of $\mathcal A(c,\sigma_0,\psi_{\mathrm{in}})$ lies in the finite set of $I$, the $R_j$, the step unitaries, the projectors $P^{r'}_o$ and the permutations $W_r,W_r^*$ of $c$, and the workspace has dimension $2^{Q-n-1}<\infty$; conjugation by a fixed unitary changes neither. This gives the exclusions stated in Section~\ref{sec:correspondence}. An example with infinitely many operators: in round $t=1,2,\dots$ rotate a workspace qubit by $R(\theta_t)$ with pairwise distinct $\theta_t$, query, and measure a stopping qubit. No profile $(T_x,s_x)_x$ is thereby shown to occur only outside the specification: deleting rotations of a qubit nothing else touches changes no $p_x(v)$, and the theorem and the specification see only these numbers. Not proved here: whether every algorithm of Definition~\ref{def:s-alg} can be matched or approximated in $(T_x,s_x)$ by circuits of the specification; Theorem~\ref{thm:S} does not need it.
+\end{remark}
+
+\begin{remark}[input states and marked items]\label{app:C-which-c}
+The specification's cost is a worst case over input states and an average over the marked item: each $q_S$ bounds $\mathrm E_S(P_S,\Delta)/\operatorname{tr}\Delta$ for every $\Delta$, and $\mathit{bound}$ bounds the average of the $q_S$; the proof uses one $\Delta_0$ (Remark~\ref{rem:c-input}). A cost bound $q$ for every $P_{\{x\}}$ is an average cost bound, so $q\ge\gam\sqrt N-4/\sqrt N$ (Corollary~\ref{lem:c-full}); Theorem~\ref{thm:S} itself bounds $\max_xT_x$.
+\end{remark}
+
+\begin{remark}[controlled queries and unused slots]\label{app:C-which-d}
+The library's comment on the marking oracle says ``A phase flip (\lean{b} in $\ket-$), a candidate check, and a weak measurement each take one call, without uncomputation.'', and on the $m$-slot oracle ``Rounds using fewer than \lean{m} active queries route unused marker wires to ancillas in $\ket+$, on which \lean{groverSetMarkingOracle S} acts as the identity for every \lean{S}.''\footnote{\lean{Grover.lean:63--64} and \lean{:76--77}.} The second holds as the marker flip fixes $\ket+$: $O^{(1)}_S(\ket y\otimes\ket+)=\ket y\otimes X^{[y\in S]}\ket+=\ket y\otimes\ket+$ (marker second, as in Definition~\ref{def:s-alg}). A circuit gets a controlled query for one oracle instruction: prepare a spare qubit in $\ket+$ once and implement $\mathrm cO_x$ as $\mathbf{step}\,V;\mathbf{oracle}\,r_0;\mathbf{step}\,V$, with $V$ the controlled swap of the marker and the spare qubit ($S$ in Remark~\ref{rem:s-reduce}(f), which proves the identity); the tree has an operation, a query and an operation node, and both $T_x$ and the specification charge one full query. At $m=1$ a round can be skipped on some classical branches by a conditional (Remark~\ref{rem:s-reduce}(g)). Unused slots matter only for $m\ge2$.
+\end{remark}
+
+\subsection{General $(m,k)$}\label{app:C-mkcorr}
+
+The proofs are those for $m=k=1$ except where written out below.
+
+Fix $n\ge1$, $N=2^n$, $m\ge1$, $1\le k\le N$, and let $\mathcal S$ be the set of $k$-element subsets of $[N]$ (\lean{groverTargetSets n k}), $|\mathcal S|=\binom Nk\ge1$. Here $O^{(m)}_S$ is the $2^{(n+1)m}\times2^{(n+1)m}$ matrix $\prod_{l\in[m]}\mathrm{emb}_{\beta_l}(O^{(1)}_S)$ of the specification, and the operator $O_S^{\otimes m}\otimes I_K$ of Lemma~\ref{lem:par} (written $O^{(m)}_S$ there) is written $G_S$.
+
+Fix a circuit $c$ on $Q$ qubits with oracle width $(n+1)m$; $c_S=c^{O^{(m)}_S}$, $P_S=\mathrm{prog}_S(c)=\mathbf{qset};c_S$, and $\mathrm E_S$ is the expected cost under $\mathrm{ofEmbeddedOracle}(O^{(m)}_S)$, which charges one unit for each unitary equal to $\mathrm{emb}_r(O^{(m)}_S)$ for a register $r$ of $(n+1)m$ wires in $Q$ qubits. So one oracle instruction, a round of $m$ parallel calls, costs one unit. Assume $Q\ge(n+1)m$ until Remark~\ref{rem:c-mk-small}.
+
+The two specifications of Section~\ref{sec:c-mk} are defined in the statement files.\footnote{\lean{ParallelStatement.lean:54--57} (\lean{programOf}: \lean{.qSeq .qSet (c.compile QProg.qAssign (groverParallelMarkingOracle m S))}); \lean{:59--63} (\lean{MeetsFindAnySpec}: \lean{forall S in groverTargetSets n k, \{\{ T \}\} programOf c S \{\{ fun sigma => <exists x in S, sigma res = x.val> \}\}}); \lean{:65--69} (\lean{MeetsFindAllSpec}, with postcondition \lean{<decodeTargets n k (sigma res) = S>}). The two postconditions are those of Google's \lean{groverFindAny\_correctness} and \lean{groverFindAll\_correctness}, \lean{Grover.lean:155--163} and \lean{:213--219} (postconditions at lines 162 and 218); in the library at \lean{489edc7} both theorems end in \lean{sorry}. ASCII transcription; \lean{T} is $\top$ and \lean{<p>} is $\ulcorner p\urcorner$.} The decoding map $D$ is Google's.\footnote{\lean{Grover.lean:88--92}: \lean{decodeTargets n k z := (Finset.range k).image fun i => <(z.toNat / (2\^{}n)\^{}i) \% 2\^{}n, \_>}, with the comment ``Decode up to \lean{k} indices in \lean{Fin (2 \^{} n)} from the first \lean{k} base-\lean{2 \^{} n} digits (\lean{n}-bit chunks) of \lean{z.toNat}.'' \lean{Int.toNat} maps $n\ge0$ to $n$ and every negative integer to $0$ (Lean core, \lean{Init/Data/Int/Basic.lean:367--369} in toolchain v4.35.0, the toolchain pinned by the library), so \lean{z.toNat} is $z^+$.}
+
+\paragraph{The identification.} Let $r_0$ be the register $j\mapsto j$ of wires $0,\dots,(n+1)m-1$, $K=\C^{2^{Q-(n+1)m}}$ and $H_m=(\C^N\otimes\C^2)^{\otimes m}\otimes K$. For $\bar y\in[N]^m$ and $\bar b\in\{0,1\}^m$ put
+\[ \iota(\bar y,\bar b)=\sum_{l<m}(b_l+2y_l)\,2^{l(n+1)}\in[2^{(n+1)m}]. \]
+a bijection $[N]^m\times\{0,1\}^m\to[2^{(n+1)m}]$ (base-$2^{n+1}$ digits $b_l+2y_l$). Every $i\in[2^Q]$ is uniquely $i=\iota(\bar y,\bar b)+2^{(n+1)m}w$ with $w\in[2^{Q-(n+1)m}]$; $J:\C^{2^Q}\to H_m$ is the unitary
+\[ Je_i=\ket{y_0,b_0}\otimes\ket{y_1,b_1}\otimes\dots\otimes\ket{y_{m-1},b_{m-1}}\otimes\ket w. \]
+In each slot the address comes first and the marker second, as in Definition~\ref{def:s-alg}; slot $l$ has its marker on wire $l(n+1)$ and its address on wires $l(n+1)+1,\dots,l(n+1)+n$, the layout of the library's comment on \lean{groverParallelMarkingOracle}.\footnote{\lean{Grover.lean:74--77}; the blocks are \lean{QRegister.block (i.val * (n + 1)) (n + 1)}, \lean{Grover.lean:69--82}, and \lean{block offset width} has the wires $j\mapsto\mathit{offset}+j$, \lean{Registers/Basic.lean:79--84}.} For $m=1$, $\iota(y,b)=b+2y$ and $J$ is that of Lemma~\ref{lem:c-id}.
+
+\begin{lemma}[query identification, $m$ slots]\label{lem:c-mk-id}
+(a) For every $2^{(n+1)m}\times2^{(n+1)m}$ matrix $A$, $J\,\mathrm{emb}_{r_0}(A)\,J^*=\tilde A\otimes I_K$, where
+\[ \bra{\bar y,\bar b}\tilde A\ket{\bar y',\bar b'}=A_{\iota(\bar y,\bar b),\,\iota(\bar y',\bar b')}. \]
+For $A=O^{(m)}_S$, $\tilde A=O_S^{\otimes m}$ with $O_S\ket{y,b}=\ket{y,b\oplus[y\in S]}$; hence $J\,\mathrm{emb}_{r_0}(O^{(m)}_S)\,J^*=G_S$, the operator of Lemma~\ref{lem:par} with this $K$.
+
+(b) For every register $r$ of $(n+1)m$ wires there is a permutation unitary $W_r$ on $\C^{2^Q}$, depending on $r$ but not on $S$, with $\mathrm{emb}_r(A)=W_r^*\,\mathrm{emb}_{r_0}(A)\,W_r$ for every $2^{(n+1)m}\times2^{(n+1)m}$ matrix $A$.
+\end{lemma}
+\begin{proof}
+(a) $\mathrm{ext}_{r_0}(i)=i\bmod2^{(n+1)m}=\iota(\bar y,\bar b)$, and $i\sim_{r_0}i'$ means $w=w'$, so $\mathrm{emb}_{r_0}(A)_{i,i'}=A_{\iota(\bar y,\bar b),\iota(\bar y',\bar b')}[w=w']$, the matrix of $\tilde A\otimes I_K$ in the basis $(Je_i)$.
+
+Let $A=O^{(m)}_S$, on the $(n+1)m$ wires themselves. The block $\beta_l$ is the register $j\mapsto l(n+1)+j$, $j\le n$. For $d\in[2^{(n+1)m}]$ let $d_l=\lfloor d/2^{l(n+1)}\rfloor\bmod2^{n+1}$ be its digit $l$ in base $2^{n+1}$, so $d=\iota(\bar y,\bar b)$ has $d_l=b_l+2y_l$. Then $\mathrm{ext}_{\beta_l}(d)=d_l$, and $d\sim_{\beta_l}d'$ means equal digits other than digit $l$. So for every $(n+1)$-qubit matrix $B$,
+\[ \mathrm{emb}_{\beta_l}(B)\,e_{d'}=\sum_{d\sim_{\beta_l}d'}B_{d_l,d'_l}\,e_d=\sum_{a\in[2^{n+1}]}B_{a,d'_l}\,e_{d'[l\leftarrow a]}, \]
+where $d'[l\leftarrow a]$ is $d'$ with digit $l$ replaced by $a$. As $O^{(1)}_Se_{b+2y}=e_{(b\oplus[y\in S])+2y}$,
+\[ \mathrm{emb}_{\beta_l}(O^{(1)}_S)\,e_{\iota(\bar y,\bar b)}=e_{\iota(\bar y,\,\bar b\oplus[y_l\in S]\epsilon_l)}, \]
+with $\epsilon_l\in\{0,1\}^m$ the $l$-th unit vector. Factors for different $l$ change different digits and commute, so their product in any order (in particular the library's) maps $e_{\iota(\bar y,\bar b)}$ to $e_{\iota(\bar y,\bar b\oplus\chi_S(\bar y))}$, $\chi_S(\bar y)_l=[y_l\in S]$. Hence $\bra{\bar y,\bar b}\tilde A\ket{\bar y',\bar b'}=[\bar y=\bar y']\,[\bar b=\bar b'\oplus\chi_S(\bar y')]$, the matrix of $O_S^{\otimes m}$. At $m=1$ this is Lemma~\ref{lem:c-id}(a).
+
+(b) The proof of Lemma~\ref{lem:c-id}(b) with $n+1$ replaced by $(n+1)m$: $\pi(r(j))=j$ for $j<(n+1)m$, the other wires go onto $\{(n+1)m,\dots,Q-1\}$, $W_re_i=e_{\pi\cdot i}$, and $(W_r^*\mathrm{emb}_{r_0}(A)W_r)_{i,i'}=\mathrm{emb}_{r_0}(A)_{\pi\cdot i,\pi\cdot i'}=\mathrm{emb}_r(A)_{i,i'}$.
+\end{proof}
+
+We write $O^{(m)}_S$ also for $\mathrm{emb}_{r_0}(O^{(m)}_S)=J^*G_SJ$, a self-adjoint involution (Lemma~\ref{lem:par}(a)) and not the identity, since $S\ne\emptyset$; so the second consequence of the oracle cost model does not arise.
+
+\paragraph{Changes.} Configurations, the table and Definitions~\ref{def:c-tree} and~\ref{def:c-alg} are used with these changes: $\mathbf{oracle}\,r$ has $(n+1)m$ wires and $W_r$, $W_r^*$ are those of Lemma~\ref{lem:c-mk-id}(b); branch vectors $\psi^\varphi_S(v)$ are indexed by $S\in\mathcal S$ and use the query operator $O^{(m)}_S$; a halt node has $\mathrm{out}(v)=\sigma_v(\mathit{res})\in\mathbb Z$, with no remapping (Definition~\ref{def:g-alg} allows integer outputs, so Remark~\ref{app:C-out} is not needed). After conjugation by $J$ ($A\mapsto JAJ^*$, $\psi_{\mathrm{in}}\mapsto J\psi_{\mathrm{in}}$), $\mathcal A(c,\sigma_0,\psi_{\mathrm{in}})$ is a generalized adaptive query algorithm (Definition~\ref{def:g-alg}) with $I=\mathcal S$, $H=H_m$, oracles $G_S$ and the find-any or find-all relation: the operators and initial vector do not depend on $S$, each family has $\sum A^*A=I$, and query nodes apply $G_S$ (Lemma~\ref{lem:c-mk-id}(a)), a self-adjoint involution. Conjugation preserves norms, so $p_S(v)$, $s_S$ (under the relation at hand) and $T_S$ are unchanged. $\mathrm{Out}_S$ and $\mathrm{Cost}_S$ are $\mathrm{Out}_x$ and $\mathrm{Cost}_x$ with $S$ for $x$, and the remark after them holds with Lemma~\ref{lem:g-tree}(ii) for Lemma~\ref{lem:s-tree}(ii).
+
+Lemmas~\ref{lem:c-sup}, \ref{lem:c-graft} and~\ref{lem:c-add} hold with $x$ replaced by $S$ and $O_x$ by $O^{(m)}_S$ (the first does not involve the oracle, the second uses only the form of the table, the third treats an oracle instruction as a unitary one). So does Lemma~\ref{lem:c-step}, with equality condition: no $\mathbf{step}\,U$ of $c$ has $U=\mathrm{emb}_r(O^{(m)}_S)$ for a register $r$ of $(n+1)m$ wires. In the case $\mathbf{oracle}\,r$ the halt vector is $W_r^*O^{(m)}_SW_r\varphi=\mathrm{emb}_r(O^{(m)}_S)\varphi$ (Lemma~\ref{lem:c-mk-id}(b)), the query weight is $\norm\varphi^2$, and $\mathrm E_S=\operatorname{tr}\Delta\cdot\mu_{\mathrm u}(\mathrm{emb}_r(O^{(m)}_S))=\norm\varphi^2$, the embedding into a register of $(n+1)m$ wires being charged one unit.\footnote{\lean{ResourceCounting.lean:97--107} (\lean{ofEmbeddedOracle}, with \lean{unitaryCost unitary := if exists r : QRegister k n, unitary = r.embedUnitary oracle then 1 else 0}, here with $k=(n+1)m$ and $n=Q$); \lean{:110--112} (\lean{ofEmbeddedOracle\_unitaryCost\_embedUnitary}).} In the other cases the tree does not depend on $S$, but a step's charge can: for $n=2$, $m=k=1$ and $U=\mathrm{emb}_{r}(O_{\{0\}})$ it is one unit when $S=\{0\}$ and nothing when $S=\{1\}$. The proof uses only that this charge is nonnegative, and zero when $U$ is not an embedding of $O^{(m)}_S$.
+
+\begin{proof}[Proof of Lemma~\ref{lem:c-mk-main}]
+(i) and (iii): as for Lemma~\ref{lem:c-main}, with $S$ for $x$.
+
+(ii) With $B=\{\sigma:\sigma(\mathit{res})\text{ is correct for }S\}$ the postcondition is $\ulcorner\sigma\in B\urcorner$, and the triple at $\Delta_0$ and (i) give
+\[ 1=\operatorname{tr}\Delta_0\le\operatorname{tr}\bigl(([\![ P_S]\!]\Delta_0)|_B\bigr)=\sum\{p_S(v):v\text{ halt},\ \sigma_v(\mathit{res})\text{ correct for }S\}=s_S, \]
+as $\mathrm{out}(v)=\sigma_v(\mathit{res})$. All halt nodes carry at most $1$ (Lemma~\ref{lem:g-tree}(ii)), so $s_S=1$ and incorrect halt nodes have $p_S(v)=0$.
+
+(iv) The specification gives the triple of (ii) for every $S\in\mathcal S$, so $\mathcal A$ is zero-error. If $(q_S)_{S\in\mathcal S}$ witnesses the average cost bound, $T_S\le q_S$ by (iii), so $T_{\mathrm{avg}}=\frac1{|\mathcal S|}\sum_ST_S\le\frac1{|\mathcal S|}\sum_Sq_S\le\mathit{bound}$, with $|\mathcal S|=\binom Nk\ge1$ as $k\le N$.
+\end{proof}
+
+The run index is now the set $S$ (at $m=k=1$ it was $x$, via $x\mapsto\{x\}$), and the average in (iv) is the one over $\mathcal S$ that \lean{AvgOracleCostBound} takes. Remarks~\ref{rem:c-input} and~\ref{rem:c-equality} hold with $S$ for $x$ and $O^{(m)}_S$ for $O_x$.
+
+\begin{remark}[$Q<(n+1)m$]\label{rem:c-mk-small}
+If $Q<(n+1)m$ there is no injective map $[(n+1)m]\to[Q]$, so $c$ has no oracle instruction and $P_S$ is the same program $P$ for every $S$. If $2k\le N$, such a circuit cannot satisfy \lean{MeetsFindAnySpec k}: take disjoint $S,S'\in\mathcal S$; the triples at $\Delta_0$ give $\operatorname{tr}(([\![ P]\!]\Delta_0)|_B)=1=\operatorname{tr}(([\![ P]\!]\Delta_0)|_{B'})$ for the disjoint sets of stores $B=\{\sigma(\mathit{res})\in S\}$ and $B'=\{\sigma(\mathit{res})\in S'\}$, so $\operatorname{tr}[\![ P]\!]\Delta_0\ge2$, which is impossible. If $k<N$, it cannot satisfy \lean{MeetsFindAllSpec k}: take $S\ne S'$ in $\mathcal S$; the sets $\{D(\sigma(\mathit{res}))=S\}$ and $\{D(\sigma(\mathit{res}))=S'\}$ are disjoint, and the same argument applies. Both conditions hold when $N\ge4mk$.
+\end{remark}
+
+\begin{proof}[Proof of Corollary~\ref{lem:c-mk-full}]
+Let $n\ge n_0$ and $N=2^n$. Then $N\ge4mk$, which the specification proves as \lean{two\_pow\_n0full\_ge} from $mk\le2^{\mathrm{clog}_2(mk)}$ (\lean{Nat.le\_pow\_clog}) and $2^{2+\mathrm{clog}_2(mk)}\le2^n$.\footnote{\lean{ParallelFullStatement.lean:71--76}: \lean{lemma two\_pow\_n0full\_ge (m k n : N) (hn : n0full m k <= n) : 4 * (m * k) <= 2 \^{} n}.} So $n\ge2$, $1\le k\le N/4$ and $t=\sqrt{N/(mk)}\ge2$. If $Q<(n+1)m$ the hypothesis on $c$ fails (Remark~\ref{rem:c-mk-small}). Otherwise, for any $\sigma_0$ and $\psi_{\mathrm{in}}$, Lemma~\ref{lem:c-mk-main}(iv) makes $\mathcal A(c,\sigma_0,\psi_{\mathrm{in}})$, conjugated by $J$, a zero-error generalized adaptive query algorithm with $I=\mathcal S$, $H=H_m$, oracles $G_S$ and the find-any (respectively find-all) relation, with $T_{\mathrm{avg}}\le\mathit{bound}$. Corollary~\ref{cor:g-mk} (Theorem~\ref{thm:G} with the constants of Lemma~\ref{lem:par}) gives $T_{\mathrm{avg}}\ge\gam t-4/t$. As $m,k\ge1$, $2^n/(mk)>0$, \lean{sqrt} is its square root $t$, and the left side of the Lean conclusion is $\gam t-4/t$ (\lean{errMK m k n} $=4/t$). So $\gam t-4/t\le T_{\mathrm{avg}}\le\mathit{bound}$.
+\end{proof}
+
+\begin{sloppypar}At $m=k=1$, $\mathrm{errMK}(1,1,n)=4/\sqrt{2^n}$ and the threshold is $2$ (``At m = k = 1 the target has the threshold and the error term of \lean{GroverThreeFifths.FullConstantTarget} (threshold 2, error \lean{4/sqrt(2\^{}n)}).'', \lean{ParallelFullStatement.lean:78--79}). The targets \lean{FindAnyLowerBoundMK} and \lean{FindAllLowerBoundMK} (\lean{ParallelStatement.lean:73--91}) are templates with a free constant and no error term; they are not treated here.\end{sloppypar}
+
+\subsection{Proof of Corollary~\ref{cor:relcost}}\label{app:C-relcost}
+
+\begin{proof}[Proof of Corollary~\ref{cor:relcost}]
+Fix the cell and a witness $n_0$ to its cost obligation, and take
+\[
+ n\ge n_* =\max\{n_0,\,2+\lceil\log_2(mk)\rceil\}.
+\]
+Then $n\ge1$, $N=2^n\ge4mk\ge k$, and both obligations apply to one circuit $c$ at size $n$. The filling's program for the oracle of $S$ is \lean{qset ;; c.compile QProg.qAssign oracle}, with \lean{qset} and \lean{;;} notation for \lean{QProg.qSet} and \lean{QProg.qSeq}; so it is $\mathrm{prog}_S(c)$ of Section~\ref{sec:c-mk}, and the correctness obligation is \lean{MeetsFindAnySpec k c} (respectively \lean{MeetsFindAllSpec k c}).\footnote{\lean{ParallelRelCostStatement.lean:76} and \lean{:111}: \lean{qset ;; (F.circuit n m k).compile QProg.qAssign oracle}; \lean{QuantumHoareLogic/Syntax.lean:104} and \lean{:107} in Google's library: \lean{notation "qset" => QProg.qSet} and \lean{infixr:60 " ;; " => QProg.qSeq}; \lean{ParallelStatement.lean:54--57} (\lean{programOf}).} Here $2k\le N$ and $k<N$, so a circuit with fewer than $(n+1)m$ qubits is not correct (Remark~\ref{rem:c-mk-small}), and Lemma~\ref{lem:c-mk-main}(iv) gives a zero-error algorithm with $T_{\mathrm{avg}}\le \binom Nk^{-1}\sum_S q_S\le r V(n,m,k)$. Along $n\ge n_*$, $N$ and $t$ are unbounded while $r,m,k,H(k)$ are fixed.
+
+Find-any: Corollary~\ref{cor:g-mk} gives $\gam t-4/t\le r(\pi/4)t$, so
+\[
+ r\ge \frac4\pi\left(\gam-\frac4{t^2}\right)
+ =\frac4\pi\left(\gam-\frac{4mk}{2^n}\right).
+\]
+The right side tends to $4\gam/\pi=1/2+1/\pi$, so $r\ge1/2+1/\pi$ (if $r$ were smaller, the right side would exceed $r$ on a tail). Equality would give $r-1/2=1/\pi>0$ and $\pi=1/(r-1/2)\in\mathbb Q$, contradicting the irrationality of $\pi$ (Lambert; see Niven~\cite{niven} for a one-page proof). So the inequality is strict, also at $(1,1)$.\footnote{The precise
+conclusion appears in \lean{ParallelRelCostStatement.lean:132--134}
+and \lean{RelCostFullStatement.lean:33--35}. The proof declarations are
+\lean{theorem relCost\_floor\_any : RelCostFloorAny} in
+\lean{ParallelRelCost.lean:87} and
+\lean{theorem relCost\_floor\_11\_full : RelCostFloor11Full} in
+\lean{RelCostFull.lean:37}. The separate declaration
+\lean{theorem relCost\_floor\_11 : RelCostFloor11} in \lean{RelCost.lean:37}
+refers to $12/(5\pi)<r$ at $(1,1)$ in \lean{RelCostStatement.lean:83--85}.
+This weaker inequality follows here since $\pi>3$ gives
+$\pi/2+1>12/5$.}
+
+Find-all: the same bound with $V=(\pi/4)H(k)\sqrt k\,t$ gives
+\[
+ r\ge \frac{4}{\pi H(k)\sqrt k}
+           \left(\gam-\frac{4mk}{2^n}\right).
+\]
+($H(k)\ge1$), and in the limit $\gam\le r(\pi/4)H(k)\sqrt k$. This coefficient inequality does not involve $n$; multiplying by $\sqrt{2^n/(mk)}$ gives the inequality of reference scales for \emph{any} $n\ge0$, including $n<n_*$.\footnote{The definition
+\lean{RelCostFloorAll} in \lean{ParallelRelCostStatement.lean:138--141}
+quantifies over every $n\in\mathbb N$. Its proof
+\lean{theorem relCost\_floor\_all : RelCostFloorAll} in
+\lean{ParallelRelCost.lean:132} multiplies back at lines 154--165.
+For both challenges that file extracts the cell's threshold and takes its
+maximum with \lean{n0full m k} (lines 90--103 and 135--147).
+\lean{ParallelFullStatement.lean:63} defines the latter as
+\lean{2 + Nat.clog 2 (m * k)}.}
+
+Theorem~\ref{thm:fa}(b) and its finite sum estimate give, as $N\ge4k$,
+\[
+ (1/2-2k/N)H(k)\sqrt N\le F_k(N)\le mT_{\mathrm{avg}}
+ \le m r(\pi/4)H(k)\sqrt{N/m}.
+\]
+and dividing by $mV_{\mathrm{all}}>0$,
+\[
+ r\ge\frac{4}{\pi\sqrt m}\left(\frac12-\frac{2k}{N}\right).
+\]
+As $N=2^n\to\infty$, $2/(\pi\sqrt m)\le r$; at $m=1$ equality would give $\pi=2/r\in\mathbb Q$, again impossible.\footnote{
+\lean{FindAllOneSlotStatement.lean:32--34} defines \lean{RelCostFloorAllB}
+with $2/\pi<r$ for $m=1$.
+\lean{FindAllSlotsStatement.lean:31--33} defines \lean{RelCostFloorAllC}
+with $(2/\pi)/\sqrt m\le r$ for general $m$.}
+
+Finally $N\ge4mk$ gives $N-k+1\ge4m$, as $4mk-k+1-4m=(4m-1)(k-1)\ge0$. With $d=N-k+1$ and $s=\sqrt{d/m}$, Theorem~\ref{thm:fa}(c) gives $\gam s-4/s\le r(\pi/4)H(k)u$; since $s/u=\sqrt{1-(k-1)/N}$ and $su=\sqrt{Nd}/m$, dividing by $V_{\mathrm{all}}>0$ yields
+\[
+ r\ge\frac4{\pi H(k)}\left(
+   \gam\sqrt{1-\frac{k-1}{N}}-\frac{4m}{\sqrt{N(N-k+1)}}\right).
+\]
+For fixed $k$ the square root tends to one, and for $N\ge2k$, $N-k+1\ge N/2$, so the subtracted term is at most $4\sqrt2\,m/N$. Thus $r\ge4\gam/(\pi H(k))=(1/2+1/\pi)/H(k)$.\footnote{\lean{FindAllRevealStatement.lean:32--34} defines
+\lean{RelCostFloorAllD} with this weak inequality.}
+\end{proof}
+\section{Proofs for Section~\ref{sec:by}}\label{app:C-by}
+
+\begin{proof}[Proof of Lemma~\ref{lem:by-embed}]
+Let $V_{\le d}$ be the nodes of depth at most $d$, $\mathcal H_d=H\otimes\ell^2(V_{\le d})$, and $P_d$ the projector onto the closed span of $\{\ket v: v$ a query node of depth $d\}$. Define $U_{d+1}:\mathcal H_d\to\mathcal H_{d+1}$ on $h\otimes\ket u$, $u\in V_{\le d}$: for an operation node of depth $d$, $h\otimes\ket u\mapsto\sum_jA_{u,j}h\otimes\ket{uj}$; for a query node of depth $d$ with child $u'$, $h\otimes\ket u\mapsto h\otimes\ket{u'}$; for depth less than $d$ or a halt node, $h\otimes\ket u\mapsto h\otimes\ket u$. The first rule is isometric on $H\otimes\ket u$, as $\sum_j\norm{A_{u,j}h}^2=\norm h^2$, and images of different labels lie in $H\otimes\ell^2(S_u)$ for pairwise disjoint $S_u$ (a fixed label has depth at most $d$, a new one depth $d+1$, and distinct nodes have distinct children). So $U_{d+1}$ is an isometry, and $\tilde O_{x,d}$ maps $\mathcal H_d$ to itself. For unitaries on one space, as in \cite{by}, extend $U_{d+1}$ by $0$ on $\mathcal H\ominus\mathcal H_d$ to a partial isometry $X$ of $\mathcal H$ and use the unitary $\begin{pmatrix}X&I-XX^*\\I-X^*X&-X^*\end{pmatrix}$ of $\mathcal H\oplus\mathcal H$, which agrees with $U_{d+1}$ on $\mathcal H_d\oplus0$, with oracle steps acting as the identity on the second copy; the states never leave $\mathcal H_d\oplus0$.
+
+(i) By induction on $d$. $\Psi_x^{(d)}=\sum_{v\in F_d}\psi_x(v)\otimes\ket v$ is a convergent series of orthogonal vectors with $\sum_{v\in F_d}p_x(v)=1$ (Lemma~\ref{lem:s-tree}(i)). $\tilde O_{x,d}$ applies $O_x$ exactly to the terms with $v$ a query node of depth $d$, giving $\psi_x(v')$ for the child $v'$ before relabelling. $U_{d+1}$ relabels these to $v'$, replaces each operation node $v$ of depth $d$ by its children with vectors $A_{v,j}\psi_x(v)=\psi_x(vj)$, and fixes the halt nodes of $F_d$; the labels are exactly $F_{d+1}$ (proof of Lemma~\ref{lem:s-tree}(i)). Bounded operators commute with the convergent sum.
+
+(ii) and (iii): $(I\otimes P_d)\Psi^{(d)}_x=\sum\psi_x(v)\otimes\ket v$ over the query nodes $v\in F_d$, the query nodes of depth $d$, i.e.\ $Q_{d+1}\setminus Q_d$, with orthogonal terms. In the bit view $\tilde O_{x,d}=(O_x\otimes P_d)\oplus I$ is $(O\otimes I_\bullet)\oplus I_\circ$ with $O_x$ on $\C^N\otimes\C^2$ and $I_\bullet$ on $K\otimes\operatorname{ran}P_d$, so the processed part is $\operatorname{ran}(I\otimes P_d)$. In the phase view $O_x\otimes P_d=(O^{\mathrm{ph}}_x\otimes\ket-\bra-\otimes I_K\otimes P_d)+(I\otimes\ket+\bra+\otimes I_K\otimes P_d)$, so the processed part is $\operatorname{ran}(\Pi\otimes P_d)$ and $\norm{(\Pi\otimes P_d)\Psi_x^{(d)}}^2=\sum\norm{\Pi\psi_x(v)}^2$ over the same nodes.
+
+(iv) A halt node with $\mathrm{out}(v)\ne x$ has $\psi_x(v)=0$ (Lemma~\ref{lem:s-tree}(iii)), so the halt part of $\Psi_x^{(M)}$ is $\sum\psi_x(v)\otimes\ket v$ over halt nodes in $F_M$ with output $x$, which the copying isometry maps to $\ket x\otimes\zeta^{(M)}_x$ with $\zeta_x^{(M)}=\sum\psi_x(v)\otimes\ket v$, of squared norm $s_x^{(M)}$.
+
+The last sentence holds as $Q_M$ increases to all query nodes and the terms are nonnegative.
+\end{proof}
+
+\begin{remark}[relation to \cite{by}]\label{app:C-by-rel}
+Lemma~\ref{lem:by-embed} proves the sentence of \cite{by}, p.~13, for every depth-$M$ truncation of an algorithm of Definition~\ref{def:s-alg}, with $L^{(M)}_x\le T^{(M)}_x\le T_x$. It uses a different projector $P_d$, hence a different embedding of the oracle, at each step, while their Definition~3.1 fixes one; they note this variant is equivalent, as the proof of their slicing proposition still works and keeps the charge (\cite{by}, \S5.2, Proposition~5.5 on p.~15 and the remark on p.~16; the case of the charge is not written out). Page~13 of \cite{by} warns that ``in the absence of measurements, the terminal state of A differs from the terminal state of B'', so that A ``computes the non-coherent version''; (iv) is that version. If the halting depth on some input $x$ has unbounded support, each $M$ gives an algorithm of their form that on $x$ puts only weight $s^{(M)}_x<1$ on correct halt labels, the rest carrying $\bot$. (The depth counts operation nodes as well as query nodes.)
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:by-adv}]
+If $L_{\mathrm{avg}}=\infty$ there is nothing to prove; so assume every $L_x$ is finite. The $T_x$ may still be infinite; the proof does not use them.
+
+\emph{Step 1 (one query).} For $x\ne y$ the projectors satisfy $\Pi_x\Pi_y=0$, so $O_xO_y=I-2\Pi_x-2\Pi_y$. Since $O_x$ is self-adjoint, at a query node $v$ with child $u$,
+\begin{gather*} \ip{\psi_x(u)}{\psi_y(u)}=\ip{\psi_x(v)}{O_xO_y\psi_y(v)}=\ip{\psi_x(v)}{\psi_y(v)}-2\,c_{xy}(v),\\ c_{xy}(v)=\ip{\Pi_x\psi_x(v)}{\Pi_x\psi_y(v)}+\ip{\Pi_y\psi_x(v)}{\Pi_y\psi_y(v)}. \end{gather*}
+At an operation node $v$, $\sum_j\ip{A_{v,j}\psi_x(v)}{A_{v,j}\psi_y(v)}=\ip{\psi_x(v)}{\psi_y(v)}$, by polarization of $\sum_j\norm{A_{v,j}h}^2=\norm h^2$; the series converges absolutely by Cauchy--Schwarz.
+
+\emph{Step 2 (telescoping).} Let $I_M(x,y)=\sum_{v\in F_M}\ip{\psi_x(v)}{\psi_y(v)}$. This series converges absolutely, since $\sum_{v\in F_M}\norm{\psi_x(v)}\norm{\psi_y(v)}\le(\sum p_x)^{1/2}(\sum p_y)^{1/2}=1$. Passing from $F_M$ to $F_{M+1}$ as in the proof of Lemma~\ref{lem:s-tree}(i), Step~1 gives $I_0(x,y)=\norm{\psi_0}^2=1$ and
+\[ I_M(x,y)=1-2\sum_{v\in Q_M}c_{xy}(v). \]
+
+\emph{Step 3 (the limit).} Split $I_M(x,y)$ into halt nodes of $F_M$ and the rest. For a halt node $v$ at least one of $\psi_x(v)$, $\psi_y(v)$ is zero, by Lemma~\ref{lem:s-tree}(iii), because $\mathrm{out}(v)$ cannot equal both $x$ and $y$. The rest is bounded by Cauchy--Schwarz by $(1-h_x^{(M)})^{1/2}(1-h_y^{(M)})^{1/2}$, where $h_x^{(M)}\ge s_x^{(M)}$ is the sum of $p_x$ over the halt nodes of $F_M$. Since $s_x^{(M)}\to s_x=1$ (proof of Theorem~\ref{thm:S}), $I_M(x,y)\to0$. Because $\Pi_x\psi=\Pi_x\Pi\psi$, each of the two terms of $c_{xy}(v)$ is at most $\norm{\Pi\psi_x(v)}\norm{\Pi\psi_y(v)}$ in absolute value, and $\sum_v\norm{\Pi\psi_x(v)}\norm{\Pi\psi_y(v)}\le(L_xL_y)^{1/2}<\infty$, so the series $\sum_vc_{xy}(v)$ over all query nodes converges absolutely, and
+\[ \sum_{v\text{ query}}c_{xy}(v)=\frac12\qquad(x\ne y). \]
+
+\emph{Step 4 (summing over pairs).} Sum over the $N(N-1)$ ordered pairs $x\ne y$ and put $S=\sum_v\sum_x\sum_{y\ne x}\ip{\Pi_x\psi_x(v)}{\Pi_x\psi_y(v)}$, where $v$ runs over query nodes. Renaming $x\leftrightarrow y$ in the second term of $c_{xy}$ turns it into the complex conjugate of the first, so $\frac{N(N-1)}2=2\,\mathrm{Re}\,S$. By Cauchy--Schwarz, first in $y$ and then in $(v,x)$,
+\[ |S|\le\sum_{v,x}\norm{\Pi_x\psi_x(v)}\,\sqrt{N-1}\,\Bigl(\sum_{y\ne x}\norm{\Pi_x\psi_y(v)}^2\Bigr)^{1/2}\le\sqrt{(N-1)AB}, \]
+with $A=\sum_{v,x}\norm{\Pi_x\psi_x(v)}^2$ and $B=\sum_{v,x}\sum_{y\ne x}\norm{\Pi_x\psi_y(v)}^2$. Hence $N(N-1)\le4\sqrt{(N-1)AB}$, that is $\sqrt{AB}\ge N\sqrt{N-1}/4$. The ranges of the $\Pi_x$ are mutually orthogonal and $\sum_x\Pi_x=\Pi$, so
+\[ A+B=\sum_v\sum_y\sum_x\norm{\Pi_x\psi_y(v)}^2=\sum_y\sum_v\norm{\Pi\psi_y(v)}^2=N L_{\mathrm{avg}}. \]
+By the inequality of arithmetic and geometric means, $NL_{\mathrm{avg}}=A+B\ge2\sqrt{AB}\ge N\sqrt{N-1}/2$. Finally $L_{\mathrm{avg}}\le T_{\mathrm{avg}}$, and $\max\ge$ average.
+\end{proof}
+
+\subsection{The witness and the literature}\label{app:C-lit}
+
+\begin{lemma}[the witness]\label{lem:by-witness}
+Let $N\ge2$, $a=(N-1)^{1/4}/2$, $b=1/(2(N-1)^{1/4})$ and $v_x=a\ket x+b\sum_{i\ne x}\ket i\in\C^N$. With the phase oracles, $\xi_x=N^{-1/2}\sum_i\ket i$ and $\tau_x=\ket x$, the vectors $(v_x)$ satisfy the constraints of the adversary program of \cite{by} (Eq.~(7.2), Definition~7.3, p.~24),
+\[ \ip{\xi_x}{\xi_y}-\ip{\tau_x}{\tau_y}=\ip{v_x}{(I-O^{\mathrm{ph}*}_xO^{\mathrm{ph}}_y)v_y}\qquad(x,y\in[N]), \]
+with $\norm{v_x}^2=\sqrt{N-1}/2$ for every $x$. In the bit view the same holds for $v_x\otimes\ket-$.
+\end{lemma}
+\begin{proof}
+For $x=y$ both sides are $0$. For $x\ne y$ the left side is $1$, and $I-O^{\mathrm{ph}}_xO^{\mathrm{ph}}_y=2(\ket x\bra x+\ket y\bra y)$, so the right side is $2(ab+ba)=4ab=1$. Also $\norm{v_x}^2=a^2+(N-1)b^2=\frac{\sqrt{N-1}}4+\frac{N-1}{4\sqrt{N-1}}=\frac{\sqrt{N-1}}2$. In the bit view $I-O_x^*O_y=2(\Pi_x+\Pi_y)$ and $\Pi_x(v\otimes\ket-)=(\ket x\bra x v)\otimes\ket-$, which gives the same numbers.
+\end{proof}
+
+\begin{remark}[the witness in \cite{dlr}]\label{app:C-dlr}
+This witness is the case $M=1$ of Dubus, Ladeuze and Roland's solution (\cite{dlr}, Eq.~(66), p.~14). Their Proposition~8 (p.~13) states that search with $M$ marked items ``has a transduction complexity of $W(\mathrm{Search}^N_M)=\sqrt{(N-M)/(4M)}$'', at $M=1$ equal to $\sqrt{N-1}/2$, and Proposition~10 (p.~19) gives the same value when at least $M$ items are marked. Their task is coherent state conversion from the uniform superposition to $\ket x$ (Problem~1, p.~12), with the phase oracle and the worst-case cost $\max_i\norm{v_i}^2$ (p.~1).
+\end{remark}
+
+\begin{remark}[tightness]\label{app:C-tight}
+The phase oracles are pairwise distinct unitaries on $\C^N$, $N<\infty$, and the witness of Lemma~\ref{lem:by-witness} is an exactly feasible solution of Eq.~(7.2) of \cite{by}. So Theorem~7.10 of \cite{by} (p.~29, proof pp.~29--31), used as stated and not re-proved here, gives for every $\delta>0$ an algorithm $A$ of their Definition~3.1 with $A(O^{\mathrm{ph}}_x)\xi_x=\ket x$ exactly and $L_x(A)\le\norm{v_x}^2+\delta=\sqrt{N-1}/2+\delta$ for every $x$.
+
+Conversely, every algorithm of their form is an adaptive query algorithm whose $L_x$ equals their charge. Write their space as $(\C^N\otimes W_\bullet)\oplus H_\circ$ with oracle $(O^{\mathrm{ph}}_x\otimes I)\oplus I$, take $K$ large enough to contain isometric copies of $W_\bullet$ and $H_\circ$, and map $\C^N\otimes W_\bullet$ into $\C^N\otimes\ket-\otimes K$ and $H_\circ$ into $\C^N\otimes\ket+\otimes K$. Both images are invariant under $O_x$, which acts on the first as the phase oracle and on the second as the identity. Conjugate each of their unitaries by this map, extended by the identity off the image; prepare their initial state $\xi$, independent of $x$, at an operation node; follow the last step by a fixed unitary and a measurement of the address. The tree has one query node per step, each reached with probability one; its phase-view charge $\sum_v\norm{\Pi\psi_x(v)}^2$ is their charge, its cost $T_x$ is its number of query steps, and it outputs $x$ with certainty when their algorithm maps $\xi$ to $\ket x$ exactly. So Theorem~\ref{thm:by-adv} applies to their algorithms and with Theorem~7.10 is tight up to $\delta$: over zero-error algorithms of Definition~\ref{def:s-alg} the infima of $\max_xL_x$ and of $L_{\mathrm{avg}}$ are both $\sqrt{N-1}/2$.
+
+At $N=4$ this infimum is $\sqrt3/2$: Theorem~\ref{thm:by-adv} with the converse embedding gives the lower bound, Lemma~\ref{lem:by-witness} with Theorem~7.10 of \cite{by} gives $\sqrt3/2+\delta$ for every $\delta>0$, and we did not determine whether it is attained. The least cost in our model at $N=4$ is $1$ (Lemma~\ref{lem:s-one} and the Grover algorithm after it).
+
+The algorithm Theorem~7.10 builds from the witness reaches $\sqrt{N-1}/2+\delta$ under a charge in which the parts of its state that skip the oracle are free and stay coherent. Run as an adaptive query algorithm it has no measurements, every query step is a query node reached with probability one, and $T_x$ is its number of query steps, which we did not compute. Conversely, every algorithm of ours, truncated at a finite depth, runs in their model with charge at most $T_x$ (Lemma~\ref{lem:by-embed}); in general there is no exact simulation by one of their fixed-length algorithms, and Theorem~\ref{thm:by-adv} avoids it.
+\end{remark}
+
+\begin{remark}[$N=2$]\label{app:C-n2}
+At $N=2$ the bound is attained exactly in our model. Take $\psi_0=\ket s\otimes\ket0$ with $\ket s=(\ket0+\ket1)/\sqrt2$ and query once. The branch vectors $(\ket{0,1}+\ket{1,0})/\sqrt2$ ($x=0$) and $(\ket{0,0}+\ket{1,1})/\sqrt2$ ($x=1$) are orthogonal, so a fixed unitary and a measurement output $x$ with certainty, with $T_x=1$ and $L_x=\norm{\Pi\psi_0}^2=\frac12=\sqrt{N-1}/2$ for both $x$ (checked by direct computation). So the least $L_{\mathrm{avg}}$ and least $\max_xL_x$ are exactly $\frac12$ (Theorem~\ref{thm:by-adv}), and the least $T_x$ is exactly $1$ for each $x$ (Lemma~\ref{lem:s-one}), all attained by one algorithm.
+
+A single $L_x$ has no positive lower bound. Fix the address at $\ket0$, let $d\ge2$ be even and $\vartheta=\pi/(2d)$, and repeat $d$ times: rotate the marker by $\vartheta$ from $\ket+$ towards $\ket-$, then query. For $x=0$ the query reflects the marker angle to its negative, so the angles before the queries are $\vartheta,0,\vartheta,0,\dots$ and the marker ends at $\ket+$; for $x=1$ the query is the identity, the angles are $j\vartheta$ for $1\le j\le d$, and the marker ends at $\ket-$. Measuring the marker outputs $x$ with certainty, $T_0=T_1=d$, $L_0=\frac d2\sin^2\vartheta\to0$ and $L_1=\sum_{j=1}^d\sin^2(j\vartheta)=\frac{d+1}2$ (at $d=4$, $L_0=1-1/\sqrt2$ and $L_1=\frac52$; computed). Only the average and the maximum over $x$ are bounded below.
+\end{remark}
+
+\begin{remark}[the counterexample at $N=4$]\label{app:C-n4}
+Take $N=4$, so $\beta=\pi/2$ and $\kappa=4/\pi$, and a query node $v$ with $\psi_x(v)=\psi$ for every $x$, where
+\[ \psi=\tfrac14\,\ket s\otimes\ket-\otimes e+\tfrac{\sqrt{15}}4\,\ket s\otimes\ket+\otimes e,\qquad\ket s=\tfrac12\textstyle\sum_y\ket y, \]
+for a unit vector $e\in K$. The minus-marker ``active arm'' has squared norm $1/16$; the plus-marker bypass, of squared norm $15/16$, passes through $O_x$ unchanged. Here $W_v=C_v=1$. Since $\Pi_x\psi=\frac18\ket x\otimes\ket-\otimes e$, the child $u$ has $\psi_x(u)=\psi-\frac14\ket x\otimes\ket-\otimes e$ and
+\[ \mu_u=\psi-\tfrac1{16}\textstyle\sum_x\ket x\otimes\ket-\otimes e=\psi-\tfrac18\ket s\otimes\ket-\otimes e,\qquad C_u=\tfrac1{64}+\tfrac{15}{16}=1-\tfrac3{64},\qquad W_u=1. \]
+The angle of $u$ is $\varphi'=\arccos\sqrt{61/64}=\arcsin(\sqrt3/8)\approx0.2182<\pi/4$, so by Lemma~\ref{lem:s-G}(i)
+\[ \kappa V(C_v,W_v)-\kappa V(C_u,W_u)=\kappa\,\frac{\varphi'}2=\frac{\arcsin(\sqrt3/8)}{\pi/2}\approx0.1389. \]
+Our charge for $v$ is $W_v=1\ge0.1389$, as Lemma~\ref{lem:s-step} requires. Their charge, in the phase view of Lemma~\ref{lem:by-embed}, is $\frac1N\sum_x\norm{\Pi\psi_x(v)}^2=1/16=0.0625<0.1389$, so the inequality of Lemma~\ref{lem:s-step} with $W$ replaced by their charge fails at $v$: the potential falls by more than twice what their model pays. A bypass in a separate control register with a controlled query (Remark~\ref{rem:s-reduce}(f)) gives the same numbers. We checked the numbers by computing the four branch vectors.
+\end{remark}
+
+\begin{remark}[the chain of the third row]\label{app:C-chain}
+Belovs and Yolcu note after Theorem~7.4 that their lower bound applies to non-coherent conversion, which ``is equivalent to exact coherent state conversion $\xi_x\mapsto\tau'_x$'' for a suitable $\tau'_x$. For one marked item $\ip{\ket x\otimes\zeta_x}{\ket y\otimes\zeta_y}=[x=y]=\ip xy$, so the program has exactly the constraints of Dubus et al.'s Problem~1. The bit oracle is the phase oracle with the plus sector skipped, of the form $\tilde O$. The Gram-matrix identity and this identification take one line each; the limit is needed because both papers work with algorithms of fixed length and exact output. The lower-bound half needs only a feasible point of the dual program, and the standard unweighted adversary certificate $\Gamma=J-I$ is one; Step~4 of the proof of Theorem~\ref{thm:by-adv} is this certificate in averaged form. Dubus et al.\ (arXiv v1, 1 October 2026) supply the matching upper bound, the optimal witness. Belovs and Yolcu reduced the question to the adversary program but did not evaluate it for search, on the pages we read or in a text search of the whole paper.
+
+Dubus et al.\ present the value as an expected number of queries: after Proposition~8 they write that they ``recover the result of Bennett, Bernstein, Brassard and Vazirani'' and that ``we have a smaller constant than the one proved by Zalka [30], the difference is that we consider Las Vegas complexity whereas he consider the minimum fixed case of oracles'' (p.~13), and they describe the Las Vegas complexity of Belovs and Yolcu as one ``that represents the expected number of queries for a stochastic algorithm'' (p.~6). Their novelty sentence is that ``the novelty of this work lies in the explicit expression of transducers'' (p.~3). Both papers read $L$ as an expected number of queries. That agrees with $T_x$ for algorithms that never skip a query coherently; in general Lemma~\ref{lem:by-embed} gives only $L_x\le T_x$, and Remark~\ref{app:C-n2} has $L_x=\frac12$ against $T_x=1$.
+\end{remark}
+
+\begin{remark}[fixed-length values]\label{app:C-amrr}
+The adversary value itself is older, as a bound for algorithms of fixed length. Ambainis, Magnin, Roetteler and Roland \cite{amrr} take $\Gamma=\Pi_0-\Pi_1/(n-1)$, which is $(J-I)/(n-1)$, and obtain $(1-\epsilon-2\sqrt{\epsilon(1-\epsilon)})\sqrt{n-1}$ for search with one marked item (proof of their Theorem~28, p.~22 of arXiv v1); at $\epsilon=0$ this is $\sqrt{n-1}$, twice our value. The factor is their unit of cost. In their Section~2.2 (p.~7 of arXiv v1) every oracle call is a computing call, with the output register in $\ket0$, or an uncomputing call, with it in $\ket{f(x)}$; any other call is simulated by one of each and XOR gates, and ``this assumption only increases the query complexity by a factor at most 2''. So their $\sqrt{n-1}$ restricted calls give $\sqrt{n-1}/2$ unrestricted queries, the value of Theorem~\ref{thm:by-adv}, consistent with the one query that finds the marked item among four. With $\Gamma=J-I$ in Theorem~1 of H{\o}yer, Lee and \v Spalek \cite{hls}, $\|\Gamma\|=N-1$ and $\|\Gamma\circ D_j\|=\sqrt{N-1}$, giving $\sqrt{N-1}/2$ for exact search with a fixed number of queries; this one-line computation is ours, and that paper states no value for search. Neither paper concerns the expected number of queries, which \cite{by} and \cite{dlr} add.
+\end{remark}
+
+\begin{remark}[average from maximum]\label{app:C-relabel}
+For algorithms of bounded depth the average follows from the maximum: relabel the addresses by a uniformly random permutation $\sigma$ of $[N]$ (conjugating each query by the permutation of the address register turns $O_x$ into $O_{\sigma(x)}$) and apply $\sigma^{-1}$ to the output. This keeps zero error and the number of queries on each branch, and gives $T'_x=T_{\mathrm{avg}}$ for every $x$, so a bound on $\max_xT'_x$ bounds $T_{\mathrm{avg}}$. For unbounded depth (even if every halting run makes one query, after a random number of free coin tosses), Lemma~\ref{lem:by-embed} simulates only finite truncations exactly, and Theorem~\ref{thm:by-adv} works on the tree directly.
+\end{remark}
+
+\begin{remark}[Fang and Heunen]\label{app:C-fh}
+In \cite{fh}, $\mathcal A$ is the state preparation of amplitude amplification, not a marking oracle; for search each Grover iteration makes two such calls and one marking call, and on the pages we read they do not say whether a weak measurement costs a further call. Their count becomes ours for search if a weak measurement costs no call and calls come in pairs, one Grover iteration each, up to lower-order terms (neither checked; for the loop of Section~\ref{sec:upper} the count is proved).
+\end{remark}

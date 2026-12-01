@@ -1,0 +1,29 @@
+\subsection{Google's relative-cost statements}\label{sec:relcost}
+
+Fix positive integers $m,k$ and write $N=2^n$. In either challenge a filling $F$ specifies the cells $(m,k)$ it claims, a qubit count and a circuit for each $(n,m,k)$, which may depend on $n$, and one nonnegative rational $r=\mathrm{relCost}(m,k)$ per cell, which does not. The program for $S$ resets the qubits and runs the circuit compiled with the $m$-slot oracle for $S$.\footnote{\lean{LowerBounds/Grover/ParallelRelCostStatement.lean:60--76,95--111} of \cite{specs}: both program definitions end with \lean{qset ;; (F.circuit n m k).compile QProg.qAssign oracle}, and both cost fields have type $\mathbb N\to\mathbb N\to\mathbb Q_{\ge0}$; the single-cell development uses the same fields in \lean{RelCostStatement.lean:45--61}. Lean file names in this subsection and its proof are relative to \lean{LowerBounds/Grover/}, except Google's \lean{Grover.lean} in \lean{QuantumComputationSpecs/Algorithms/}.} The correctness obligation holds for every $n\ge1$ with $k\le 2^n$ and every $k$-set $S$: from every initial state the program terminates with probability one and returns an item of $S$ (find-any) or an integer decoding to $S$ (find-all). The cost obligation has a different quantifier: for each claimed cell there is $n_0$ such that for every $n\ge n_0$ with $k\le 2^n$ there are costs $q_S\ge0$ with
+\[
+ \text{$q_S$ bounds the expected program cost on input $S$ per unit trace,}
+ \qquad
+ \binom Nk^{-1}\sum_{|S|=k}q_S\le r V(n,m,k).
+\]
+Here $V$ is the challenge's reference scale.\footnote{\lean{SolvesFindAny} and \lean{SolvesFindAll}, \lean{ParallelRelCostStatement.lean:81--92} and \lean{116--127}; the threshold $\exists n_0:\mathbb N,\ \forall n\ge n_0,\ k\le2^n\to\cdots$ is at lines 88 and 123, the bounds \lean{(F.relCost m k * vanillaFindAnyCost n m k)} and \lean{(F.relCost m k * vanillaFindAllCost n m k)} at lines 92 and 127. Compare \lean{RelCostStatement.lean:67--78}. Google's \lean{Grover.lean:96--101} defines \lean{AvgOracleCostBound} by per-input witnesses and their uniform mean; its four program obligations are at lines 157--162, 171--176, 213--218 and 227--232.} With $t=\sqrt{N/(mk)}$, $u=\sqrt{N/m}=\sqrt{k}\,t$ and $H(k)=\sum_{r=1}^k1/\sqrt r$ (\lean{groverHarmonicSqrtSum}, \lean{Grover.lean:105--106}), Google's \lean{Grover.lean:105--117} defines
+\[
+ V_{\mathrm{any}}(n,m,k)=\frac\pi4t,
+ \qquad V_{\mathrm{all}}(n,m,k)=\frac\pi4H(k)u .
+\]
+
+\begin{corollary}[relative-cost floors]\label{cor:relcost}
+Let a filling meet both obligations of a challenge and claim the cell $(m,k)$ with $m,k\ge1$. For find-any, $1/2+1/\pi<r$ at every claimed cell, including $(1,1)$.
+Every claimed find-all cell satisfies
+\begin{align*}
+ \gam\sqrt{2^n/(mk)}&\le r V_{\mathrm{all}}(n,m,k)
+             &&\text{for every integer }n\ge0,\\
+ 2/\pi&<r &&\text{if }m=1,\\
+ (2/\pi)/\sqrt m&\le r &&\text{for every }m,\\
+ (1/2+1/\pi)/H(k)&\le r &&\text{for every }m .
+\end{align*}
+\end{corollary}
+
+\begin{proof}[Proof sketch]
+For $n$ large both obligations apply to the same circuit, which is $\mathrm{prog}_S(c)$ of Section~\ref{sec:c-mk}, so Lemma~\ref{lem:c-mk-main}(iv) gives a zero-error algorithm with $T_{\mathrm{avg}}\le rV(n,m,k)$. For find-any, Corollary~\ref{cor:g-mk} gives $\gam t-4/t\le r(\pi/4)t$; letting $n\to\infty$ gives $r\ge4\gam/\pi=1/2+1/\pi$, and equality would make $\pi$ rational. The first find-all line comes from the same bound, the second and third from the find-all floor of Theorem~\ref{thm:fa}(b), and the last from Theorem~\ref{thm:fa}(c) with $s=\sqrt{(N-k+1)/m}$; Theorem~\ref{thm:fa} (Section~\ref{sec:findall}) does not depend on this subsection. The full proof is in Appendix~\ref{app:C-relcost}.
+\end{proof}

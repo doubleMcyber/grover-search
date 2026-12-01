@@ -1,0 +1,70 @@
+\section{The model and Theorem S}\label{sec:standard}
+
+The proofs for this section are in Appendix~\ref{app:A}.
+
+\subsection{Adaptive query algorithms}
+
+\begin{definition}[adaptive query algorithm]\label{def:s-alg}
+Fix $N\ge2$. An \emph{adaptive query algorithm} consists of the following data.
+\begin{enumerate}
+\item A Hilbert space $H=\C^N\otimes\C^2\otimes K$ (address, marker, workspace), where $K$ is any separable Hilbert space, finite or infinite dimensional, and a unit vector $\psi_0\in H$ that does not depend on the marked item. The oracle for the marked item $x\in[N]$ is the unitary $O_x\ket{y,b,w}=\ket{y,\,b\oplus[y=x],\,w}$. Equivalently $O_x=I-2\Pi_x$ with $\Pi_x=\ket x\bra x\otimes\ket-\bra-\otimes I_K$, because the bit flip on the marker is $\ket+\bra+-\ket-\bra-=I-2\ket-\bra-$. The $\Pi_x$ are orthogonal projectors with $\Pi_x\Pi_{x'}=0$ for $x\ne x'$.
+\item A rooted tree, with countably many children at every node. Every node $v$ is of exactly one of three kinds:
+ \begin{itemize}
+ \item a \emph{halt node}, which is a leaf and carries an output $\mathrm{out}(v)\in[N]$;
+ \item an \emph{operation node}, which carries a countable family $(A_{v,j})_{j\in J_v}$ of bounded operators on $H$ with $\sum_jA_{v,j}^*A_{v,j}=I$ in the strong operator topology, and has one child $vj$ for each $j\in J_v$;
+ \item a \emph{query node}, which has exactly one child.
+ \end{itemize}
+ The tree and the operators do not depend on $x$.
+\end{enumerate}
+The \emph{branch vectors} are defined along the tree: $\psi_x(\mathrm{root})=\psi_0$; $\psi_x(vj)=A_{v,j}\psi_x(v)$ at the children of an operation node $v$; $\psi_x(u)=O_x\psi_x(v)$ at the child $u$ of a query node $v$. Put $p_x(v)=\norm{\psi_x(v)}^2$, the probability that the run with marked item $x$ reaches $v$.
+
+The \emph{success probability} is $s_x=\sum\{p_x(v): v \text{ a halt node with } \mathrm{out}(v)=x\}$, and the algorithm is \emph{zero-error} if $s_x=1$ for every $x$. The \emph{cost} is $T_x=\sum\{p_x(v):v\text{ a query node}\}\in[0,\infty]$, the expected number of queries made by the run with marked item $x$; a query is counted with the probability that it is made. The \emph{average cost} is $T_{\mathrm{avg}}=\frac1N\sum_xT_x\le\max_xT_x$.
+\end{definition}
+
+When $K$ is finite dimensional, every node has finitely many children and the tree has bounded depth, this is the model Montanaro describes in words in Section~2 of \cite{montanaro}: intermediate measurements are allowed, the algorithm outputs the marked item with certainty, and $T_x$ is its expected number of queries. The general definition only enlarges the class of algorithms, which makes the lower bound stronger. Every leaf is a halt node, since a query node has a child and an operation node with $J_v=\emptyset$ would violate $\sum_jA_{v,j}^*A_{v,j}=I$. Paths of infinite length are allowed; in a zero-error algorithm they carry probability zero together, because $1=s_x$ is at most the total probability of the halt nodes, which is at most $1$ (Lemma~\ref{lem:s-tree}(ii)).
+
+\begin{remark}[what the definition covers]\label{rem:s-reduce}
+Each of the following features can be removed without changing any $s_x$ or any $T_x$, so Theorem~\ref{thm:S} below applies to algorithms that use them. The constructions are in Appendix~\ref{app:A-reduce}.
+(a) Instruments with several Kraus operators per outcome, and mixed initial states (Lemma~\ref{lem:s-refine}).
+(b) Classical randomness, as an operation node with operators $\sqrt{q_i}\,I$.
+(c) Ancillas, isometries and Kraus operators into other spaces $\C^N\otimes\C^2\otimes K'$ (Lemma~\ref{lem:s-ext} and Lemma~\ref{lem:s-refine}).
+(d) Discarding a subsystem.
+(e) The phase oracle; each phase query costs one bit-oracle query.
+(f) A controlled query; it costs one full query, whatever the amplitude on the control.
+(g) A query made on only some classical branches; it is charged the probability $p_x(v)$ that the branch that makes it is reached.
+Instruments given abstractly rather than by Kraus operators are covered through (a). Of the oracle the proof uses only that $O_x=I-2\Pi_x$ with mutually orthogonal projectors $\Pi_x$, so the bound also holds for an oracle with an idle address (address space $\C^{N+1}$, the extra address never marked).
+
+Three models are not covered: coherent query skipping, in which a step costs the squared norm of the part of the state that passes through the oracle \cite{by} (here a query node is charged the full $p_x(v)$); fractional or continuous-time (Hamiltonian) access to the oracle; and a non-uniform prior on $x$ (the theorem bounds the uniform average). Instruments with an arbitrary measurable outcome space whose outcome selects later steps are treated in Section~\ref{sec:s-meas}.
+\end{remark}
+
+\subsection{The theorem}
+
+\begin{theorem}[Theorem S]\label{thm:S}
+Let $N\ge4$ and $\gam=\pi/8+1/4$. Every zero-error adaptive query algorithm has
+\[ T_{\mathrm{avg}}\ \ge\ \frac{2}{\arcsin(2/\sqrt N)}\,\gam\,\Bigl(1-\frac2N\Bigr)\ \ge\ \gam\sqrt N-\frac4{\sqrt N}. \]
+In particular $\max_xT_x$ satisfies the same bound.
+\end{theorem}
+
+The proof is a paper proof. The two bounds are also proved in Lean, for Definition~\ref{def:s-alg} with a separable workspace and countably many outcomes per node (\lean{TheoremSInf}, \lean{TheoremSInf'}) and, separately, for finite workspaces with finitely many outcomes (Corollary~\ref{cor:s-fin} derives the general case from it a second way); a short paper translation carries the definition into the Lean model (Section~\ref{sec:lean-fin}). Lean also checks the corresponding statement for programs of Google's specification (finitely many qubits, one integer variable, computational-basis measurements, while loops), and Theorem~\ref{thm:S} implies that statement on paper (Section~\ref{sec:correspondence}).
+
+\paragraph{Proof sketch.} Put $\beta=\arcsin(2/\sqrt N)$ and $\kappa=2/\beta$. At a node $v$ let $W_v=\frac1N\sum_xp_x(v)$ and $C_v=\norm{\frac1N\sum_x\psi_x(v)}^2$, so $0\le C_v\le W_v$. The potential is $V(C,W)=W\,g(C/W)$ with $g(r)=r/2$ on $[0,\frac12]$ and $g(r)=\frac14+\frac14\arcsin(2r-1)$ on $[\frac12,1]$. Since $g$ is convex, $V$ is subadditive, and an operation node conserves $\sum C$ and $\sum W$ over its children, so a measurement never lowers $\sum V$. In the angle $\varphi=\arccos\sqrt{C/W}$ a query raises $\varphi$ by at most $\beta$, and $V/W$ falls by at most $1/2$ per unit of angle, so a query costs at most $W\beta/2$ of potential. Hence $\kappa\sum V$ over the nodes at depth $M$ (and the earlier halt nodes), plus the expected number of queries so far, never falls below its value $\kappa\gam$ at the root. A halt node has $C_v\le\frac2{N^2}p_{\mathrm{out}(v)}(v)+\frac2N\sum_{x\ne\mathrm{out}(v)}p_x(v)$, so once the run has halted correctly the potential is at most $\kappa\gam\cdot2/N$, which gives $T_{\mathrm{avg}}\ge\kappa\gam(1-2/N)$. The full proof is in Appendix~\ref{app:A-proof}.
+
+\begin{corollary}[sharper zero-error form]\label{cor:s-sharp}
+Let $N\ge4$. Every zero-error adaptive query algorithm has $T_{\mathrm{avg}}\ge\kappa\gam(1-1/N)$, with $\kappa=2/\arcsin(2/\sqrt N)$.
+\end{corollary}
+
+The proof uses that under zero error a halt node has $C_v=W_v/N$ exactly (Appendix~\ref{app:A-proof}). Theorem~\ref{thm:S} is stated with $1-2/N$ because its end bound does not need zero error and is reused in the next remark; that is also the form proved in Lean (Section~\ref{sec:lean}).
+
+\begin{remark}[bounded error]
+The monotone potential and the end bound do not use zero error, and the partial success probabilities always increase to $s_x$. The same argument therefore gives, for every adaptive query algorithm whose outputs are never required to be correct,
+\[ T_{\mathrm{avg}}\ \ge\ \kappa\gam\Bigl(2\bar s-1-\frac2N\Bigr),\qquad \bar s=\frac1N\sum_xs_x. \]
+An algorithm that is correct with probability at least $1-\varepsilon$ on every input (or on average) has $T_{\mathrm{avg}}\ge\kappa\gam(1-2\varepsilon-2/N)$. The bound is void for $\bar s\le1/2$, consistently with the ``do not know'' variant below. The right dependence is the factor $1-\varepsilon$: for $N\ge16$ the least expected cost with error at most $\varepsilon$ is within $4.83/\sqrt N$ of $(1-\varepsilon)\gam\sqrt N$ (Theorem~\ref{thm:co-eps}).
+\end{remark}
+
+\subsection{What the theorem does not say}\label{sec:s-not}
+
+\paragraph{Small $N$.} Every zero-error algorithm has $T_x\ge1$ for every $x$ and every $N\ge2$ (Lemma~\ref{lem:s-one}). At $N=4$ the bound of Theorem~\ref{thm:S} is $2\gam/\pi\approx0.409$ in its first form and $2\gam-2\approx-0.715$ in its second. The truth is $1$, attained by one query of Grover's algorithm, so the least possible average cost at $N=4$, and the least possible worst-case cost, is exactly $1$; the same holds at $N=2$ and $N=3$ (constructions in Appendix~\ref{app:A-proof}). The first form of the bound exceeds $1$ first at $N=7$ (its values at $N=6,7$ are $0.897$ and $1.071$), and the second form first at $N=12$ (values $0.926$ and $1.072$ at $N=11,12$); among powers of two, at $N=8$ (value $1.227$) and $N=16$ (value $1.571$) respectively. For smaller $N$ the theorem says less than Lemma~\ref{lem:s-one}. The statement is a leading-order one. The least possible cost for every $N\ge5$ is determined in Section~\ref{sec:exact} (Theorem~\ref{thm:ex-main} and Theorem~\ref{thm:sm}).
+
+\paragraph{Average and worst case.} The theorem bounds the mean of the number of queries and nothing else about its distribution. Section~\ref{sec:costs} gives that distribution for the reset loop (Proposition~\ref{prop:co-law}) and shows that for $N\ge16$ and $\delta\in[1/N,1)$ the least $\delta$-quantile of the number of queries over zero-error algorithms lies in $[\frac u2\sqrt N-0.51-\pi/\sqrt N,\ \frac u2\sqrt N+\frac32]$, $u=\arccos\sqrt\delta$ (Theorem~\ref{thm:co-quant}).
+
+\paragraph{An answer with probability one.} The theorem requires $s_x=1$, so every restart after a failure is charged. Allowing the output ``do not know'' without restart is a different problem. Let $\theta=\arcsin(1/\sqrt N)$ and let $j^*$ be the least $j$ with $(2j+1)\theta\ge\pi/4$, so $j^*<\pi/(8\theta)+\frac12$. Run $j^*$ Grover iterations (success probability $\sin^2((2j^*+1)\theta)\ge\frac12$, since $\pi/4\le(2j^*+1)\theta<\pi/4+2\theta\le3\pi/4$), measure the address, check the result with one more query, and output ``do not know'' if the check fails. This never names a wrong item, succeeds with probability at least $1/2$, and makes $j^*+1<\pi/(8\theta)+\frac32\le\frac\pi8\sqrt N+\frac32$ queries, using $\theta\ge1/\sqrt N$. (Computed: at $N=10^6$, $j^*=393$, success probability $0.5016$, cost $394$, against $\frac\pi8\sqrt N\approx392.7$.) In general $s_x\in[\frac12,\sin^2(\min\{\pi/2,\pi/4+2\theta\})]$, with $s_x<\sin^2(\pi/4+2\theta)$ when $N\ge7$, where $\pi/4+2\theta\le\pi/2$, and $j^*=1$, $s_x=1$ at $N=4$; for large $N$, $s_x$ is about $1/2$ and Theorem~\ref{thm:S} does not apply. The bounded-error remark applies once ``do not know'' is replaced by a fixed item, which can only raise the success probability, but since $2s_x-1=O(1/\sqrt N)$ it gives only a bound of order one (about $2.06$ queries at $N=10^6$, computed with $s_x=0.5016$).

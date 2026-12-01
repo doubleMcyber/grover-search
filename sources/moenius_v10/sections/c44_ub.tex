@@ -1,0 +1,48 @@
+% v9 (writer E): condensed from versions/v8/sections/c44_ub.tex; proofs in app_E.tex.
+% Scripts and plans: anc/c44 (certify44.py, check44.py, cert44.py, exact44.py, plan_B5.json, plan_43.json; indep44.py and sim13.py are the review's independent checks).
+\subsection{The cell $(4,4)$}\label{sec:c4-ub}
+
+We keep the setting and notation of Section~\ref{sec:cells-ub} with $m=4$ and $k=4$. Here $c_G(4,4)=r_G\cdot\frac\pi4\bigl(\sum_{r=1}^4r^{-1/2}\bigr)/2$ with $r_G=98193933431639/(2\cdot10^{14})$ (Remark~\ref{rem:mk-ub-google}). Four things change. The algorithm walks on $8$-subsets, realised with the $4$ slots and a workspace register $K_{\mathrm w}=(\C^N\otimes\C^2)^{\otimes4}$ that a swap $\mathsf{Sw}$ exchanges with the slots, so that two queries and two swaps make one $8$-slot round (Lemma~\ref{lem:c4-query}); its clicks are weak measurements of the number of marked addresses among the eight. It changes the width from $4$ to $8$ once, by an $S$-independent partial isometry that maps the level basis at width $4$ to the level basis at width $8$ (Lemma~\ref{lem:c4-width}). It uses a walk pattern that is neither all-on nor one of the patterns of length $2$. And it has stages with $L=3$ and $L=4$, where the closed forms of Lemmas~\ref{lem:cu-entries} to~\ref{lem:cu-angles} are not available; they are replaced by a certificate in exact rational arithmetic that holds uniformly for $n\ge10^6$ (Lemma~\ref{lem:c4-gen}). The stages $k'\in\{1,2\}$ are those of the plan $P_{4,2}$ of Section~\ref{sec:cells-ub}.
+
+\paragraph{Generators and patterns.} For a width $w\in\{4,8\}$ and a stage $(w,k',n)$, $L=\min(w,k')=k'$, and the objects of Section~\ref{sec:cells-ub} with $m$ replaced by $w$ carry a superscript $(w)$. Let
+\[ g_j=\sqrt{(j+1)(w-j)(k'-j)},\qquad G=\sum_{j<L}g_j\bigl(\ket{\epsilon_{j+1}}\bra{\epsilon_j}-\ket{\epsilon_j}\bra{\epsilon_{j+1}}\bigr); \]
+for $w=4$, $g_0$ and $g_1$ are those of Section~\ref{sec:cells-ub}. A \emph{pattern} is $\mathbf c\in\{0,1\}^L\setminus\{0\}$, with $G_{\mathbf c}=\sum_jc_jg_j(\ket{\epsilon_{j+1}}\bra{\epsilon_j}-\ket{\epsilon_j}\bra{\epsilon_{j+1}})$; $\mathbf c$ is \emph{all-on} if $\mathbf c=(1,\dots,1)$. We write $G^{(w,k')}_{\mathbf c}$ when the stage matters.
+
+\paragraph{Plans.} We extend Definition~\ref{def:cu-limit} to $L=3$: a stage schedule for $(4,3)$ has segments $(\mathbf c_\sigma,\tau_\sigma,\mathcal C_\sigma)$ with patterns $\mathbf c_\sigma\in\{0,1\}^3\setminus\{0\}$, $G_{\mathbf c}$ as above, clicks at levels $1,2,3$ with $\beta\in(0,\pi/2]$ (nothing in the proofs uses $\beta\le\pi/2$, as $E_0,E_1$ form an instrument for every real $\beta$), and the recursion of Definition~\ref{def:cu-limit} unchanged. The stage schedule $P^{(3)}$ is \texttt{stages["3"]} of \texttt{anc/c44/plan\_43.json} ($47$ segments: $10$ with each of the patterns $(1,1,1)$, $(0,1,1)$, $(0,0,1)$, $(1,1,0)$ and $7$ with $(1,0,0)$; $8$ negative and $3$ zero times; clicks at each level $1,2,3$ in $10$ segments, $3$ of them with $\beta=\pi/2$). The schedules \texttt{stages["1"]} and \texttt{stages["2"]} of that file are equal to $P^{(1)}$ and $P^{(2)}$ of $P_{4,2}$ (checked by \texttt{certify44.py}). We write $V(1)$, $V(2)$ for the values of Definition~\ref{def:cu-limit} for $P_{4,2}$ and $V(3)$ for the value for $P^{(3)}$ with $V(1)$, $V(2)$ below it.
+
+The $(4,4)$ plan $P$ is \texttt{anc/c44/plan\_B5.json}: a sequence of $57$ operations, each a \emph{walk} $(w,t,\mathbf c)$ with $w\in\{4,8\}$, rational $t>0$ and $\mathbf c\in\{(1,1,1,1),(1,1,0,1)\}$; a \emph{mask} $J\subseteq\{0,1,2\}$; or a \emph{click set} $\{(j,\beta)\}$. It has $2$ walks of width $4$ (all-on), then $15$ all-on walks and $6$ walks with $\mathbf c=(1,1,0,1)$ of width $8$, $13$ masks and $21$ click sets, all on level $4$ ($8$ of them with $\beta=0$, which are the identity and are skipped below; the largest $\beta$ is $1.2284$). The width changes once, $4\to8$, at the third operation, and there is no click at width $4$. The cells time of a walk is $\tau=2t$.
+
+\begin{definition}[limit model at $(4,4)$]\label{def:c4-limit}
+Let $x=\epsilon_0\in\R^5$, $E=0$, $P_0=\dots=P_4=0$. For each operation of $P$ in order: a walk $(w,t,\mathbf c)$ does $E\leftarrow E+\frac w4t|x|^2$ and $x\leftarrow\exp(2tG^{(w,4)}_{\mathbf c})x$; a mask $J$ negates $x_j$ for $j\in J$; a click $(j,\beta)$ does $P_j\leftarrow P_j+\sin^2\beta\,x_j^2$, $x_j\leftarrow\cos\beta\,x_j$. At the end, $P_i\leftarrow P_i+x_i^2$ for all $i$. With $d(4)=1-P_0$,
+\[ V(4)=F(P)=\frac{E+\sum_{i=1}^3P_iV(4-i)}{d(4)}. \]
+\end{definition}
+
+This is the function \texttt{evaluate} of \texttt{anc/c44/cert44.py}, whose matrix there is $2G^{(w,4)}_{\mathbf c}$. The algorithm $\mathcal A_N(P)$ (Definition~\ref{def:c4-alg}) runs the stages $k'\le3$ as in Section~\ref{sec:cells-ub} and the operations of $P$ in the stage $k'=4$; at the end of the plan it measures the addresses, so the final vector is read out in the orbit basis. Its cost $V_N(4)$ and halt-or-descend weight $d_N(4)$ are given by the reduced recursion \eqref{eq:c4-cost}, and $d_n(3)$, $V_n(3)$ by \eqref{eq:cu-cost} for the stage $(4,3,n)$ (Appendix~\ref{app:E-44}).
+
+\begin{theorem}[exact cost and zero error at $(4,4)$]\label{thm:c4-cost}
+Let $N\ge n_*+3$. Suppose that the stages $(4,1,N-3)$ and $(4,2,N-2)$ satisfy the hypotheses of Theorem~\ref{thm:cu-cost} for $P_{4,2}$, and that $d_{N-1}(3)>0$ and $d_N(4)>0$. Then $\mathcal A_N(P)$ is zero-error and $T_S=T_{\mathrm{avg}}=V_N(4)$ for every $S\in\cS$.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+As for Theorem~\ref{thm:cu-cost}, by induction on $k'$. The stage $k'=3$ uses the general part of Lemma~\ref{lem:cu-level}. In the stage $k'=4$ the width change maps the reduced vector at width $4$ to the same vector at width $8$ with no loss (Lemma~\ref{lem:c4-width}), an $8$-slot round acts by $D_{\mathbf c}Q$ with two query nodes of equal weight, and the final readout splits the vector over the orbits by the matrix $U$ of Lemma~\ref{lem:c4-gen}. The full proof is in Appendix~\ref{app:E-44}.
+\end{proof}
+
+The bounds $B(3,n)$ and $B(4,n)$ are defined by \eqref{eq:cu-Bdef} and \eqref{eq:c4-B4} in Appendix~\ref{app:E-44}, with the certified constants of Lemma~\ref{lem:c4-gen} in place of the closed forms.
+
+\begin{theorem}[the limit at $(4,4)$]\label{thm:c4-limit}
+If $B(3,n)$ is defined, then $d_n(3)>0$ and $|V_n(3)/\sqrt n-V(3)|\le B(3,n)$. If $B(4,N)$ is defined, then the hypotheses of Theorem~\ref{thm:c4-cost} hold and $|T(\mathcal A_N(P))/\sqrt N-F(P)|\le B(4,N)$.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+Lemma~\ref{lem:c4-gen} gives $\norm{M-\exp(2G/\sqrt n)}\le\kappa/n$ for one round and $1-q_{j,j}\le z_j/n$, uniformly for $n\ge10^6$. A walk is within $\delta_\sigma(n)=O(1/\sqrt n)$ of $\exp(\tau G_{\mathbf c})$ (Lemma~\ref{lem:c4-seg}), and the trajectory and value comparison follow the proof of Theorem~\ref{thm:cu-limit}, with an extra term for the readout through $U$. The full proof is in Appendix~\ref{app:E-44}.
+\end{proof}
+
+\begin{theorem}[find-all at $(4,4)$]\label{thm:c4-ub}
+With the plan $P$ of \texttt{plan\_B5.json} and the lower stages above,
+\[ \limsup_{N\to\infty}\frac{\mathrm{opt}(4,4,N)}{\sqrt N}\ \le\ F(P)\ \le\ 0.51456322814035277547^{(*)}\ <\ 0.53685261225680687407^{(*)}\ \le\ c_G(4,4), \]
+and $\mathrm{opt}(4,4,N)\le T(\mathcal A_N(P))<c_G(4,4)\sqrt N$ for every $N\ge N_0=125{,}892{,}541{,}180$.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+Theorems~\ref{thm:c4-cost} and~\ref{thm:c4-limit} give $V_N(4)\le\sqrt N(F(P)+B(4,N))$, and $B(4,N)$ decreases in $N$ (Lemma~\ref{lem:c4-mono}). The script \texttt{certify44.py} encloses $F(P)$ and $c_G(4,4)$ and gives $B(4,N_0)\le0.0212351$, below the margin $0.0222893$. The full proof is in Appendix~\ref{app:E-44}.
+\end{proof}

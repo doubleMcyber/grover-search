@@ -1,0 +1,102 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\lean}[1]{\texttt{#1}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\gam}{\gamma}
+\newcommand{\ip}[2]{\langle #1, #2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+
+\title{The expected number of oracle calls for zero-error quantum search\\ with classical control}
+\author{M.~Moenius}
+\date{1 December 2026}
+\emergencystretch=3em
+\begin{document}
+\maketitle
+\input{sections/abstract}
+\input{sections/intro}
+\input{sections/standard_model}
+\input{sections/extended}
+\input{sections/measurable}
+\input{sections/finite_memory}
+\input{sections/upper}
+\input{sections/exact}
+\input{sections/quarter}
+\input{sections/costs}
+\input{sections/mk}
+\input{sections/correspondence}
+\input{sections/corr_mk}
+\input{sections/relcost}
+\input{sections/query_weight}
+\input{sections/findall}
+\input{sections/johnson}
+\input{sections/fa_lb}
+\input{sections/fa_ub}
+\input{sections/mk_ub}
+\input{sections/cells_ub}
+\input{sections/c44_ub}
+\input{sections/exist}
+\input{sections/lean}
+\input{sections/limits}
+\input{sections/contrib}
+
+\appendix\typeout{APPENDIX-START-PAGE \thepage}
+\input{sections/app_A}
+\input{sections/app_B}
+\input{sections/app_C}
+\input{sections/app_D}
+\input{sections/app_E}
+\input{sections/app_F}
+
+\begin{thebibliography}{99}
+
+\bibitem{amh} P.~Andr\'es-Mart\'inez and C.~Heunen, Weakly measured while loops: peeking at quantum states, Quantum Sci.\ Technol.\ 7 (2022) 025007, arXiv:2009.08832 (v4), doi:10.1088/2058-9565/ac47f1.
+
+\bibitem{amrr} A.~Ambainis, L.~Magnin, M.~Roetteler and J.~Roland, Symmetry-assisted adversaries for quantum state generation, in Proc.\ 26th IEEE Conf.\ on Computational Complexity (CCC 2011), 167--177, doi:10.1109/CCC.2011.24, arXiv:1012.2112 (v1, 2010).
+
+\bibitem{hls} P.~H{\o}yer, T.~Lee and R.~\v Spalek, Negative weights make adversaries stronger, in Proc.\ 39th ACM Symp.\ on Theory of Computing (STOC 2007), 526--535, doi:10.1145/1250790.1250867, arXiv:quant-ph/0611054 (v2).
+
+\bibitem{by} A.~Belovs and D.~Yolcu, One-way ticket to Las Vegas and the quantum adversary, arXiv:2301.02003 (v1, 5 January 2023).
+
+\bibitem{bbht} M.~Boyer, G.~Brassard, P.~H{\o}yer and A.~Tapp, Tight bounds on quantum searching, Fortschr.\ Phys.\ 46 (1998) 493--505, arXiv:quant-ph/9605034, doi:10.1002/(SICI)1521-3978(199806)46:4/5\textless{}493::AID-PROP493\textgreater{}3.0.CO;2-P.
+
+\bibitem{dlr} B.~Dubus, J.~Ladeuze and J.~Roland, Optimal transducers using symmetries, arXiv:2610.02133 (v1, 1 October 2026).
+
+\bibitem{dh} C.~Dohotaru and P.~H{\o}yer, Exact quantum lower bound for Grover's problem, Quantum Inf.\ Comput.\ 9 (2009) 533--540, arXiv:0810.3647, doi:10.26421/QIC9.5-6-12.
+
+\bibitem{fh} W.~Fang and C.~Heunen, Weakly measured loops for quantum amplitude amplification: oracle savings and adaptive search with unknown target probability, arXiv:2609.39621 (v1, 30 September 2026).
+
+\bibitem{gdm} S.~Shirobokov, B.~Jaderberg, K.~Hristova, G.~Tsoukalas, J.~Bausch, E.~Wieser, F.~J.~H.~Heras, N.~C.~Rubin, G.~H.~Low, S.~Racani\`ere, N.~Toma\v{s}ev, L.~M.~Zhang, J.~D.~Watson, T.~Khattar, A.~Albarghouthi, S.~Jain, H.~Khan, L.~Sarra, A.~W.~Senior, M.~Broughton, H.~Masoom, S.~Boixo, R.~Babbush, S.~Chaudhuri and P.~Kohli (Google DeepMind), Discovering formally verified quantum programs with AI, arXiv:2611.09822 (v3, 16 November 2026).
+
+\bibitem{kadlec} R.~Kadlec, Formally verified asymptotic optimality of parallel find-any search and machine-checked benchmark improvements in Lean 4, Hexagon preprint hexagon:2611.01127v3 (29 November 2026; v1, 26 November 2026), \texttt{hexagonmath.org/2611.01127v3}.
+
+\bibitem{kadlec-findall} R.~Kadlec (Ikaro2023), Parallel adversary lower bounds and spec bridge for GroverFindAll, research artifact \texttt{grover-findall-parallel-adversary}, v0.1.0 (29 November 2026), \texttt{github.com/Ikaro2023/\allowbreak grover-findall-parallel-adversary}, tag \texttt{v0.1.0}.
+
+\bibitem{kraus}K.~Kraus, General state changes in quantum theory, Ann.\ Phys.\ 64 (1971) 311--335, doi:10.1016/0003-4916(71)90108-4.
+
+\bibitem{montanaro} A.~Montanaro, Quantum search with advice, in Proc.\ TQC 2010, pp.~77--93, arXiv:0908.3066 (2009).
+
+\bibitem{niven} I.~Niven, A simple proof that $\pi$ is irrational, Bull.\ Amer.\ Math.\ Soc.\ 53 (1947) 509, doi:10.1090/S0002-9904-1947-08821-2.
+
+\bibitem{specs} M.~Moenius, quantum-specs, \texttt{github.com/doubleMcyber/quantum-specs}, commit \texttt{8ec2e6d}.
+
+\bibitem{tsl} M.~Moenius, theorem-s-lean, \texttt{github.com/doubleMcyber/theorem-s-lean}, commit \texttt{8face9d}.
+
+\bibitem{zalka} C.~Zalka, Grover's quantum searching algorithm is optimal, Phys.\ Rev.\ A 60 (1999) 2746--2751, arXiv:quant-ph/9711070 (v2), doi:10.1103/PhysRevA.60.2746.
+
+\end{thebibliography}
+\end{document}

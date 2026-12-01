@@ -1,0 +1,32 @@
+% v9 (writer D): condensed from v8/sections/findall.tex; lemmas and proofs in app_D.tex (app:D-fa).
+\section{Find-all: lower bounds}\label{sec:findall}
+
+In the find-all problem the algorithm must return the whole marked set. We use the model of Definition~\ref{def:g-alg} with run index a $k$-set $S\subseteq[N]=\{0,\ldots,N-1\}$, the $m$-slot oracle $G_S=O_S^{(m)}$ on $H_m$ (Lemma~\ref{lem:par}), and output $z$ correct exactly when $D(z)=S$ (Section~\ref{sec:mk}). Write $\cS$ for the family of $k$-subsets of $[N]$, $B=|\cS|=\binom Nk$, and $\mathrm{opt}(m,k,N)$ for the infimum of $T_{\mathrm{avg}}$ over all zero-error algorithms of this kind, with any separable workspace (Section~\ref{sec:ex}).
+For $1\le h\le N/2$ put
+\[
+ F_h(N)=\sum_{i=0}^{h-1}
+ \frac{N-2i}{2\sqrt{(h-i)(N-h-i)}}
+ \left(1-\frac{\binom Ni}{\binom Nh}\right),
+ \qquad H(k)=\sum_{r=1}^k\frac1{\sqrt r}.
+\]
+Set $F_0(N)=0$.
+
+\begin{theorem}[find-all floors]\label{thm:fa}
+Let $N\ge2$, $1\le k\le N$ and $m\ge1$ be integers.
+Consider a zero-error algorithm of Definition~\ref{def:g-alg} on the $k$-sets
+$S\subseteq[N]$, with $H=H_m$, $G_S=O_S^{(m)}$ as in Lemma~\ref{lem:par},
+and output $z$ correct exactly when $D(z)=S$ as in Section~\ref{sec:mk}.
+Write $T_{\mathrm{avg}}=\binom Nk^{-1}\sum_ST_S$ for the expected number of
+rounds averaged uniformly over $S$. Then the following bounds hold.
+\begin{enumerate}
+\item[(a)] For $m=1$ and $2k\le N$, $F_k(N)\le T_{\mathrm{avg}}$ (the case $m=1$ of (b)).
+\item[(b)] For every $m\ge1$ and $2k\le N$, $F_k(N)\le mT_{\mathrm{avg}}$.
+For $2k>N$ the corresponding bound is $F_{N-k}(N)\le mT_{\mathrm{avg}}$.
+\item[(c)] If $4m\le N-k+1$ and $s=\sqrt{(N-k+1)/m}$, then
+$\gam s-4/s\le T_{\mathrm{avg}}$, where $\gam=\pi/8+1/4$.
+\end{enumerate}
+For $4k\le N$ one has
+$ (1/2-2k/N)H(k)\sqrt N\le F_k(N)$.
+\end{theorem}
+
+Parts (a) and (b) come from a potential that does not change in time, built from the matrix $Y$ of Section~\ref{sec:johnson}. For a family $v=(v_S)_S$ of run vectors put $\Gamma_Y(v)=\sum_{S,S'}Y_{SS'}\,\mathrm{Re}\ip{v_S}{v_{S'}}$. At the root all run vectors coincide, so $\Gamma_Y=BF_k(N)$ by Theorem~\ref{thm:johnson}(B). Operation nodes preserve $\Gamma_Y$ summed over the children. In each slot the oracle is $P_*+\sum_xd_x(S)P_x$ with orthogonal projections $P_x$ onto $\ket x\otimes\ket-$, so Corollary~\ref{cor:j-HY}, applied to the vectors $P_xv_S$, shows that a round lowers $\Gamma_Y$ by at most $m\sum_S\norm{v_S}^2$. At a halt node zero error leaves at most one nonzero run vector, and $Y$ has zero diagonal, so the potential left on the frontier tends to $0$. Hence $BF_k(N)\le mBT_{\mathrm{avg}}$. For (c), a $(k-1)$-set $K$ with conditional cost at most the average is revealed; the runs $K\cup\{x\}$ form a one-item search over $N-k+1$ addresses with $L=m$, and Theorem~\ref{thm:G} applies. The last estimate is elementary. The full proof is in Appendix~\ref{app:D-fa}.

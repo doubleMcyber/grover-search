@@ -1,0 +1,9 @@
+\subsection{Reduction to finite memory}\label{sec:s-fin}
+
+Neither the infinite-dimensional workspace nor the countably many outcomes of Definition~\ref{def:s-alg} enlarge the class as far as Theorem~\ref{thm:S} is concerned. Every algorithm of the definition has a counterpart with workspace $\C^{2N^2}$ and finitely many outcomes per operation node, with the same success probabilities and the same costs (Lemma~\ref{lem:s-fin}). The lemma is a paper proof and is not formalised. The finite case is proved in Lean (\lean{theoremSFin}, \lean{theoremSFin'}, Section~\ref{sec:lean-fin}), which gives the following.
+
+\begin{corollary}\label{cor:s-fin}
+For $N\ge4$, every zero-error algorithm of Definition~\ref{def:s-alg} satisfies $T_{\mathrm{avg}}\ge\frac{2}{\arcsin(2/\sqrt N)}\gam(1-\frac2N)$ and $T_{\mathrm{avg}}\ge\gam\sqrt N-\frac4{\sqrt N}$, as consequences of Lemma~\ref{lem:s-fin} and the Lean theorems \lean{theoremSFin} and \lean{theoremSFin'} of Section~\ref{sec:lean-fin}.
+\end{corollary}
+
+The corollary rests on the finite Lean proof and two paper arguments, Lemma~\ref{lem:s-fin} and a short translation into the Lean model (Appendix~\ref{app:A-fin}). Neither reduction reaches Theorem~\ref{thm:S-meas} (Remark~\ref{rem:s-fin-not}).

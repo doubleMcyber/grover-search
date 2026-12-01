@@ -1,0 +1,12 @@
+Build with TeX Live 2026 (pdfTeX 1.40.29).
+The bibliography is inline; no BibTeX step, .bbl, figures, or external files are needed.
+After extraction in an empty directory, run:
+
+export SOURCE_DATE_EPOCH=1796157691
+export FORCE_SOURCE_DATE=1
+export TZ=UTC
+pdflatex -interaction=nonstopmode -halt-on-error lower_bound.tex
+pdflatex -interaction=nonstopmode -halt-on-error lower_bound.tex
+pdflatex -interaction=nonstopmode -halt-on-error lower_bound.tex
+
+Multiple passes resolve the forward references. No shell escape is needed.

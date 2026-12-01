@@ -1,0 +1,21 @@
+% v9 (writer D): condensed from v8/sections/johnson.tex; lemmas, proofs and remarks in app_D.tex (app:D-johnson).
+\subsection{The Johnson potential}\label{sec:johnson}
+
+Fix integers $k\ge1$ and $N\ge2k$. Let $J$ be the Johnson matrix on $\cS$, with $J_{SS'}=1$ if $|S\cap S'|=k-1$ and $J_{SS'}=0$ otherwise. For $0\le j\le k$ and $0\le i\le k-1$ put
+\[ \lambda_j=(k-j)(N-k-j)-j,\qquad c_i=(k-i)(N-k-i),\qquad \delta_i=\frac{N-2i}{2\sqrt{c_i}},\qquad w_j=\sum_{i=j}^{k-1}\delta_i , \]
+so $w_k=0$ and $w_i-w_{i+1}=\delta_i$. Since $\lambda_j-\lambda_{j+1}=N-2j>0$ for $j\le k-1$, there is a unique real polynomial $p$ of degree at most $k$ with $p(\lambda_j)=w_j$ for $j=0,\dots,k$. Let $Y=p(J)-\mathrm{diag}(p(J)_{SS})_{S\in\cS}$, the matrix $p(J)$ with its diagonal set to zero (\lean{jpoly}, \lean{Ypot}). For $x\in[N]$ let $D_x$ be diagonal with $(D_x)_{SS}=d_x(S)=(-1)^{[x\in S]}$. Then $F_k(N)=\sum_{i=0}^{k-1}\delta_i\bigl(1-\binom Ni/B\bigr)$.
+
+\begin{theorem}\label{thm:johnson}
+Under these assumptions:
+\begin{itemize}
+\item[(A)] for every $x\in[N]$, $Y-D_xYD_x\le I$ in the positive semidefinite order, and the largest eigenvalue of $Y-D_xYD_x$ equals $1$ (\lean{Ypot\_HY});
+\item[(B)] $\sum_{S,S'\in\cS}Y_{SS'}=B\,F_k(N)$ (\lean{Ypot\_sum}).
+\end{itemize}
+\end{theorem}
+
+\begin{corollary}[the form used in Section~\ref{sec:findall}]\label{cor:j-HY}
+For any vectors $u_S$, $S\in\cS$, in a complex Hilbert space of any dimension, and any $x\in[N]$,
+$\sum_{S,S'}(Y-D_xYD_x)_{SS'}\,\mathrm{Re}\ip{u_S}{u_{S'}}\le\sum_S\norm{u_S}^2$. This is the predicate \lean{HY} of \lean{FindAllOracle.lean} for $Y$ and $D_x$, which \lean{Ypot\_HY} asserts.
+\end{corollary}
+
+The proof is linear algebra of the inclusion matrices between $r$-sets and $(r+1)$-sets; it uses no representation theory and no result on association schemes, and it is the argument formalised in the Lean files listed in Appendix~\ref{app:D-johnson}. Fix $x$ and split $\cS$ into the sets that contain $x$ and those that do not. In this order $J$ has blocks $U^TU-(N-k)I$, $U^T$, $U$ and $UU^T-kI$, with $U$ the inclusion matrix of $(k-1)$-sets in $k$-sets of $[N]\setminus\{x\}$ (Lemma~\ref{lem:j-block}). The off-diagonal block of $p(J)$ is then $U^T\beta(UU^T)$ for a polynomial $\beta$ read off a $2\times2$ symbol, and the values $w_j$ give $\beta(c_i)=1/(2\sqrt{c_i})$. An annihilating polynomial of $U^TU$ turns this into $WW^T=I$ for $W=2U^T\beta(UU^T)$. Since $Y-D_xYD_x$ has blocks $0$, $W$, $W^T$, $0$, part (A) follows. Part (B) is the entry sum $Bw_0$ of $p(J)$ minus its trace, and a trace formula for polynomials in the level matrices gives the trace. The corollary passes from real vectors to complex ones. The full proofs, the spectrum of $J$ and its invariant planes are in Appendix~\ref{app:D-johnson}.

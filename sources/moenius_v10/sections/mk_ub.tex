@@ -1,0 +1,55 @@
+% v9 (writer E): condensed from versions/v8/sections/mk_ub.tex; proofs in app_E.tex.
+\subsection{Two slots and two marked items}\label{sec:mk-ub}
+
+Here $m=2$, $k=2$ and $N\ge8$. Google's Lean theorem \texttt{groverFindAll\_rel\_cost} bounds the expected number of rounds of its program for this cell by $c_G(2,2)\sqrt N$ for $N=2^n$, $n\ge n_0$, with $c_G(2,2)\approx0.6320735$ (Remark~\ref{rem:mk-ub-google}). One schedule $P_E$ with four parameters gives $F(P_E)<0.6058059$.
+
+\paragraph{Schedules and the limit coefficient.} A \emph{schedule} $P$ is a pair of reals $\varphi_1,\psi>0$, an integer $T\ge1$ and click angles $b_0,\dots,b_{T-1}\in(0,\pi/2]$. For a unit vector $n\in\R^3$ and an angle $\alpha$ let $[n]_\times x=n\times x$ and $R(n,\alpha)=\exp(\alpha[n]_\times)=I+\sin\alpha\,[n]_\times+(1-\cos\alpha)[n]_\times^2$, the rotation about $n$ by $\alpha$. Put $\epsilon_0=(1,0,0)$, $n_\infty=(1/\sqrt3,0,\sqrt{2/3})$, $C_b=\mathrm{diag}(1,1,\cos b)$, and
+\begin{equation}\label{eq:mk-ub-rec}
+ x^{(0)}=U_1\epsilon_0,\qquad y^{(t)}=\begin{cases}x^{(0)},&t=0,\\ U_2x^{(t)},&t\ge1,\end{cases}\qquad p_t=\sin^2b_t\,\bigl(y^{(t)}_2\bigr)^2,\qquad x^{(t+1)}=C_{b_t}y^{(t)},
+\end{equation}
+for $t<T$, where $U_1,U_2$ are orthogonal $3\times3$ matrices. Since $\norm{x^{(t+1)}}^2=\norm{x^{(t)}}^2-p_t$,
+\begin{equation}\label{eq:mk-ub-norm}
+ \mathrm{cum}(U_1,U_2)=\sum_{t<T}p_t=1-\norm{x^{(T)}}^2\in[0,1],\qquad \mathrm{surv}(U_1,U_2)=\sum_{t=1}^{T-1}\norm{x^{(t)}}^2\le T-1.
+\end{equation}
+The \emph{limit model} is $U_1=R(n_\infty,\varphi_1)$, $U_2=R(\epsilon_0,\psi)$; write $\mathrm{cum}(P)$, $\mathrm{surv}(P)$ for its values and, if $\mathrm{cum}(P)>0$,
+\[ F(P)=\frac{\varphi_1/(2\sqrt6)+\psi\,\mathrm{surv}(P)/(2\sqrt2)}{\mathrm{cum}(P)}. \]
+
+\paragraph{What changes.} With $K=\C$, slot $0$ has address register $A$ and slot $1$ has address register $B$, and the two-register space $H_0$ of the case $(1,2)$ embeds in $H_2$ with both markers in $\ket-$. A round multiplies $f(y,z)$ by $(-1)^{[y\in S]+[z\in S]}$. Functions that are also symmetric under the exchange of the two slots form a three-dimensional space $W_S^+$ with an orthonormal basis $e_0,e_1,e_2$ (Lemma~\ref{lem:mk-ub-three}), and on $W_S^+$ the walk $\mathsf D_1Q_S$ is the rotation $R(n_N,\theta_N)$ about an axis $n_N\to n_\infty$, by an angle $\theta_N$ with $\theta_N\sqrt N\to2\sqrt6$, while a pair of rounds of the second walk $\mathsf D_2Q_S$ is within $\frac12\theta_N^2$ of the rotation $R(\epsilon_0,\Theta_N)$, with $\Theta_N\sqrt N\to4\sqrt2$ (Lemmas~\ref{lem:mk-ub-angles} and~\ref{lem:mk-ub-pert}). The algorithm $\mathcal A_N(P)$ (Definition~\ref{def:mk-ub-alg}) runs $K_1=\lfloor\varphi_1/\theta_N+\frac12\rfloor$ rounds of the first walk once, then $T$ pulses, each $2K_2$ rounds of the second walk, $K_2=\lfloor\psi/\Theta_N+\frac12\rfloor$ (none in pulse $0$), followed by a click with angle $b_t$ on the projector $P_2$ onto $V_2^-$. A click measures both address registers and one verification round checks both; $q_N=(N-3)/(N-1)$ as before.
+
+\begin{theorem}[exact cost and zero error]\label{thm:mk-ub-cost}
+Let $N\ge8$ and let $\mathrm{surv}_N,\mathrm{cum}_N$ be the values of \eqref{eq:mk-ub-rec} for $U_1=R(n_N,K_1\theta_N)$ and $U_2=(\mathsf D_2Q_S)^{2K_2}$ restricted to $W_S^+$ (a matrix that does not depend on $S$). If $\mathrm{cum}_N>0$, then $\mathcal A_N(P)$ is zero-error, and for every $S\in\cS$
+\[ T_S=T_{\mathrm{avg}}=\frac{K_1+2K_2\,\mathrm{surv}_N+\mathrm{cum}_N}{q_N\,\mathrm{cum}_N}. \]
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+As for Theorem~\ref{thm:fa-ub-cost}, with the basis $e_0,e_1,e_2$ of $W_S^+$ in place of $b_0,\dots,b_3$: stage $1$ costs $K_1$ and prepares $x^{(0)}$, pulse $t\ge1$ costs $2K_2\norm{x^{(t)}}^2$, and one verification round per click replaces the two queries of Section~\ref{sec:fa-ub}. The full proof is in Appendix~\ref{app:E-22}.
+\end{proof}
+
+The quantities $\Delta c_N$, $\Delta s_N$ (Lemma~\ref{lem:mk-ub-pert}) and $e_{1,N}$, $e_{2,N}$ (Lemma~\ref{lem:mk-ub-angles}) are explicit and $O(1/\sqrt N)$.
+
+\begin{theorem}[the limit]\label{thm:mk-ub-limit}
+Let $P$ be a schedule with $\mathrm{cum}=\mathrm{cum}(P)>0$, $\mathrm{surv}=\mathrm{surv}(P)$, and $N\ge8$ with $\Delta c_N<\mathrm{cum}$. Then $\mathrm{cum}_N>0$, so Theorem~\ref{thm:mk-ub-cost} applies, and
+\[ \Bigl|\frac{T(\mathcal A_N(P))}{\sqrt N}-F(P)\Bigr|\le B_N(P)=\frac{A_N}{q_N}+\frac{2F(P)}{N-3}, \]
+\[ A_N=\frac{e_{1,N}}{\mathrm{cum}-\Delta c_N}+\frac{\varphi_1}{2\sqrt6}\rho_{1,N}+e_{2,N}\Bigl(\frac{\mathrm{surv}}{\mathrm{cum}}+\rho_{2,N}\Bigr)+\frac{\psi}{2\sqrt2}\rho_{2,N}+\frac1{\sqrt N}, \]
+where $\rho_{1,N}=\dfrac{\Delta c_N}{\mathrm{cum}(\mathrm{cum}-\Delta c_N)}$ and $\rho_{2,N}=\dfrac{\Delta s_N}{\mathrm{cum}-\Delta c_N}+\mathrm{surv}\,\rho_{1,N}$. $B_N(P)$ is decreasing in $N$ on the range where it is defined, increasing in $\mathrm{surv}$ and $F(P)$, and decreasing in $\mathrm{cum}$; and $B_N(P)=O(1/\sqrt N)$.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+The first walk differs from $R(n_\infty,\varphi_1)$ by the rounding of $K_1$ and the axis error $|n_N-n_\infty|=O(1/N)$. Two rounds of the second walk are a product $e^Ae^B$ of two rotations whose generators sum to $\Theta_N[\epsilon_0]_\times$, and a first-order Trotter bound gives an error $O(1/N)$ per pair, $O(1/\sqrt N)$ per pulse. These errors propagate along the recursion as in Lemma~\ref{lem:fa-ub-pert}, and a term-by-term comparison of $T(\mathcal A_N(P))/\sqrt N$ with $F(P)$ gives $A_N$. The full proof is in Appendix~\ref{app:E-22}.
+\end{proof}
+
+\begin{theorem}[find-all with two slots and two marked items]\label{thm:mk-ub}
+For every schedule $P$ with $\mathrm{cum}(P)>0$, $\limsup_{N\to\infty}\mathrm{opt}(2,2,N)/\sqrt N\le F(P)$. For the schedule $P_E$ with $\varphi_1=21/10$, $\psi=9/50$, $T=16$, $b_0=3/5$, $b_1=\dots=b_{14}=4/5$, $b_{15}=\pi/2$,
+\[ \limsup_{N\to\infty}\frac{\mathrm{opt}(2,2,N)}{\sqrt N}\ \le\ F(P_E)\ \le\ 0.60580584488964808561^{(*)}\ <\ 0.63207351709193474069^{(*)}\ \le\ c_G(2,2), \]
+and $\mathrm{opt}(2,2,N)\le T(\mathcal A_N(P_E))<0.6320735170919347\sqrt N$ for every $N\ge2\times10^7$.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+The first claim follows from Theorems~\ref{thm:mk-ub-cost} and~\ref{thm:mk-ub-limit}. The starred numbers are enclosures computed by \texttt{mk\_ub/certify.py}; an interval evaluation gives $B_{N_0}(P_E)\le0.026021$ at $N_0=19{,}952{,}624$, below the margin $0.026267$, and $B_N$ decreases in $N$. The full proof is in Appendix~\ref{app:E-22}.
+\end{proof}
+
+\begin{remark}[Google's coefficients for the cells with $m\ge2$]\label{rem:mk-ub-google}
+In Google's solution the relative cost of find-all is \texttt{groverFindAllRelCost m k}, defined as \texttt{GroverFindAll.\allowbreak gridRelCost m k} (file \texttt{GroverFindAll.lean} in the directory \texttt{Quantum\-Computation\-Discoveries/\allowbreak Algorithms}, line 228). The table \texttt{gridRelCost} gives $r_G=6667024075121291/10^{16}$ at $(m,k)=(2,2)$ (\texttt{GridRouter.lean}, line 322; the theorem \texttt{arm6\_rc}, line 947, identifies it with \texttt{relCostJohnsonP01K2 2 2}, defined at line 5435 of \texttt{FindAllJohnsonP01.lean} from the pair table \texttt{p01RelCostPair}, lines 4965 and 4966). The specification theorem \texttt{groverFindAll\_rel\_cost} (\texttt{Specs/Algorithms/Grover.lean}, lines 227 to 233) asserts that there is $n_0$ such that for all $n\ge n_0$ the uniform average expected round count of Google's program is at most $r_G\cdot\texttt{vanillaFindAllCost}\,n\,m\,k=r_G\frac\pi4(1+\frac1{\sqrt2})\sqrt{2^n/2}$. So $c_G(2,2)=r_G\frac\pi4(1+\frac1{\sqrt2})/\sqrt2\in[0.63207351709193474069,\,0.63207351709193474070]$ is a certified upper bound on the leading coefficient of Google's program at $N=2^n$, not a computed exact coefficient. It agrees to $15$ digits with the potential $V(2,2)=0.632073517091934$ printed in the row \texttt{p01RowM2R2} of the same file (line 4937). The formula $(\tau_1+\tau_2+p_1V(2,1))/(1-p_0)$, our reading of the row's fields (the Lean file does not state it), evaluates to $[0.6320735160458,\,0.6320735164535]$ from its interval data. Theorem~\ref{thm:mk-ub} compares $F(P_E)$ with the number $c_G(2,2)$ only; it does not use Google's cost accounting.
+
+In general $c_G(m,k)=r_G\cdot\frac\pi4\bigl(\sum_{r=1}^kr^{-1/2}\bigr)/\sqrt m$ with $r_G$ the row of \texttt{gridRelCost} for the cell. With $r_G=2956868632351389/(5\cdot10^{15})$ and $964677786/1707106781$ (\texttt{GridRouter.lean}, lines 335 and 348) this gives $c_G(4,2)\in[0.396444684288751188,\allowbreak\,0.396444684288751189]$ and $c_G(8,2)\in[0.267871904794258970,\allowbreak\,0.267871904794258971]$, with $r_G=635653074817/10^{12}$ (line 323, in the branch $m=2$) it gives $c_G(2,4)\in[0.98295935217652495420,\allowbreak\,0.98295935217652495421]$, and $r_G=98193933431639/(2\cdot10^{14})$ (line 336) is the row for $(4,4)$. These too are certified upper bounds, not exact coefficients. The specification theorem covers the cells with \texttt{groverFindAllCells m k = true} (\texttt{GroverFindAll.lean}, line 184), that is $m$ and $k$ in $\{1,2,4,\dots,1024\}$ (\texttt{gridElem}, \texttt{GridRouter.lean}, line 95), which includes these four cells. For comparison, Corollary~\ref{cor:g-mk} gives the floor $\gam\sqrt{N/4}-O(1/\sqrt N)\approx0.3214\sqrt N$ at $(2,2)$, and the fits of $\mathrm{opt}(2,2,N)/\sqrt N$ for $N\le16384$ reported in Section~\ref{sec:limits} give $0.6041$ (numerical evidence, not a bound), below $F(P_E)$.
+\end{remark}

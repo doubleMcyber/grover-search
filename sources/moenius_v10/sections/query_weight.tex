@@ -1,0 +1,67 @@
+\section{Comparison with the query-weight model}\label{sec:by}
+
+In the Las Vegas query model of Belovs and Yolcu an algorithm may apply the oracle to part of its state and skip it on the rest, a step is charged the squared norm of the queried part, and the complexity equals the adversary bound \cite{by}. Dubus, Ladeuze and Roland compute that bound for search exactly \cite{dlr}. Our own computations are marked; statements about the two papers are quoted with pages.
+
+\paragraph{Two charges.} Definition~\ref{def:s-alg} charges a query node $v$ the probability $p_x(v)=\norm{\psi_x(v)}^2$ of reaching it, whatever the oracle then does. Put
+\[ \Pi=\sum_{y\in[N]}\Pi_y=I_{\C^N}\otimes\ket-\bra-\otimes I_K, \]
+the projector onto the marker's minus sector, the only part of $H$ on which any $O_x$ acts nontrivially. Belovs and Yolcu's algorithm (\cite{by}, Definition~3.1) is a product $A(O)=U_T\tilde OU_{T-1}\tilde O\cdots U_1\tilde OU_0$ of fixed length $T$ on a space $\mathcal H$, with no measurement, where $\tilde O=(O\otimes I_\bullet)\oplus I_\circ$ applies the oracle on one summand of $\mathcal H$ and the identity on the other. Its charge (\cite{by}, Definition~4.1) is
+\[ L(A,O,\xi)=\sum_{t=1}^T\norm{Q_t\xi}^2,\qquad Q_t=\Pi_\bullet S_t,\qquad S_t=U_{t-1}\tilde OU_{t-2}\tilde O\cdots U_1\tilde OU_0, \]
+where $S_t$ maps the initial state to the state just before the $t$-th query and $\Pi_\bullet$ projects onto the summand on which $O\otimes I_\bullet$ acts (\cite{by}, Eqs.~(4.1) and~(4.2), p.~12). The term $\norm{Q_t\xi}^2$ ``can be interpreted as the probability that the algorithm A actually executes the query on the $t$-th step, and not skips it'' (\cite{by}, pp.~12--13). The skipped part is not measured and may interfere with the queried part later. For a state $\psi$ on which a query is made the two charges are
+\[ \text{ours: }\ \norm\psi^2,\qquad\qquad\text{theirs: }\ \norm{\Pi_\bullet\psi}^2. \]
+In the \emph{bit view} the oracle is $O_x$ on $\C^N\otimes\C^2$, $\Pi_\bullet\psi=\psi$ at every query node, and the charges agree. In the \emph{phase view} the oracle is $O^{\mathrm{ph}}_x=I-2\ket x\bra x$ on $\C^N$, as in \cite{dlr}; since $O_x=(O^{\mathrm{ph}}_x\otimes\ket-\bra-)+(I\otimes\ket+\bra+)$, the bit oracle is an $\tilde O$ that skips the marker's plus sector, and $\Pi_\bullet$ restricted to $H$ is $\Pi$. A phase or controlled query costs a full query in our model (Remark~\ref{rem:s-reduce}(e) and~(f)); in the phase view of theirs, the part with the marker in $\ket+$ (or the control off) is free.
+
+Both models require exact output. An algorithm solves $\xi_x\mapsto\tau_x$ if $A(O_x)\xi_x=\tau_x$ for all $x$ (\cite{by}, Definition~7.1, pp.~23--24), which ``follows the convention of Las Vegas complexity to describe exact computation'' (p.~28), and search in \cite{dlr} (Problem~1, p.~12) maps $N^{-1/2}\sum_i\ket i$ to $\ket x$ with the phase oracle. Our $s_x=1$ asks only for the classical output, their non-coherent version with output $\ket x\otimes\zeta_x$ for a junk vector $\zeta_x$ (\cite{by}, p.~12).
+
+\paragraph{Their charge is a lower bound on ours.} For an adaptive query algorithm put
+\[ L_x=\sum_{v\text{ a query node}}\norm{\Pi\psi_x(v)}^2\ \in[0,\infty],\qquad L_{\mathrm{avg}}=\frac1N\sum_xL_x. \]
+Since $\norm{\Pi\psi_x(v)}^2\le p_x(v)$, we have $L_x\le T_x$ and $L_{\mathrm{avg}}\le T_{\mathrm{avg}}$.
+
+\begin{lemma}[deferred measurement]\label{lem:by-embed}
+Let an adaptive query algorithm be given, let $V$ be its set of nodes, $\mathcal H=H\otimes\ell^2(V)$ and $M\ge0$. There are closed subspaces $\mathcal H_0\subseteq\mathcal H_1\subseteq\dots\subseteq\mathcal H$, isometries $U_{d+1}:\mathcal H_d\to\mathcal H_{d+1}$ that do not depend on $x$, and projectors $P_d$ on $\ell^2(V)$, such that with $\tilde O_{x,d}=O_x\otimes P_d+I\otimes(I-P_d)$, $\Psi_x^{(0)}=\psi_0\otimes\ket{\mathrm{root}}$ and $\Psi_x^{(d+1)}=U_{d+1}\tilde O_{x,d}\Psi_x^{(d)}$:
+\begin{enumerate}
+\item[(i)] $\Psi_x^{(d)}=\sum_{v\in F_d}\psi_x(v)\otimes\ket v$ for $0\le d\le M$;
+\item[(ii)] in the bit view, the charge of the $(d+1)$-st query step is $\norm{(I\otimes P_d)\Psi_x^{(d)}}^2=\sum_{v\in Q_{d+1}\setminus Q_d}p_x(v)$, so the total charge of the $M$ steps is $T_x^{(M)}$;
+\item[(iii)] in the phase view, the charge of the $(d+1)$-st step is $\norm{(\Pi\otimes P_d)\Psi_x^{(d)}}^2=\sum_{v\in Q_{d+1}\setminus Q_d}\norm{\Pi\psi_x(v)}^2$, so the total charge is $L^{(M)}_x=\sum_{v\in Q_M}\norm{\Pi\psi_x(v)}^2\le T_x^{(M)}$;
+\item[(iv)] if the algorithm is zero-error, then after the further $x$-independent isometry $\ket v\mapsto\ket{\mathrm{out}(v)}\otimes\ket v$ on halt labels (and $\ket v\mapsto\ket{\bot}\otimes\ket v$ on the others, where $\bot$ is a symbol outside $[N]$ adjoined to the output register), the component of $\Psi^{(M)}_x$ on halt labels equals $\ket x\otimes\zeta^{(M)}_x$ with $\norm{\zeta^{(M)}_x}^2=s_x^{(M)}$.
+\end{enumerate}
+As $M\to\infty$, $T^{(M)}_x$ increases to $T_x$ and $L^{(M)}_x$ increases to $L_x$.
+\end{lemma}
+
+So the depth-$M$ truncation of an adaptive query algorithm is an algorithm of Belovs and Yolcu's form with charge at most $T^{(M)}_x$, equal in the bit view (proof in Appendix~\ref{app:C-by}). Page~13 of \cite{by} states this without proof: ``Let $T(B,O,\xi)$ be the expected number of queries performed by $B$ \dots\ It is not hard to see that $T(B,O,\xi)\geqslant L(A,O,\xi)$.'' We use that sentence nowhere. Their algorithms have fixed length, so the lemma gives an exact one only if the algorithm halts with certainty within $M$ steps; the next theorem works in the tree.
+
+\begin{theorem}[the adversary bound in the standard model]\label{thm:by-adv}
+Let $N\ge2$. Every zero-error adaptive query algorithm has
+\[ T_{\mathrm{avg}}\ \ge\ L_{\mathrm{avg}}\ \ge\ \frac{\sqrt{N-1}}2. \]
+In particular $\max_xT_x\ge\max_xL_x\ge\sqrt{N-1}/2$.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+The argument is Belovs and Yolcu's telescoping lower bound (\cite{by}, Theorem~7.4, p.~25) with the dual certificate of the search program, written out for trees of unbounded depth. For $x\ne y$ the inner product $\sum_{v\in F_M}\ip{\psi_x(v)}{\psi_y(v)}$ starts at $1$, is unchanged at operation nodes, and drops by $2c_{xy}(v)$ at a query node, where $c_{xy}(v)$ involves only $\Pi\psi_x(v)$ and $\Pi\psi_y(v)$. Zero error drives it to $0$, so $\sum_vc_{xy}(v)=\frac12$. Summing over the $N(N-1)$ ordered pairs, Cauchy--Schwarz and the inequality of arithmetic and geometric means give $NL_{\mathrm{avg}}\ge N\sqrt{N-1}/2$. We claim no novelty for the method; it makes the comparison below independent of the theorems of \cite{by} and \cite{dlr}. The full proof is in Appendix~\ref{app:C-by}.
+\end{proof}
+
+The proof uses only that the $\Pi_x$ are orthogonal projectors with mutually orthogonal ranges. So it applies, with $L_x$ defined through $\Pi=\sum_x\Pi_x$, to the phase oracle ($\Pi=I$, $L_x=T_x$) and to the controlled bit query of Remark~\ref{rem:s-reduce}(f) (projector $\ket1\bra1_c\otimes\Pi$; the control on with the marker in $\ket+$ is free). Theorem~\ref{thm:S} gives the larger bound for $N\ge10$: for $N\ge29$ by its second form, since $\gam\sqrt N-4/\sqrt N>\sqrt N/2$ when $(\gam-\frac12)N>4$, and for $10\le N\le28$ by a numerical comparison of its first form with $\sqrt{N-1}/2$ (also run for all $N\le10^6$). For $4\le N\le9$ Theorem~\ref{thm:by-adv} gives the larger bound (at $N=4$, $\sqrt3/2\approx0.866$ against $0.409$), and for $6\le N\le9$ it exceeds $1$.
+
+\paragraph{What the earlier literature implies.} Theorem~\ref{thm:by-adv} is tight in their charge: with Lemma~\ref{lem:by-witness} and Theorem~7.10 of \cite{by}, the infima of $\max_xL_x$ and of $L_{\mathrm{avg}}$ over zero-error algorithms of Definition~\ref{def:s-alg} are both $\sqrt{N-1}/2$ (Appendix~\ref{app:C-by}). The table lists the lower bounds we compare on expected queries for zero-error search with one marked item; all allow intermediate measurements and require the output $x$ with certainty.
+
+\begin{center}
+\begin{tabular}{llll}
+source & bounds & constant on $\sqrt N$ & status \\ \hline
+Montanaro, Prop.~2.3 \cite{montanaro} & $\max_xT_x$ & $0.206$ & proved there \\
+truncation of \cite{zalka,dh}, Section~\ref{sec:quarter} & $T_{\mathrm{avg}}$ & $\pi/8\approx0.393$ & our computation \\
+\cite{by} p.~13, Thm.~7.4, with \cite{dlr} Prop.~8 & $\max_xT_x$, bounded length & $1/2$ & see below \\
+Theorem~\ref{thm:by-adv} & $T_{\mathrm{avg}}$ & $1/2$ & proved here \\
+Theorem~\ref{thm:S} & $T_{\mathrm{avg}}$ & $\pi/8+1/4\approx0.643$ & proved here
+\end{tabular}
+\end{center}
+
+The third row chains deferral of measurements with $L\le T$ (\cite{by}, p.~13, without proof), their lower bound for non-coherent conversion (after Theorem~7.4) and the optimal value $\sqrt{N-1}/2$ of Dubus et al.'s Problem~1 (Proposition~8). The three links neither paper writes (a Gram-matrix identity, the bit oracle as a skipped phase oracle, and a limit for unbounded depth) are in Appendix~\ref{app:C-lit}, with the older fixed-length values of \cite{amrr,hls}. So for bounded depth the literature before Theorem~\ref{thm:S} implied about $\frac12\sqrt N$ for $\max_xT_x$, up to the two one-line identifications, and for $T_{\mathrm{avg}}$ by a random relabelling of the addresses; Theorem~\ref{thm:by-adv} supplies unbounded depth. So Theorem~\ref{thm:S} compares with $1/2$, not with $0.206$ or $\pi/8$.
+
+\paragraph{Why $1/2$ and $\pi/8+1/4$ do not conflict.} The two bounds concern different charges. At $N=4$ the least cost is $1$ in our model (Lemma~\ref{lem:s-one} and the Grover algorithm after it) and the infimum is $\sqrt3/2$ in theirs; at $N=2$ both are attained, $1$ against $\frac12$ (Appendix~\ref{app:C-lit}).
+
+The step of our proof that fails under their charge is Lemma~\ref{lem:s-step}. At $N=4$ there is a query node, with an active arm of squared norm $1/16$ and a bypass of squared norm $15/16$ that passes through $O_x$ unchanged, at which the potential falls by $0.1389$, our charge is $1$ and theirs is $0.0625$ (Remark~\ref{app:C-n4}).
+
+By Corollary~\ref{prop:ub-exact} and Theorem~7.10 of \cite{by}, the two infima differ by $(\pi/8+\frac14-\frac12)\sqrt N=(\pi/8-\frac14)\sqrt N\approx0.1427\sqrt N$ to leading order, because (up to the truncation in Lemma~\ref{lem:by-embed}) a query applied to part of the state is charged differently. We read the gap, without proof, as the price of deciding classically whether to query: our branches query and pay for all their weight or do not, while theirs can keep the decision in superposition and pay its squared amplitude.
+
+\paragraph{What each count measures.} Our $T_x$ counts the oracle calls of a machine with classical control flow, a controlled oracle gate being one call whatever its control amplitude (Remark~\ref{rem:s-reduce}(f)). Belovs and Yolcu describe skipping as ``Alternatively, in the language of circuits, we may apply a controlled version of O, not just O'' (\cite{by}, p.~10) and add: ``Therefore, $L(A,O,\xi)$ can be seen as the expected number of queries similarly to the definition of the randomized Las Vegas query complexity'' (pp.~12--13). They aim at the adversary bound: ``Together with the lower bound, Theorem~7.4, this shows that Las Vegas complexity is exactly equal to the adversary bound'' (p.~28). Dubus et al.\ stress that ``contrary to bounded-error algorithms, transducers compose exactly'' (abstract, p.~1) and that the model ``is particularly promising as it is error-free'' (p.~2). Neither paper, on the pages we read, claims that its charge equals the number of oracle calls of a circuit with classical control.
+
+The earlier literature on expected queries for search counts measured branches. Montanaro lets $T_A(x)$ ``denote the expected number of queries to $f$ used by $A$, when $x$ is the marked element'', adds that ``in order for this model to be interesting in the case where $A$ is a quantum algorithm, intermediate measurements during the search process are allowed; otherwise, $A$ would always use the same number of queries'' (\cite{montanaro}, pp.~3--4), and calls this ``a zero-error (Las Vegas) notion of average-case query complexity''. Zalka counts ``the average number of steps'' of a run that measures and restarts (\cite{zalka}, pp.~3--4), and Boyer, Brassard, H{\o}yer and Tapp count ``the expected number of iterations before success if we restart the process in case of failure'' (\cite{bbht}, Section~3). Fang and Heunen count the ``expected total number of calls to $\mathcal A$ (and $\mathcal A^\dagger$)'' of a loop whose weak measurements decide classically whether it continues (\cite{fh}, Theorem~1.1, p.~4; Remark~\ref{app:C-fh}). Each charges a call in full on every branch that makes it, as Definition~\ref{def:s-alg} does. So Theorem~\ref{thm:by-adv} and \cite{by,dlr} bound a lower bound on the expected number of calls, and Theorem~\ref{thm:S} bounds that number itself, the quantity of the restart strategies of \cite{zalka,bbht} and the bound of \cite{montanaro}.

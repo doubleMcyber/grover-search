@@ -1,0 +1,467 @@
+% v9 appendix D (writer D): lemmas, full proofs, certificate checks and qualifying remarks for
+% Sections sec:findall (with sec:johnson, sec:fa-lb) and sec:ex. Sources: v8/sections/findall.tex,
+% johnson.tex, fa_lb.tex, exist.tex.
+\section{Proofs for Sections~\ref{sec:findall} and~\ref{sec:ex}}\label{app:D}
+
+\subsection{The Johnson potential}\label{app:D-johnson}
+
+{\sloppy The argument below is the one formalised in the Lean files \lean{FindAllJohnson.lean}, \lean{FindAllBlockPoly.lean}, \lean{FindAll\allowbreak CrossBlock.lean}, \lean{FindAll\allowbreak Trace.lean}, \lean{FindAllJohnson\allowbreak PotentialDrop.lean} and \lean{FindAllJohnson\allowbreak PotentialValue.lean}, written as ordinary linear algebra. The hypothesis $N\ge2k$ is used three times in the proof of Theorem~\ref{thm:johnson}: it makes every $c_i$ positive (so $\delta_i$ is defined), the $\lambda_j$ distinct, and the $c_i$ distinct, since $c_i-c_j=(j-i)(N-i-j)$ and $i+j\le2k-2<N$. Remarks~\ref{rem:j-spec} and~\ref{rem:j-planes} use it again, to make every $\lambda_j$ occur and the multiplicity of the eigenvalue $0$ nonnegative.\par}
+
+\paragraph{Level matrices.} Let $G$ be a finite set with $|G|=M$, let $G^{(r)}$ be the set of its $r$-subsets, and let $U_r$ be the $G^{(r+1)}\times G^{(r)}$ matrix with $(U_r)_{S,T}=1$ if $T\subset S$ and $0$ otherwise (\lean{up}). Put $L_0=0$ (a $1\times1$ matrix, since $G^{(0)}=\{\emptyset\}$), $L_r=U_{r-1}U_{r-1}^T$ for $r\ge1$, and $R_r=U_r^TU_r$; both act on $\R^{G^{(r)}}$. For $0\le j\le r$ put $e_{r,j}=(r-j)(M-r-j+1)$; then $e_{r,r}=0$ and
+\begin{equation}\label{eq:j-shift} e_{r+1,j}=e_{r,j}+(M-2r)\qquad(0\le j\le r), \end{equation}
+because $(r+1-j)(M-r-j)-(r-j)(M-r-j+1)=(M-r-j)-(r-j)$.
+
+\begin{lemma}[counting]\label{lem:j-count}
+For $r\ge0$, $R_r=L_r+(M-2r)I$ (\lean{up\_down\_comm}, \lean{down\_up\_zero}). For $r\ge1$, the Johnson matrix of $G^{(r)}$ equals $L_r-rI$ (\lean{johnson\_eq}).
+\end{lemma}
+
+\begin{proof}
+$(R_r)_{TT'}$ counts $(r+1)$-sets containing $T\cup T'$: $M-r$ if $T=T'$, $1$ if $|T\cap T'|=r-1$, else $0$. For $r\ge1$, $(L_r)_{TT'}$ counts $(r-1)$-sets in $T\cap T'$: $r$ if $T=T'$, $1$ if $|T\cap T'|=r-1$, else $0$. This gives both statements; for $r=0$, $R_0=(M)=L_0+MI$.
+\end{proof}
+
+\begin{lemma}[intertwining]\label{lem:j-inter}
+For any real matrix $U$ and any polynomial $q$, $U^Tq(UU^T)=q(U^TU)U^T$ and $Uq(U^TU)=q(UU^T)U$ (\lean{intertwine\_up}, \lean{intertwine\_down}).
+\end{lemma}
+
+\begin{proof}
+$U^T(UU^T)^n=(U^TU)^nU^T$ by regrouping; extend linearly. The second identity is the first for $U^T$.
+\end{proof}
+
+\begin{lemma}[annihilating polynomials]\label{lem:j-annih}
+For every $r\ge0$, $\prod_{j=0}^{r}(L_r-e_{r,j}I)=0$ and $\prod_{j=0}^{r}(R_r-e_{r+1,j}I)=0$ (\lean{annih\_L}, \lean{annih\_R}).
+\end{lemma}
+
+\begin{proof}
+Let $a_r(t)=\prod_{j=0}^r(t-e_{r,j})$ and $b_r(t)=\prod_{j=0}^r(t-e_{r+1,j})$. By \eqref{eq:j-shift}, $b_r(t+M-2r)=a_r(t)$, so by Lemma~\ref{lem:j-count}, $b_r(R_r)=b_r(L_r+(M-2r)I)=a_r(L_r)$, and $a_r(L_r)=0$ implies $b_r(R_r)=0$. We prove $a_r(L_r)=0$ by induction; for $r=0$, $a_0(t)=t$ and $L_0=0$. If $a_r(L_r)=0$, then $b_r(R_r)=0$; since $e_{r+1,r+1}=0$, $a_{r+1}(t)=t\,b_r(t)$, and by Lemma~\ref{lem:j-inter},
+\[ a_{r+1}(L_{r+1})=U_rU_r^T\,b_r(U_rU_r^T)=U_r\,b_r(U_r^TU_r)\,U_r^T=U_r\,b_r(R_r)\,U_r^T=0.\qedhere \]
+\end{proof}
+
+\begin{lemma}[traces]\label{lem:j-trace}
+Let $m_i=\binom Mi-\binom M{i-1}$, with $\binom M{-1}=0$. For every $r\ge0$ and every polynomial $q$,
+\[ \mathrm{tr}\,q(L_r)=\sum_{i=0}^{r}m_i\,q(e_{r,i})\qquad(\text{\lean{trace\_L}}). \]
+\end{lemma}
+
+\begin{proof}
+Induction on $r$. For $r=0$ both sides equal $q(0)$, since $L_0=0$ is $1\times1$, $m_0=1$ and $e_{0,0}=0$. For the step write $q(t)=q(0)+t\,h(t)$ with $h$ a polynomial. Then $\mathrm{tr}\,q(L_{r+1})=q(0)\binom M{r+1}+\mathrm{tr}(L_{r+1}h(L_{r+1}))$, as $L_{r+1}$ has size $\binom M{r+1}$. By cyclicity of the trace and Lemma~\ref{lem:j-inter},
+\[ \mathrm{tr}\bigl(U_rU_r^Th(U_rU_r^T)\bigr)=\mathrm{tr}\bigl(U_r^Th(U_rU_r^T)U_r\bigr)=\mathrm{tr}\bigl(h(R_r)R_r\bigr)=\mathrm{tr}\,g(L_r), \]
+where $g(t)=(t+M-2r)\,h(t+M-2r)$ by Lemma~\ref{lem:j-count}. By the induction hypothesis and \eqref{eq:j-shift}, $\mathrm{tr}\,g(L_r)=\sum_{i=0}^rm_i\,e_{r+1,i}h(e_{r+1,i})=\sum_{i=0}^rm_i\bigl(q(e_{r+1,i})-q(0)\bigr)$. Since $\sum_{i=0}^rm_i=\binom Mr$ (the sum telescopes),
+\[ \mathrm{tr}\,q(L_{r+1})=q(0)\Bigl(\tbinom M{r+1}-\tbinom Mr\Bigr)+\sum_{i=0}^rm_iq(e_{r+1,i})=\sum_{i=0}^{r+1}m_iq(e_{r+1,i}), \]
+using $e_{r+1,r+1}=0$.
+\end{proof}
+
+\paragraph{The block form at a point.} Fix $x\in[N]$ and let $G=[N]\setminus\{x\}$, so $M=N-1$. Split $\cS=\mathrm{In}\cup\mathrm{Out}$ with $\mathrm{In}=\{S\ni x\}$, identified with $G^{(k-1)}$ by $S=T\cup\{x\}$, and $\mathrm{Out}=\{S\not\ni x\}=G^{(k)}$. Let $U=U_{k-1}$ on $G$ (an $\mathrm{Out}\times\mathrm{In}$ matrix), $P=UU^T$ and $Q=U^TU$.
+
+\begin{lemma}[block form]\label{lem:j-block}
+In the order $(\mathrm{In},\mathrm{Out})$,
+\[ J=\begin{pmatrix}Q-(N-k)I & U^T\\ U & P-kI\end{pmatrix}\qquad(\text{\lean{block\_in\_in}}, \dots, \text{\lean{block\_out\_out}}). \]
+\end{lemma}
+
+\begin{proof}
+$T\cup\{x\}$, $T'\cup\{x\}$ meet in $k-1$ points iff $|T\cap T'|=k-2$, so the $\mathrm{In}$ block is the Johnson matrix of $G^{(k-1)}$, by Lemma~\ref{lem:j-count} $L_{k-1}-(k-1)I=R_{k-1}-(M-2(k-1))I-(k-1)I=Q-(N-k)I$ (for $k=1$ it is the $1\times1$ zero matrix and $Q=(N-1)$). The $\mathrm{Out}$ block is the Johnson matrix of $G^{(k)}$, $L_k-kI=P-kI$, and $T\cup\{x\}$ meets $S\in\mathrm{Out}$ in $k-1$ points iff $T\subset S$.
+\end{proof}
+
+\begin{lemma}[polynomials of the block matrix]\label{lem:j-blockpoly}
+Let $U$ be any real matrix and $a,b\in\R$. Put
+\[ A=\begin{pmatrix}U^TU-aI&U^T\\U&UU^T-bI\end{pmatrix},\qquad \sigma=\begin{pmatrix}X-a&1\\X&X-b\end{pmatrix}, \] a $2\times2$ matrix over $\R[X]$. For a polynomial $p$ write $p(\sigma)=(\pi_{rs})_{r,s\in\{0,1\}}$. Then $X$ divides $\pi_{10}$, and
+\[ p(A)=\begin{pmatrix}\pi_{00}(U^TU)&U^T\pi_{01}(UU^T)\\ U\,(\pi_{10}/X)(U^TU)&\pi_{11}(UU^T)\end{pmatrix}\qquad(\text{\lean{block\_poly}}). \]
+In particular the $(\mathrm{In},\mathrm{Out})$ block of $p(A)$ is $U^T\pi_{01}(UU^T)$.
+\end{lemma}
+
+\begin{proof}
+The set $\mathcal A$ of $2\times2$ matrices over $\R[X]$ of the form $\begin{pmatrix}f&g\\Xh&l\end{pmatrix}$ contains $I$ and $\sigma$ and is closed under sums and products, since
+\[ \begin{pmatrix}f&g\\Xh&l\end{pmatrix}\begin{pmatrix}f'&g'\\Xh'&l'\end{pmatrix}=\begin{pmatrix}ff'+Xgh'&fg'+gl'\\X(hf'+lh')&Xhg'+ll'\end{pmatrix}. \]
+As $h$ is determined by $Xh$, $\Phi\begin{pmatrix}f&g\\Xh&l\end{pmatrix}=\begin{pmatrix}f(Q)&U^Tg(P)\\Uh(Q)&l(P)\end{pmatrix}$ ($P=UU^T$, $Q=U^TU$) is a well defined linear map with $\Phi(I)=I$, $\Phi(\sigma)=A$. It is multiplicative: the blocks of a product of images are
+$f(Q)f'(Q)+U^Tg(P)Uh'(Q)$, $f(Q)U^Tg'(P)+U^Tg(P)l'(P)$, $Uh(Q)f'(Q)+l(P)Uh'(Q)$ and $Uh(Q)U^Tg'(P)+l(P)l'(P)$, and by Lemma~\ref{lem:j-inter}, $U^Tg(P)U=g(Q)Q$, $f(Q)U^T=U^Tf(P)$, $l(P)U=Ul(Q)$ and $Uh(Q)U^T=h(P)P$, so they are $(ff'+Xgh')(Q)$, $U^T(fg'+gl')(P)$, $U(hf'+lh')(Q)$ and $(Xhg'+ll')(P)$. Hence $\Phi(\sigma^n)=A^n$, and $\Phi(p(\sigma))=p(A)$ by linearity.
+\end{proof}
+
+\begin{lemma}[the $2\times2$ symbol]\label{lem:j-sym}
+In the notation of Lemma~\ref{lem:j-blockpoly}, let $c\in\R$ and suppose the real matrix $\sigma(c)=\begin{pmatrix}c-a&1\\c&c-b\end{pmatrix}$ has two distinct eigenvalues $\mu_1\ne\mu_2$. Then $\pi_{01}(c)=\dfrac{p(\mu_1)-p(\mu_2)}{\mu_1-\mu_2}$ (\lean{cross\_entry}).
+\end{lemma}
+
+\begin{proof}
+Evaluation at $c$ is a ring homomorphism, so $\pi_{01}(c)=p(\sigma(c))_{01}$. Write $p=s\chi+\alpha+\gamma t$ with $\chi(t)=(t-\mu_1)(t-\mu_2)$, which kills $\sigma(c)$ by Cayley--Hamilton; evaluation at $\mu_1,\mu_2$ gives $\gamma=(p(\mu_1)-p(\mu_2))/(\mu_1-\mu_2)$, and $p(\sigma(c))=\alpha I+\gamma\sigma(c)$ has $(0,1)$ entry $\gamma$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:johnson}]
+(A) Apply Lemmas~\ref{lem:j-block} and~\ref{lem:j-blockpoly} with $a=N-k$ and $b=k$, and let $\beta=\pi_{01}\in\R[X]$. The $(\mathrm{In},\mathrm{Out})$ block of $p(J)$ is $U^T\beta(P)$.
+
+\emph{Step 1: values of $\beta$.} Fix $i\in\{0,\dots,k-1\}$. The trace of $\sigma(c_i)$ is $2c_i-N$ and its determinant is $(c_i-N+k)(c_i-k)-c_i=c_i^2-(N+1)c_i+k(N-k)$. Also $\lambda_i=c_i-i$ and $\lambda_{i+1}=c_i-(N-2i-1)-(i+1)=c_i-N+i$, so
+\[ \lambda_i+\lambda_{i+1}=2c_i-N,\qquad \lambda_i\lambda_{i+1}=c_i^2-Nc_i+i(N-i), \]
+and $i(N-i)=k(N-k)-c_i$ because $k(N-k)-i(N-i)=(k-i)(N-k-i)$. So $\sigma(c_i)$ has the eigenvalues $\lambda_i\ne\lambda_{i+1}$, and Lemma~\ref{lem:j-sym} gives
+\[ \beta(c_i)=\frac{w_i-w_{i+1}}{\lambda_i-\lambda_{i+1}}=\frac{\delta_i}{N-2i}=\frac1{2\sqrt{c_i}},\qquad\text{that is}\qquad 4c_i\beta(c_i)^2=1. \]
+
+\emph{Step 2: an annihilating polynomial of $Q$.} Lemma~\ref{lem:j-annih} on $G$ with $r=k-1$ and $M=N-1$ gives $\prod_{j=0}^{k-1}(Q-e_{k,j}I)=0$, and $e_{k,j}=(k-j)(N-1-k-j+1)=c_j$.
+
+\emph{Step 3: a coisometry.} The polynomial $f(t)=4t\beta(t)^2-1$ vanishes at the $k$ distinct numbers $c_0,\dots,c_{k-1}$, so it is a multiple of $\prod_j(t-c_j)$, and $f(Q)=0$ by Step 2. Let $W=2U^T\beta(P)$, an $\mathrm{In}\times\mathrm{Out}$ matrix. As $\beta(P)$ is symmetric, Lemma~\ref{lem:j-inter} gives
+\[ WW^T=4U^T\beta(P)^2U=4\beta(Q)^2U^TU=4Q\beta(Q)^2=I \qquad(\text{\lean{coisometry}}). \]
+
+\emph{Step 4: the form of $Y-D_xYD_x$.} $Z=Y-D_xYD_x$ has $Z_{SS'}=(1-d_Sd_{S'})Y_{SS'}$ with $d_S=(D_x)_{SS}$, which is $0$ on the same side of the split and $2p(J)_{SS'}$ across it ($S\ne S'$). As $p(J)$ is symmetric,
+\[ Z=\begin{pmatrix}0&W\\W^T&0\end{pmatrix}\qquad\text{in the order }(\mathrm{In},\mathrm{Out}). \]
+This step does not use the diagonal of $p(J)$.
+
+\emph{Step 5: $Z\le I$.} By Step 3, $(W^TW)^2=W^T(WW^T)W=W^TW$, so $W^TW$ is an orthogonal projection and $\norm{Wv}\le\norm v$ for $v\in\R^{\mathrm{Out}}$. For $u\in\R^{\mathrm{In}}$ and $v\in\R^{\mathrm{Out}}$,
+\[ (u,v)^TZ(u,v)=2u^TWv\le2\norm u\norm{Wv}\le2\norm u\norm v\le\norm u^2+\norm v^2 \qquad(\text{\lean{cross\_le}}). \]
+It is attained: $\mathrm{In}$ is nonempty, and for $0\ne u\in\R^{\mathrm{In}}$, $Z(u,W^Tu)=(WW^Tu,W^Tu)=(u,W^Tu)$, so $1$ is an eigenvalue of $Z$.
+
+(B) $\sum_{S,S'}Y_{SS'}=\sum_{S,S'}p(J)_{SS'}-\mathrm{tr}\,p(J)$. Each $k$-set has $k(N-k)$ neighbours, so $J\mathbf 1=\lambda_0\mathbf 1$ and $\sum_{S,S'}p(J)_{SS'}=Bw_0$. By Lemmas~\ref{lem:j-count} and~\ref{lem:j-trace} on $[N]$ ($M=N$) with $r=k$, $p(J)=q(L_k)$ with $q(t)=p(t-k)$, and
+\[ \mathrm{tr}\,p(J)=\sum_{i=0}^km_i\,p(e_{k,i}-k)=\sum_{i=0}^km_iw_i, \]
+because $e_{k,i}-k=(k-i)(N-k-i+1)-k=(k-i)(N-k-i)-i=\lambda_i$. Exchanging the order of summation and using $\sum_{i=0}^lm_i=\binom Nl$,
+\[ \sum_{i=0}^km_iw_i=\sum_{i=0}^{k}m_i\sum_{l=i}^{k-1}\delta_l=\sum_{l=0}^{k-1}\delta_l\sum_{i=0}^lm_i=\sum_{l=0}^{k-1}\delta_l\binom Nl. \]
+Therefore $\sum_{S,S'}Y_{SS'}=B\sum_l\delta_l-\sum_l\delta_l\binom Nl=B\,F_k(N)$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:j-HY}]
+The $u_S$ span a space of dimension $d\le B$, so we may take $u_S\in\C^d$. Then $\mathrm{Re}\ip{u_S}{u_{S'}}=\sum_{j=1}^d\bigl(\mathrm{Re}\,u_{S,j}\,\mathrm{Re}\,u_{S',j}+\mathrm{Im}\,u_{S,j}\,\mathrm{Im}\,u_{S',j}\bigr)$. Apply $Z\le I$ to the $2d$ real vectors $(\mathrm{Re}\,u_{S,j})_S$ and $(\mathrm{Im}\,u_{S,j})_S$ and add.
+\end{proof}
+
+The proof needs neither the spectrum of $J$ nor the constant diagonal of $p(J)$; both follow from the same lemmas, as does a decomposition of $\R^{\cS}$ into $J$-invariant planes and part of the $-k$ eigenspace.
+
+\begin{remark}[spectrum of $J$]\label{rem:j-spec}
+$J$ has eigenvalues $\lambda_0,\dots,\lambda_k$ with multiplicities $\binom Nj-\binom N{j-1}$. By Lemma~\ref{lem:j-annih} on $[N]$ with $r=k$, $\prod_j(J-\lambda_jI)=0$. For the Lagrange polynomial $\ell_j$ with $\ell_j(\lambda_i)=[i=j]$, $\ell_j(J)$ projects onto the $\lambda_j$-eigenspace, and by the trace computation in (B) its trace is $m_j=\binom Nj-\binom N{j-1}$, which is positive for $j\le k\le N/2$.
+\end{remark}
+
+\begin{remark}[constant diagonal]\label{rem:j-diag}
+A permutation $\tau$ of $[N]$ preserves intersection sizes, so $\Pi_\tau p(J)\Pi_\tau^T=p(J)$ and $p(J)_{SS}=p(J)_{\tau S,\tau S}$; by transitivity on $k$-sets the diagonal of $p(J)$ is constant, equal to $\mathrm{tr}\,p(J)/B$, and the matrix $Y$ of Section~\ref{sec:findall} equals $p(J)-\frac{\mathrm{tr}\,p(J)}{B}I$.
+\end{remark}
+
+\begin{remark}[the plane picture]\label{rem:j-planes}
+There are $J$-invariant planes on which $J$ has eigenvalues $\lambda_i,\lambda_{i+1}$ and its $\lambda_i$-eigenvector makes an angle $\theta_i\in[\pi/4,\pi/2)$ with $\sin2\theta_i=1/\delta_i$ with the $\mathrm{In}$ axis. Here $\delta_i\ge1$ by AM-GM, $4(k-i)(N-k-i)\le(N-2i)^2$, with equality exactly when $N=2k$, and $\theta_i\ge\pi/4$ because the $\mathrm{In}$ diagonal entry $c_i-N+k$ is at most the $\mathrm{Out}$ entry $c_i-k$. This gives a second proof of (A). By Step 2 the eigenvalues of $Q$ lie in $\{c_0,\dots,c_{k-1}\}$, all positive. For an orthonormal eigenbasis $(s)$ of $Q$, $Qs=c_is$, put $\hat a=(s,0)$ and $\hat b=(0,Us/\sqrt{c_i})$, unit vectors as $\norm{Us}^2=c_i$. By Lemma~\ref{lem:j-block} and $PU=UQ$,
+\[ J\hat a=(c_i-N+k)\hat a+\sqrt{c_i}\,\hat b,\qquad J\hat b=\sqrt{c_i}\,\hat a+(c_i-k)\hat b, \]
+so the plane of $\hat a,\hat b$ is $J$-invariant, and $J$ acts there by $\begin{pmatrix}c_i-N+k&\sqrt{c_i}\\\sqrt{c_i}&c_i-k\end{pmatrix}$, with the trace and determinant of $\sigma(c_i)$, hence eigenvalues $\lambda_i>\lambda_{i+1}$ (Step 1). If $(\cos\theta_i,\sin\theta_i)$ is a $\lambda_i$-eigenvector, the off-diagonal entry is $(\lambda_i-\lambda_{i+1})\sin\theta_i\cos\theta_i$, so $\sin2\theta_i=2\sqrt{c_i}/(N-2i)=1/\delta_i$, and $p(J)$ has off-diagonal entry $(w_i-w_{i+1})\frac12\sin2\theta_i=\frac12$ on the plane. Distinct $s,s'$ give orthogonal planes ($\ip{Us}{Us'}=s^TQs'=0$). On $\{(0,t):U^Tt=0\}$, orthogonal to every plane, $J=-k=\lambda_k$ as $Pt=0$. As $Q$ is invertible, $U$ is injective, and $2|\mathrm{In}|+(|\mathrm{Out}|-|\mathrm{In}|)=B$, so these pieces decompose $\R^{\cS}$. On each plane $Z$ acts as $\begin{pmatrix}0&1\\1&0\end{pmatrix}$ and on the remaining space as $0$. Hence $Z$ has eigenvalues $\pm1$, each with multiplicity $|\mathrm{In}|=\binom{N-1}{k-1}$, and $0$ with multiplicity $\binom{N-1}k-\binom{N-1}{k-1}$. This version indexes the planes by an orthonormal eigenbasis of $Q$ and needs neither harmonic functions nor a dimension formula for them.
+\end{remark}
+
+\begin{remark}[scope]\label{app:D-j-scope}
+For $k>N/2$, complementation $S\mapsto[N]\setminus S$ carries $J_{N,k}$ to $J_{N,N-k}$ and $D_x$ to $-D_x$, which leaves $Y-D_xYD_x$ unchanged, so (A) holds for $N/2<k<N$ with the potential of $N-k$, and (B) then reads $F_{N-k}(N)$ in place of $F_k(N)$. A statement in terms of $F_k(N)$ for $k>N/2$ would not follow. At $k=N$ there is one $k$-set, $D_x=-I$ and $Y-D_xYD_x=0$ for every $Y$, so the inequality of (A) holds trivially but the largest eigenvalue is $0$, not $1$; the proof of Theorem~\ref{thm:fa} treats $k=N$ separately.
+\end{remark}
+
+\paragraph{Numerical check (not part of the proof).} A script of ours builds $Y$ for $(N,k)\in\{(4,2),(5,2),(6,2),\allowbreak(6,3),(7,3),(8,4)\}$. For every $x$ the largest eigenvalue of $Y-D_xYD_x$ equals $1$ to $10^{-12}$, and the entry sum agrees with $BF_k(N)$ to a relative error below $10^{-12}$ (it is $7$ at $(4,2)$ and $187$ at $(8,4)$). It also tests Lemmas~\ref{lem:j-count}--\ref{lem:j-sym}, Steps 1 to 5, Remarks~\ref{rem:j-spec} and~\ref{rem:j-diag} and the multiplicities of Remark~\ref{rem:j-planes} (deviations below $10^{-12}$). An independent reader of an earlier draft, with a separate script, reproduced these values and checked all $36$ cases $2\le N\le12$, $1\le k\le N/2$ (including $k=1$); for every $x$ the largest eigenvalue is $1$ to within $10^{-13}$.
+
+\subsection{Proof of Theorem~\ref{thm:fa}}\label{app:D-fa}
+
+Assume $2k\le N$ until the last paragraph of the proof of (a) and (b). For a matrix $A$ on $\cS$, set $\Gamma_A(v)=\sum_{S,S'} A_{SS'}\,\mathrm{Re}\ip{v_S}{v_{S'}}$. Corollary~\ref{cor:j-HY} says that for every $x$ and every family $u_S$ in a complex Hilbert space
+\[
+ \sum_{S,S'}(Y-D_xYD_x)_{SS'}\,\mathrm{Re}\ip{u_S}{u_{S'}}
+ \le\sum_S\norm{u_S}^2 .
+\]
+
+\begin{lemma}[one parallel round]\label{lem:fa-drop}
+Assume $2k\le N$. For every family $v_S\in H_m$,
+\[
+ \Gamma_Y(v)-\Gamma_Y((O_S^{(m)}v_S)_S)\le m\sum_S\norm{v_S}^2.
+\]
+\end{lemma}
+\begin{proof}
+In one slot let $P_x$ project onto $\ket{x}\otimes\ket{-}$, $\ket{-}=(\ket0-\ket1)/\sqrt2$ (identity on the other factors); these are mutually orthogonal, and the one-slot oracle is $U_S=P_*+\sum_xd_x(S)P_x$ with $P_*=I-\sum_xP_x$, as the bit flip is $+1$ on $\ket+$. Orthogonality cancels the $P_*$ part and cross terms, so
+\[
+ \Gamma_Y(v)-\Gamma_Y((U_Sv_S)_S)
+ =\sum_x\sum_{S,S'}(Y-D_xYD_x)_{SS'}\,\mathrm{Re}\ip{P_xv_S}{P_xv_{S'}}
+ \le\sum_x\sum_S\norm{P_xv_S}^2\le\sum_S\norm{v_S}^2.
+\]
+The first inequality is the displayed corollary with $u_S=P_xv_S$; the second holds because $\sum_x P_x$ is an orthogonal projection. Applying this to the $m$ unitary slot factors of $O_S^{(m)}$ in turn, the inequalities telescope. The bound uses the tensor product of the marking oracles; hypothesis (H1) alone supplies no such slot decomposition in Definition~\ref{def:g-alg}.
+\end{proof}
+
+\begin{lemma}[initial potential]\label{lem:fa-start}
+Assume $2k\le N$. For the common unit vector at the root, $\Gamma_Y((\psi_0)_S)=BF_k(N)$.
+\end{lemma}
+\begin{proof}
+The inner products at the root are all one, so $\Gamma_Y((\psi_0)_S)=\sum_{S,S'}Y_{SS'}=BF_k(N)$ by Theorem~\ref{thm:johnson}(B).
+\end{proof}
+
+\begin{lemma}[terminal potential]\label{lem:fa-end}
+Let $b$ range over countably many branches. For each $S$, assume
+$\sum_b\norm{v_{S,b}}^2\le1$. Give each branch a set of correct indices
+$E_b\subseteq\cS$ of size at most one. Write
+$s_S=\sum_{b:S\in E_b}\norm{v_{S,b}}^2$ and $F=\sum_S(1-s_S)$.
+For any real matrix $Y$ with $Y_{SS}\le0$ and $|Y_{SS'}|\le Y_{\max}$,
+\[
+ \sum_b\Gamma_Y(v_{\cdot,b})\le Y_{\max} B(2\sqrt F+F).
+\]
+\end{lemma}
+\begin{proof}
+Write $w_{S,b}=\norm{v_{S,b}}$. The sum converges absolutely, as $|\Gamma_Y|\le Y_{\max}(\sum_S w_{S,b})^2\le Y_{\max}B\sum_S w_{S,b}^2$ and $\sum_{S,b}w_{S,b}^2\le B$. With $g_b=\sum_{S\in E_b}w_{S,b}$ and $h_b=\sum_{S\notin E_b}w_{S,b}$, the pair inside $E_b$ is a nonpositive diagonal term, the two ordered cross sums are each at most $Y_{\max}g_bh_b$, and the rest is at most $Y_{\max}h_b^2$. As $|E_b|\le1$, $\sum_bg_b^2=\sum_S s_S\le B$, and
+\[
+ h_b^2\le |\cS\setminus E_b|\sum_{S\notin E_b}w_{S,b}^2
+ \le B\sum_{S\notin E_b}w_{S,b}^2,\qquad
+ \sum_bh_b^2\le B\sum_S\left(\sum_bw_{S,b}^2-s_S\right)\le BF.
+\]
+Cauchy--Schwarz over branches (via partial sums) gives $2\sum_b g_bh_b\le2\sqrt B\sqrt{BF}=2B\sqrt F$; add $BF$ and multiply by $Y_{\max}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fa}(a) and (b)]
+Let $F_M$ be the frontier of Section~\ref{sec:standard} (every node at depth $M$ and every halt node of smaller depth), $P(v)=\sum_S p_S(v)$, $Q_M$ the set of query nodes of depth less than $M$, and $\psi(v)=(\psi_S(v))_S$. At an operation node $h\mapsto (A_{v,j}h)_j$ is an isometry, so $\sum_j\Gamma_Y(\psi(vj))=\Gamma_Y(\psi(v))$ (absolutely convergent); at a query node $v$ with child $u$, $\Gamma_Y(\psi(v))\le\Gamma_Y(\psi(u))+mP(v)$ by Lemma~\ref{lem:fa-drop}. Expanding frontiers from Lemma~\ref{lem:fa-start},
+\[
+ BF_k(N)\le
+ \sum_{v\in F_M}\Gamma_Y(\psi(v))+m\sum_{v\in Q_M}P(v).
+\]
+The regroupings are legitimate: with $Y_{\max}=\max_{S,S'}|Y_{SS'}|$, the absolute potential sum on a frontier is at most $Y_{\max}B\sum_S\sum_{v\in F_M}p_S(v)=Y_{\max}B^2$ by the estimate in Lemma~\ref{lem:fa-end} and Lemma~\ref{lem:g-tree}(i), and each layer of query nodes has total $P$ at most $B$.
+
+On the frontier take $E_v=\{S:D(\mathrm{out}(v))=S\}$ at a halt and $\varnothing$ otherwise. The success probabilities $s_S^{(M)}=\sum_{v\in F_M:S\in E_v}p_S(v)$ through depth $M$ increase to one by zero error, so $F\to0$ in Lemma~\ref{lem:fa-end}, and $\sum_{v\in Q_M}P(v)\le BT_{\mathrm{avg}}$. Letting $M\to\infty$ and dividing by $B$ gives (b), and $m=1$ gives (a); infinite $T_{\mathrm{avg}}$ is trivial.
+
+For $N/2<k<N$ use the matrix for $h=N-k$ relabelled by complementation (Remark~\ref{app:D-j-scope}): entry sum and zero diagonal are preserved, the signs $-d_x$ cancel in $D_xYD_x$, and each output is still correct for at most one $k$-set. This gives $F_{N-k}(N)$ in (b). At $k=N$ the bound is $0\le mT_{\mathrm{avg}}$.
+\end{proof}
+
+\begin{lemma}[averaging after a reveal]\label{lem:d-average}
+For $1\le k\le N$ and any real costs $q_S$ on the $k$-sets there is a
+$(k-1)$-set $K$ such that
+\[
+ \frac1{N-k+1}\sum_{x\notin K}q_{K\cup\{x\}}
+ \le\frac1{\binom Nk}\sum_{S\in\cS}q_S .
+\]
+\end{lemma}
+\begin{proof}
+$(K,x)\mapsto(K\cup\{x\},x)$ is a bijection onto pairs $(S,x)$ with $x\in S$, so $\sum_{|K|=k-1}\sum_{x\notin K}q_{K\cup\{x\}}=k\sum_S q_S$, and there are $\binom N{k-1}(N-k+1)=k\binom Nk$ pairs. So the mean over $K$ of the left side is the right side, and some $K$ is at most the mean.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fa}(c)]
+Assume $T_{\mathrm{avg}}<\infty$, choose $K$ by Lemma~\ref{lem:d-average} with $q_S=T_S$, and restrict to $S=K\cup\{x\}$, $x\in I=[N]\setminus K$, $|I|=N-k+1$. As $x\notin K$, $O_{K\cup\{x\}}^{(m)}=O_K^{(m)}O_{\{x\}}^{(m)}$, so replacing each query by a query to $G_x=O_{\{x\}}^{(m)}$ followed by the unitary $O_K^{(m)}$ (one charged query) preserves every query and halt probability on run $K\cup\{x\}$. With $D(z)=K\cup\{x\}$ the result is zero-error, and an output is correct for at most one $x$.
+
+Lemma~\ref{lem:par}(b) for singletons gives $\sum_{x\in[N]}\norm{G_xu-u}^2\le4m\norm u^2$, so (H1) holds on $I$ with $L=m$; $s^2=|I|/m\ge4$ and $1/|I|\le1/s^2$, as Theorem~\ref{thm:G} requires with $\kappa_e=1$. That theorem and the choice of $K$ give
+\[
+ \gam s-4/s\le |I|^{-1}\sum_{x\in I}T_{K\cup\{x\}}\le T_{\mathrm{avg}}.
+\]
+Infinite $T_{\mathrm{avg}}$ is trivial.
+\end{proof}
+
+\begin{lemma}[estimate of the finite sum]\label{lem:fa-harmonic}
+If $1\le k$ and $4k\le N$, then
+$(1/2-2k/N)H(k)\sqrt N\le F_k(N)$.
+\end{lemma}
+\begin{proof}
+Fix $0\le i<k$. From $0<N-2k\le N-k-i\le N-2i$, $\sqrt{N-2k}\sqrt{N-k-i}\le N-k-i\le N-2i$, so $\delta_i\ge\sqrt{N-2k}/(2\sqrt{k-i})$. For $0\le j<k$, $\binom N{j+1}/\binom Nj=(N-j)/(j+1)\ge1$, so
+\[
+ \frac{\binom Ni}{\binom Nk}\le
+ \frac{\binom N{k-1}}{\binom Nk}=\frac{k}{N-k+1}\le1.
+\]
+Put $a=k/N\le1/4$; then $k/(N-k+1)\le2a$ and $\sqrt{1-2a}\ge1-2a\ge0$, so the term with index $i$ satisfies
+\[
+ \begin{aligned}
+ \delta_i\left(1-\frac{\binom Ni}{\binom Nk}\right)
+ &\ge\frac{\sqrt N}{2\sqrt{k-i}}\sqrt{1-2a}
+             \left(1-\frac{k}{N-k+1}\right)\\
+ &\ge\frac{\sqrt N}{2\sqrt{k-i}}(1-2a)^2
+ \ge\frac{\sqrt N}{2\sqrt{k-i}}(1-4a),
+ \end{aligned}
+\]
+the last difference being $4a^2$. Summing over $i$ with $r=k-i$ gives the claim, including $N=4k$.
+\end{proof}
+
+The final assertion of Theorem~\ref{thm:fa} is Lemma~\ref{lem:fa-harmonic}.
+
+\subsection{Proof of Theorem~\ref{thm:fa-lb}}\label{app:D-falb}
+
+\paragraph{Notation.} By Remark~\ref{rem:j-spec}, $J$ on $\cS$ has eigenvalues $\lambda_0=2(N-2)$, $\lambda_1=N-4$, $\lambda_2=-2$ of multiplicities $1$, $N-1$, $B-N$. Let $P_0,P_1,P_2$ be the orthogonal projections onto the eigenspaces. Each $P_i$ is a polynomial in $J$, so by the argument of Remark~\ref{rem:j-diag} its diagonal is constant, equal to its trace divided by $B$: the diagonals are $1/B$, $(N-1)/B$ and $(B-N)/B$. Put
+\[ r=\frac{B-N}B=\frac{N-3}{N-1},\qquad Y(z)=z_0P_0+z_1P_1+z_2P_2\quad(z\in\R^3). \]
+For a node $v$ put $\hat\Psi(v)=B^{-1/2}\sum_Se_S\otimes\psi_S(v)\in\C^B\otimes H$ and $\bar m(v)=\norm{\hat\Psi(v)}^2=B^{-1}\sum_Sp_S(v)$. A real symmetric matrix $Z$ on $\cS$ also stands for $Z\otimes I_H$; then $\ip{\hat\Psi(v)}{Z\hat\Psi(v)}=B^{-1}\Gamma_Z(\psi(v))$. Let $\mathcal O=\sum_Se_Se_S^T\otimes O_S$, so that $\hat\Psi(u)=\mathcal O\hat\Psi(v)$ when $u$ is the child of a query node $v$. Let $q(v)$ be the number of query nodes among the proper ancestors of $v$. For $t\ge0$ let $A_t$ be the set of query nodes $v$ with $q(v)=t$, $\mathcal H_t$ the set of halt nodes $v$ with $q(v)\le t$, $K_t=A_t\cup\mathcal H_t$, and $\bar m(t)=\sum_{v\in A_t}\bar m(v)$.
+
+\begin{lemma}[query cuts]\label{lem:lb-cut}
+Assume the algorithm is zero-error. For every $t\ge0$ and $S,S'\in\cS$:
+\begin{enumerate}
+\item[(i)] $\sum_{v\in K_t}p_S(v)=1$. Hence $\sum_{v\in K_t}\bar m(v)=1$, $\bar m(t)\le1$, and $T_{\mathrm{avg}}=\sum_{t\ge0}\bar m(t)$.
+\item[(ii)] For $w\in A_t$ with child $u_w$ let $D(u_w)$ be the set of nodes of $K_{t+1}$ in the subtree of $u_w$. Then $K_{t+1}$ is the disjoint union of $\mathcal H_t$ and the sets $D(u_w)$, $w\in A_t$, and $\sum_{d\in D(u_w)}\ip{\psi_S(d)}{\psi_{S'}(d)}=\ip{\psi_S(u_w)}{\psi_{S'}(u_w)}$.
+\item[(iii)] For $v\in K_0$ the vector $\psi_S(v)$ does not depend on $S$.
+\item[(iv)] For a halt node $v$, $\psi_S(v)=0$ for all $S$ except at most one, $S_v$ say.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+$K_t$ is an antichain: halt nodes are leaves, and proper descendants of $A_t$ have $q\ge t+1$. Let $\mathcal A$ be an antichain below a node $u$, run the tree below $u$ from any $h\in H$, and let $h(a)$ be the vector at $a$. For finite subsets of $\mathcal A$ and $M$ large, the frontiers $F_{M-d(a)+d(u)}(a)$ are disjoint subsets of $F_M(u)$; Lemma~\ref{lem:g-tree}(i), whose proof uses only $\sum_j\norm{A_{v,j}h}^2=\norm h^2$ and unitarity of $G_S$ and so holds for any starting vector, and a supremum give $\sum_{a\in\mathcal A}\norm{h(a)}^2\le\norm h^2$ (the antichain bound).
+
+(i) By zero error and Lemma~\ref{lem:g-tree}(ii) the halt nodes carry total $p_S=1$. A halt node outside $\mathcal H_t$ has exactly one query node of $A_t$ on its path, so Lemma~\ref{lem:g-tree}(ii) at the nodes of $A_t$ gives $1\le\sum_{\mathcal H_t}p_S+\sum_{A_t}p_S$; the antichain bound at the root gives $\le$. Averaging over $S$ gives the rest, as every query node lies in exactly one $A_t$.
+
+(ii) A node $d\in K_{t+1}\setminus\mathcal H_t$ has $q(d)=t+1$, so it lies below $u_w$ for the last query node $w\in A_t$ on its path; nodes of $D(u_w)$ have $q\ge t+1$. This gives the disjoint union. Between $u_w$ and $d\in D(u_w)$ there are only operation nodes, so $\psi_S(d)=A_d\psi_S(u_w)$ with $A_d$ independent of $S$, and $V:h\mapsto(A_dh)_{d\in D(u_w)}$ is a contraction by the antichain bound. By (i) at $t$ and $t+1$,
+\[ \sum_{\mathcal H_t}p_S+\sum_{w\in A_t}\sum_{d\in D(u_w)}p_S(d)=1=\sum_{\mathcal H_t}p_S+\sum_{w\in A_t}p_S(u_w), \]
+where $p_S(u_w)=p_S(w)$. Termwise the left is at most the right, so $\norm{V\psi_S(u_w)}=\norm{\psi_S(u_w)}$; as $I-V^*V\ge0$, $(I-V^*V)\psi_S(u_w)=0$ for every $S$, which gives the inner products.
+
+(iii) The path to $v\in K_0$ contains no query node. (iv) is Lemma~\ref{lem:g-tree}(iii), since an output is correct for at most one pair.
+\end{proof}
+
+\begin{lemma}[the blocks of one query]\label{lem:lb-block}
+Fix $x\in[N]$ and $z,z'\in\R^3$. Put
+\[ \chi_0=\frac{N-4}N,\quad \eta_0=\frac{\sqrt{8(N-2)}}N,\quad \chi_1=\frac{N-4}{N-2},\quad \eta_1=\frac{2\sqrt{N-3}}{N-2}, \]
+and for $i\in\{0,1\}$, with $e_i=(z_i-z_{i+1})/2$ and $f_i=(z'_i-z'_{i+1})/2$,
+\begin{equation}\label{eq:lb-lam}
+\Lambda_i(z,z')=\frac{z_i+z_{i+1}-z'_i-z'_{i+1}}2+\sqrt{(e_i-f_i)^2\chi_i^2+(e_i+f_i)^2\eta_i^2}.
+\end{equation}
+\begin{enumerate}
+\item[(a)] The largest eigenvalue of $Y(z)-D_xY(z')D_x$ is $\max(\Lambda_0,\Lambda_1,z_2-z'_2)$ for $N\ge5$ and $\max(\Lambda_0,\Lambda_1)$ for $N=4$.
+\item[(b)] $D_x$ maps the range of $P_0$ into the range of $P_0+P_1$, $\norm{(I-P_0)D_xP_0}=\eta_0$, and $\norm{P_2D_xP_1}=\eta_1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Apply Remark~\ref{rem:j-planes} with $k=2$ and the split $\mathrm{In}=\{S:x\in S\}$, where $D_x=-I$, and $\mathrm{Out}=\{S:x\notin S\}$, where $D_x=I$. There $Q$ has the eigenvalue $2(N-2)$ once and $N-3$ with multiplicity $N-2$ (its eigenvalues are $(2-i)(N-2-i)$, $i=0,1$; the all-ones vectors on $\mathrm{In}$ and $\mathrm{Out}$ span the plane with eigenvalue $\lambda_0$, and the other $N-2$ dimensions of $\R^{\mathrm{In}}$, $|\mathrm{In}|=N-1$, give planes of type $1$). So $\R^{\cS}$ is the orthogonal sum of one plane of type $0$, with eigenvalues $\lambda_0,\lambda_1$, of $N-2$ planes of type $1$, with eigenvalues $\lambda_1,\lambda_2$, and of a remaining space of dimension $(N-1)(N-4)/2$ (zero exactly when $N=4$) on which $J=\lambda_2$ and $D_x=I$. Each piece is invariant under $Y(z)$, $Y(z')$ and $D_x$, which is diagonal in each basis $(\hat a,\hat b)$.
+
+On a plane of type $i$ let $\epsilon_i=\cos\theta_i\,\hat a+\sin\theta_i\,\hat b$ and $\epsilon_{i+1}=-\sin\theta_i\,\hat a+\cos\theta_i\,\hat b$ be unit eigenvectors of $J$ for $\lambda_i,\lambda_{i+1}$. Since $D_x=\mathrm{diag}(-1,1)$ in the basis $(\hat a,\hat b)$, in the basis $(\epsilon_i,\epsilon_{i+1})$
+\[ D_x=\begin{pmatrix}\chi&\eta\\\eta&-\chi\end{pmatrix},\qquad \chi=-\cos2\theta_i\ge0,\quad \eta=\sin2\theta_i=1/\delta_i, \]
+by Remark~\ref{rem:j-planes} ($\theta_i\in[\pi/4,\pi/2)$). With $\delta_0=N/(2\sqrt{2(N-2)})$ and $\delta_1=(N-2)/(2\sqrt{N-3})$, $\eta=\eta_i$ and $\chi=\sqrt{1-\eta_i^2}=\chi_i$. On this plane $Y(z)=\mathrm{diag}(z_i,z_{i+1})=\bar zI+e_i\sigma_z$ and $Y(z')=\bar z'I+f_i\sigma_z$, with $\bar z,\bar z'$ the means, $\sigma_z=\mathrm{diag}(1,-1)$ and $\sigma_x$ the swap. As $D_x\sigma_zD_x=(\chi^2-\eta^2)\sigma_z+2\chi\eta\sigma_x$,
+\[ Y(z)-D_xY(z')D_x=(\bar z-\bar z')I+\bigl(e_i-f_i(\chi^2-\eta^2)\bigr)\sigma_z-2f_i\chi\eta\,\sigma_x. \]
+Its largest eigenvalue is $\bar z-\bar z'+\sqrt{(e_i-f_i(\chi^2-\eta^2))^2+4f_i^2\chi^2\eta^2}$, and since $\chi^2+\eta^2=1$ the radicand is $e_i^2+f_i^2-2e_if_i(\chi^2-\eta^2)=(e_i-f_i)^2\chi^2+(e_i+f_i)^2\eta^2$, which is \eqref{eq:lb-lam}. On the remaining space the operator is $(z_2-z'_2)I$. This proves (a).
+
+(b) $P_0$ has range $\C\epsilon_0$ (type $0$), and $D_x\epsilon_0=\chi_0\epsilon_0+\eta_0\epsilon_1$ with $P_1\epsilon_1=\epsilon_1$. The range of $P_1$ is spanned by $\epsilon_1$ of type $0$, kept in its plane by $D_x$, and the $\epsilon_1$ of type $1$, mapped to $\chi_1\epsilon_1+\eta_1\epsilon_2$ with $P_2\epsilon_2=\epsilon_2$. Orthogonality of the planes gives the norms.
+\end{proof}
+
+\begin{lemma}[one query]\label{lem:lb-step}
+For $z,z'\in\R^3$ let
+\[ \Lambda(z,z')=\max\bigl(\Lambda_0(z,z'),\ \Lambda_1(z,z'),\ z_0-z'_0,\ z_1-z'_1,\ z_2-z'_2\bigr). \]
+Then for every $X\in\C^B\otimes H$,
+\[ \ip X{Y(z)X}-\ip{\mathcal OX}{Y(z')\mathcal OX}\le\Lambda(z,z')\norm X^2. \]
+Moreover $\norm{(I-P_0)\mathcal OP_0}\le\eta_0$, $P_2\mathcal OP_0=0$ and $\norm{P_2\mathcal OP_1}\le\eta_1$, where $P_i$ stands for $P_i\otimes I_H$.
+\end{lemma}
+
+\begin{proof}
+As in the proof of Lemma~\ref{lem:fa-drop}, $O_S=P_*+\sum_xd_x(S)P_x$ (with $I_K$ adjoined), which matches the convention $O_S\ket{y,b}=\ket{y,b\oplus[y\in S]}$ of Lemma~\ref{lem:par}, as the bit flip has eigenvalue $+1$ on $\ket+$ and $-1$ on $\ket-$. Hence $\mathcal O=I\otimes P_*+\sum_xD_x\otimes P_x$, and as $P_*,P_x$ are mutually orthogonal and sum to $I$,
+\[ Y(z)-\mathcal O^*Y(z')\mathcal O=\bigl(Y(z)-Y(z')\bigr)\otimes P_*+\sum_x\bigl(Y(z)-D_xY(z')D_x\bigr)\otimes P_x. \]
+In the first (idle and marker) term $O_S$ is the identity but the potential still changes; its matrix factor has largest eigenvalue $\max_i(z_i-z'_i)$. By Lemma~\ref{lem:lb-block}(a) each other matrix factor has largest eigenvalue at most $\Lambda(z,z')$. As $Z\otimes P\le\mu\,I\otimes P$ for $Z$ with largest eigenvalue $\mu$ and a projection $P$, the sum is at most $\Lambda(z,z')I$. For the norms, $(I-P_0)\mathcal OP_0=\sum_x(I-P_0)D_xP_0\otimes P_x$ (the $P_*$ term vanishes), with norm $\max_x\norm{(I-P_0)D_xP_0}=\eta_0$ by Lemma~\ref{lem:lb-block}(b) and orthogonality of the $P_x$; the other two follow in the same way.
+\end{proof}
+
+\begin{lemma}[one step of the profile]\label{lem:lb-trap}
+Let $W$ satisfy (C1) to (C3), let $0<R\le\sqrt{N-2}$, $h=1/R$ and $s\ge0$, and put $z=RW(s)$, $z'=RW(s+h)$. Then $\Lambda(z,z')\le1+\varepsilon(s)$ with
+\[ \varepsilon(s)=\tfrac h8\bigl(3\,\mathrm{TV}_{(s,s+h)}(g_0')+2\,\mathrm{TV}_{(s,s+h)}(g_1')\bigr), \]
+and $\varepsilon(s)=0$ if $g_0,g_1$ are affine on $[s,s+h]$. Consequently $\sum_{j\ge0}\varepsilon(jh)\le V/R$.
+\end{lemma}
+
+\begin{proof}
+Let $\bar\alpha_i=h^{-1}\int_s^{s+h}\alpha_i=1+(W_i(s+h)-W_i(s))/h$; then $z_i-z'_i=1-\bar\alpha_i\le1$ by (C1), bounding the last three entries of $\Lambda$. For $\Lambda_0$: $e_0-f_0=(\bar\alpha_1-\bar\alpha_0)/2$ and $e_0+f_0=R\bar g_0$ with $\bar g_0=(g_0(s)+g_0(s+h))/2$, so
+\[ \Lambda_0=1-\frac{\bar\alpha_0+\bar\alpha_1}2+\sqrt{\Bigl(\frac{\bar\alpha_0-\bar\alpha_1}2\Bigr)^2\chi_0^2+R^2\eta_0^2\bar g_0^2}. \]
+Here $R^2\eta_0^2=8(N-2)R^2/N^2\le8$. Let $\tilde g_0=h^{-1}\int_s^{s+h}g_0$. By (C2), (C3), $\sqrt{\alpha_0\alpha_1}\ge\sqrt8\,|g_0|$ a.e., and Jensen's inequality for the concave geometric mean gives $\sqrt{\bar\alpha_0\bar\alpha_1}\ge h^{-1}\int\sqrt{\alpha_0\alpha_1}\ge\sqrt8\,|\tilde g_0|$. Since $\chi_0^2\le1$,
+\[ \Bigl(\frac{\bar\alpha_0+\bar\alpha_1}2\Bigr)^2-\Bigl(\frac{\bar\alpha_0-\bar\alpha_1}2\Bigr)^2\chi_0^2\ \ge\ \bar\alpha_0\bar\alpha_1\ \ge\ 8\tilde g_0^2\ \ge\ R^2\eta_0^2\tilde g_0^2, \]
+so the square root with $\tilde g_0$ in place of $\bar g_0$ is at most $(\bar\alpha_0+\bar\alpha_1)/2$. As $a\mapsto\sqrt{X+a^2}$ is $1$-Lipschitz, $\Lambda_0\le1+R\eta_0|\bar g_0-\tilde g_0|\le1+\sqrt8\,|\bar g_0-\tilde g_0|$. In the same way, with $R^2\eta_1^2=4(N-3)R^2/(N-2)^2\le4$, $\Lambda_1\le1+2|\bar g_1-\tilde g_1|$.
+
+For continuous piecewise polynomial $g$ on $[a,b]$, integration by parts gives $\frac{g(a)+g(b)}2-\frac1{b-a}\int_a^bg=\frac1{b-a}\int_a^b(u-\frac{a+b}2)g'(u)\,du$; subtracting from $g'$ the midpoint of its range leaves a function bounded by $\frac12\mathrm{TV}_{(a,b)}(g')$, and $\int_a^b|u-\frac{a+b}2|\,du=(b-a)^2/4$. So $|\bar g_i-\tilde g_i|\le\frac h8\mathrm{TV}_{(s,s+h)}(g_i')$, which is $0$ when $g_i$ is affine. With $\sqrt8\le3$ this gives $\varepsilon(s)$. The open intervals $(jh,(j+1)h)$ are disjoint, so $\sum_j\varepsilon(jh)\le hV$.
+\end{proof}
+
+\begin{lemma}[the checkpoint prefix]\label{lem:lb-prefix}
+Assume the algorithm is zero-error and $0<R\le\sqrt{N-2}$. Let $\hat\Psi(K_t)=(\hat\Psi(v))_{v\in K_t}$ in the Hilbert direct sum, $p_t=\norm{(I-P_0)\hat\Psi(K_t)}$, $q_t=\norm{P_2\hat\Psi(K_t)}$, and $\bar h_t=\sum_{v\in\mathcal H_t}\bar m(v)$. Then
+\[ p_t^2\le8t^2/R^2,\qquad q_t^2\le8t^4/R^4,\qquad \bar h_t\le q_t^2/r. \]
+\end{lemma}
+
+\begin{proof}
+Quantities $\ip{\hat\Psi(K)}{Z\hat\Psi(K)}=B^{-1}\sum_{S,S'}Z_{SS'}\sum_{v\in K}\ip{\psi_S(v)}{\psi_{S'}(v)}$ depend only on the Gram matrix summed over $K$, which over $K_{t+1}$ equals that of $\mathcal O_t\hat\Psi(K_t)$ by Lemma~\ref{lem:lb-cut}(ii); here $\mathcal O_t$ is the identity on components in $\mathcal H_t$ and $\mathcal O$ on those in $A_t$. So $p_{t+1}=\norm{(I-P_0)\mathcal O_t\hat\Psi(K_t)}$, $q_{t+1}=\norm{P_2\mathcal O_t\hat\Psi(K_t)}$, $\mathcal O_t$ is unitary, and by Lemma~\ref{lem:lb-step} (and $(I-P_0)P_0=P_2P_0=P_2P_1=0$) $\norm{(I-P_0)\mathcal O_tP_0}\le\eta_0$, $P_2\mathcal O_tP_0=0$, $\norm{P_2\mathcal O_tP_1}\le\eta_1$. Splitting $\hat\Psi(K_t)$ by $P_0,P_1,P_2$ and using $\norm{\hat\Psi(K_t)}=1$ (Lemma~\ref{lem:lb-cut}(i)),
+\[ p_{t+1}\le\eta_0+p_t,\qquad q_{t+1}\le\eta_1p_t+q_t. \]
+By Lemma~\ref{lem:lb-cut}(iii), $\hat\Psi(v)=B^{-1/2}\mathbf1\otimes\psi(v)$ lies in the range of $P_0$ for $v\in K_0$, so $p_0=q_0=0$. Hence $p_t\le t\eta_0$ and $q_t\le\eta_0\eta_1t(t-1)/2\le\eta_0\eta_1t^2/2$, and since $R\eta_0\le\sqrt8$ and $R\eta_1\le2$, $p_t\le\sqrt8\,t/R$ and $q_t\le\sqrt8\,t^2/R^2$. For a halt node, $\hat\Psi(v)=B^{-1/2}e_{S_v}\otimes\psi_{S_v}(v)$ (Lemma~\ref{lem:lb-cut}(iv)), so $\norm{P_2\hat\Psi(v)}^2=r\,\bar m(v)$; summing over $\mathcal H_t\subseteq K_t$ gives $r\bar h_t\le q_t^2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fa-lb}]
+We may assume $T_{\mathrm{avg}}<\infty$. Let $T=\lfloor\tau R\rfloor$ and $\kappa=2RM/(N-1)$. For $t\ge0$ put $z_t=RW(\max(t-T,0)/R)$ and $Y_t=Y(z_t)-\kappa I$, so $Y_t=Y_T$ for $t\le T$.
+
+\emph{Diagonal.} By the diagonals of the $P_i$, (C4) and the definition of $M$,
+$(Y_t)_{SS}=R\bigl(W_0+(N-1)W_1+(B-N)W_2\bigr)/B-\kappa\le RMN/B-\kappa=0$, with $W$ evaluated at $\max(t-T,0)/R$.
+
+\emph{Potential on cuts.} For $t\ge T$ put
+\[ \Phi_t=\sum_{v\in\mathcal H_t}\ip{\hat\Psi(v)}{Y_{q(v)}\hat\Psi(v)}+\sum_{w\in A_t}\ip{\hat\Psi(w)}{Y_t\hat\Psi(w)}. \]
+Each term is at most $Y^\ast\bar m(v)$ in absolute value, $Y^\ast=\sup_t\norm{Y_t}\le R\max_{i,s}|W_i(s)|+\kappa<\infty$, and the masses on $K_t$ add up to $1$, so the series converge absolutely. Halt nodes of $\mathcal H_t$ keep their terms, and by Lemma~\ref{lem:lb-cut}(ii), $\sum_{d\in D(u_w)}\ip{\hat\Psi(d)}{Y_{t+1}\hat\Psi(d)}=\ip{\mathcal O\hat\Psi(w)}{Y_{t+1}\mathcal O\hat\Psi(w)}$. As $\mathcal O$ is unitary the shift $-\kappa I$ cancels, and Lemmas~\ref{lem:lb-step} and~\ref{lem:lb-trap} ($s=(t-T)/R$) give, for $t\ge T$,
+\[ \Phi_t-\Phi_{t+1}=\sum_{w\in A_t}\Bigl(\ip{\hat\Psi(w)}{Y_t\hat\Psi(w)}-\ip{\mathcal O\hat\Psi(w)}{Y_{t+1}\mathcal O\hat\Psi(w)}\Bigr)\le\Bigl(1+\varepsilon\bigl(\tfrac{t-T}R\bigr)\Bigr)\bar m(t). \]
+
+\emph{Terminal term.} A halt node contributes $(Y_{q(v)})_{S_vS_v}\bar m(v)\le0$ (Lemma~\ref{lem:lb-cut}(iv)), so $\Phi_{t'}\le Y^\ast\bar m(t')\to0$ since $\sum_t\bar m(t)<\infty$. Adding the steps from $T$ to $t'-1$, with $\bar m(t)\le1$ and Lemma~\ref{lem:lb-trap}, and letting $t'\to\infty$,
+\[ \sum_{t\ge T}\bar m(t)\ \ge\ \Phi_T-\frac VR. \]
+
+\emph{Start of the suffix.} All nodes of $K_T$ carry $Y_T=Y(RW(0))-\kappa I$, and by Lemma~\ref{lem:lb-cut}(i), $\norm{P_0\hat\Psi(K_T)}^2=1-p_T^2$, $\norm{P_1\hat\Psi(K_T)}^2=p_T^2-q_T^2$, $\norm{P_2\hat\Psi(K_T)}^2=q_T^2$. Hence, by (C5) and Lemma~\ref{lem:lb-prefix} with $T\le\tau R$,
+\begin{align*} \Phi_T&=R\bigl[W_0(0)-(W_0(0)-W_1(0))p_T^2-(W_1(0)-W_2(0))q_T^2\bigr]-\kappa\\ &\ge R\bigl[W_0(0)-8(W_0(0)-W_1(0))\tau^2-8(W_1(0)-W_2(0))\tau^4\bigr]-\kappa. \end{align*}
+
+\emph{Prefix.} For $t<T$, $\bar m(t)=1-\bar h_t$ by Lemma~\ref{lem:lb-cut}(i). By Lemma~\ref{lem:lb-prefix} and $\sum_{t<T}t^4\le T^5/5$,
+\[ \sum_{t<T}\bar h_t\le\frac8{rR^4}\cdot\frac{T^5}5\le\frac{8\tau^5}5\cdot\frac Rr=\frac{8\tau^5}5R\Bigl(1+\frac2{N-3}\Bigr), \]
+and $T\ge\tau R-[\tau>0]$. Adding prefix and suffix gives \eqref{eq:lb-main}. If $W$ is piecewise linear with knots in $h\mathbb Z$, $\varepsilon\equiv0$ by Lemma~\ref{lem:lb-trap}.
+
+\emph{The certificates.} In \texttt{quadratic.csv}, \texttt{quadratic\_refit.csv} and \texttt{quadratic\_t2000.csv} the rows alternate between knots $(\sigma_j,W(\sigma_j))$ and control rows $(\frac{\sigma_j+\sigma_{j+1}}2,C_j)$. On $[\sigma_j,\sigma_{j+1}]$, with $u=(s-\sigma_j)/(\sigma_{j+1}-\sigma_j)$, $W(s)=(1-u)^2W(\sigma_j)+2u(1-u)C_j+u^2W(\sigma_{j+1})$. In the degree-$2$ Bernstein basis (degree elevation) the linear function $W'$ has coefficients $2(C_j-W(\sigma_j))/\Delta$, $(W(\sigma_{j+1})-W(\sigma_j))/\Delta$, $2(W(\sigma_{j+1})-C_j)/\Delta$, $\Delta=\sigma_{j+1}-\sigma_j$. So $\bigl(\begin{smallmatrix}\alpha_0&\sqrt8g_0\\\sqrt8g_0&\alpha_1\end{smallmatrix}\bigr)$ and $\bigl(\begin{smallmatrix}\alpha_1&2g_1\\2g_1&\alpha_2\end{smallmatrix}\bigr)$ are Bernstein-weighted combinations of three matrices formed from the coefficients, and (C1), (C2) hold on the piece if these have nonnegative diagonals and determinants; $W_2\le0$ and $\max(W_0,W_1)\le M$ hold if they hold at the three control points. In \texttt{profile.csv} every row is a knot, $W$ is linear between knots, and the affine matrices are checked at both ends. The script \texttt{verify\_lb.py} checks these conditions, (C3), (C5) and the values of $c$, $M$ and $V$ in exact rational arithmetic; for \texttt{quadratic\_refit.csv} the script \texttt{check\_refit.py} calls the same checking functions unchanged. All three files (\texttt{quadratic.csv}, \texttt{profile.csv}, \texttt{quadratic\_refit.csv}) pass. The smallest slacks are about $5.8\times10^{-7}$ (determinants) and $4\times10^{-9}$ (tail) for $W_{\mathrm{quad}}$, and $1.5\times10^{-4}$ and $4\times10^{-6}$ for $W_{\mathrm{lin}}$. For $W_{2000}$: $W(0)=(\frac{4583894195838071}{2^{52}},-\frac{8724471270687501}{2^{46}},-\frac{4875117996080485}{2^{34}})$, $M=W_0(0)$, $\sigma_n=\frac{3332320529427929}{2^{52}}\approx0.73992$, $73889$ pieces on a mesh graded towards $s=0$, smallest slacks about $3.5\times10^{-7}$ (determinants) and $6\times10^{-7}$ (tail), and $V\approx2.16\times10^7$ (summed in floating point; an exact summation in the review of this version gives $V=21573278.72\ldots$; part (a) uses only that $V$ is finite). The script \texttt{check\_t2000.py} runs the checks of \texttt{refit\_exact.py} (Remark~\ref{rem:fa-lb-origin}) on this file with $\tau=1/2000$; it passes, and four perturbed copies fail. For $W_{\mathrm{quad}}$: $W(0)=(\frac{2032950139}{2000000000},-\frac{49558712481}{2500000000},-\frac{7169867702559}{10000000000})$, $M=W_0(0)$, $\sigma_n=19/25$, $256$ pieces and $V=17097.67\ldots\le17098$. For $W_{\mathrm{lin}}$: $M=W_0(0)$, $384$ pieces with knots $19j^2/3686400$. For $W_{\mathrm{ref}}$: $W(0)=(\frac{2289059568562383}{2^{51}},-\frac{87077998822455}{2^{42}},-\frac{1414712394138951}{2^{40}})$, $M=W_0(0)$, $\sigma_n=19/25$, $16384$ pieces, $V=34242.72\ldots\le34243$, and smallest slacks about $9\times10^{-9}$ (determinants) and $1.3\times10^{-12}$ (tail).
+
+\emph{(a) and (b).} Take $R=\sqrt{N-2}$ and $\tau=3/1000$ in \eqref{eq:lb-main} and divide by $\sqrt N$. The bracket is positive for $N\ge4$. With $R/\sqrt N\ge1-2/N$, $[\tau>0]/\sqrt N=1/\sqrt N$ and $V/(R\sqrt N)\le V/(N-2)$ this gives $T_{\mathrm{avg}}\ge f(N)\sqrt N$ for every algorithm, hence for $\mathrm{opt}$. Part (a) follows as $N\to\infty$ from the same bound with $W_{2000}$ and $\tau=1/2000$ in place of $W_{\mathrm{quad}}$ and $3/1000$, since $V/(N-2)\to0$ for every finite $V$ (likewise for $W_{\mathrm{ref}}$). Both factors of the product are positive and increasing in $N$, as are the last two terms, so $f$ is increasing. The values at $N=2^{32}$ and $2^{36}$, both perfect squares, are computed exactly: $f(2^{32})=1.0179548999\ldots$ and $f(2^{36})=1.0179700770\ldots$, and for $W_{\mathrm{ref}}$ $f(2^{32})=1.0180238646\ldots$ and $f(2^{36})=1.0180427841\ldots$.
+
+\emph{(c).} Take $\tau=0$ and $R=3686400\lfloor\sqrt{N-2}/3686400\rfloor$ for $N-2\ge3686400^2$. Every knot $19j^2/3686400$ is an integer multiple of $1/R$, so $T_{\mathrm{avg}}\ge R(W_{\mathrm{lin},0}(0)-2M/(N-1))$ with $M=W_{\mathrm{lin},0}(0)$, and $R/\sqrt N\to1$.
+\end{proof}
+
+\begin{remark}[the size of the gap]\label{app:D-fa-lb-gap}
+A numerical solution of a continuum version of the time-dependent potential problem, computed in floating point in the earlier stage and not certified, has value $1.0180794229$. This is $1.36\times10^{-7}$ below the upper enclosure $1.0180795585$ of $F(P_8)$ and close to the extrapolation $1.0180794$ of Section~\ref{sec:limits}. The certificate $W_{2000}$ is $5.9\times10^{-7}$ below that value. A part $1.135\,\tau^2\approx2.8\times10^{-7}$ of this distance comes from the checkpoint prefix (a floating-point fit over twelve values of $\tau$, not a derivation), and the rest, $3.05\times10^{-7}$, mainly from tightening (C2) by a factor $(1+3\times10^{-7})^2$ for strict feasibility after rounding (a second certificate tightened by $(1+10^{-6})^2$ loses $1.0\times10^{-6}$, so this loss is close to linear in the tightening; floating-point evidence). Both parts shrink (with $\tau$ and with the tightening) at the price of finer meshes and larger $V$. The finite form (b) is useful only for large $N$: for $W_{\mathrm{quad}}$ it gives $f(2^{20})\ge1$, but in a floating-point evaluation $f(N)\sqrt N$ stays below the floor $F_2(N)$ of Theorem~\ref{thm:fa}(a) for $N<1.06\times10^5$.
+\end{remark}
+
+\begin{remark}[origin of the certificates]\label{rem:fa-lb-origin}
+The time-dependent potential, the certificate files \texttt{quadratic.csv} and \texttt{profile.csv} and the checkpoint argument were found by a Codex worker in an earlier stage of this project, and re-derived and re-checked here. The file \texttt{quadratic\_t2000.csv} was computed in this project from a numerical solution of the Pontryagin conditions for the supremum of $c(W,\tau)$ over certificates, with (C2) tightened, sampled on a graded mesh and rounded to dyadic rationals; it passed the checking function of \texttt{verify\_lb.py} and, separately, \texttt{check\_t2000.py}. It replaced \texttt{quadratic\_refit.csv} in part (a) after a diagnosis showed that the barrier solution behind that file had not converged near $s=0$, where the numerical Pontryagin extremal has $g_1$ about $7900$ at $\tau=3/1000$ and the barrier solution stayed near $1300$. The file \texttt{quadratic\_refit.csv} was computed in this project by a barrier method for the conic program of (C1) to (C5) on $16384$ fixed pieces, with the values of $W$ rounded to dyadic rationals, and checked as above. A second exact check, \texttt{refit\_exact.py}, written by a reviewer from the conditions as stated here without the other scripts, passes and gives the same rational value, the same $M$, $V\le34243$ and the two values of $f$; seven perturbed copies of the file fail it. The proof above was written for the model of Definition~\ref{def:g-alg} and the oracle convention of Lemma~\ref{lem:par}. The verifier \texttt{verify\_lb.py} was written from the conditions (C1) to (C5) and Lemma~\ref{lem:lb-trap} as stated here, without the worker's scripts. It also checks that eight perturbed certificates fail ($W_0(0)$ raised by $10^{-6}$, an interior value lowered, $W_2$ made positive at one point, the tail raised by $10^{-3}$, in each of \texttt{quadratic.csv} and \texttt{profile.csv}; \texttt{check\_refit.py} applies the same four perturbations to \texttt{quadratic\_refit.csv}), and it compares Lemma~\ref{lem:lb-block}, Lemma~\ref{lem:lb-step}, the recursion of Lemma~\ref{lem:lb-prefix} and the finite recursion of the potential with dense matrices on $\C^B\otimes\C^N\otimes\C^2$ at $N=4,8,9,16$; all deviations are below $10^{-12}$.
+\end{remark}
+
+\subsection{Proofs for Section~\ref{sec:ex}}\label{app:D-ex}
+
+Here $D_N(z)=\{\lfloor z^+/N^j\rfloor\bmod N: j<k\}$; the subscript records that the digits are taken in base $N$. The letters $R$, $V$, $W$, $K$, $T$ have a local meaning in this subsection only. For a $k$-set $S=\{s_0<\dots<s_{k-1}\}\subseteq[N]$ put $e_N(S)=\sum_{j<k}s_jN^j$; since the $s_j$ are the base-$N$ digits of $e_N(S)$, $D_N(e_N(S))=S$.
+
+\begin{lemma}[embedding with a random relabelling]\label{lem:ex-mono}
+Let $k\le N\le N'$, and let $\mathcal A'$ be a zero-error algorithm of the kind above for $N'$. Then there is a zero-error algorithm $\mathcal A$ of the kind above for $N$ with
+\[ T_S(\mathcal A)=T_{\mathrm{avg}}(\mathcal A')\qquad\text{for every }S\in\cS_N. \]
+Consequently $\mathrm{opt}^{\max}(m,k,N)=\mathrm{opt}(m,k,N)\le\mathrm{opt}(m,k,N')$, so $N\mapsto\mathrm{opt}(m,k,N)$ is nondecreasing on $N\ge k$.
+\end{lemma}
+
+\begin{proof}
+Write $X=[N]\subseteq X'=[N']$, $E=\C^N\otimes\C^2$, $E'=\C^{N'}\otimes\C^2$, and $O_S$, $O'_T$ for the one-slot oracles on $E$ and $E'$ ($S\in\cS_N$, $T\in\cS_{N'}$). Let $\mathcal A'$ have workspace $K'$, space $H'=E'^{\otimes m}\otimes K'$, initial vector $\psi'_0$, operators $A'_{v,j}$, outputs $\mathrm{out}'(v)$ and branch vectors $\psi'_T(v)$; let $\Sigma$ be the group of permutations of $X'$ and $n=|\Sigma|=N'!$.
+
+\emph{Step 1: the embedding.} Let $R=\C e_*\oplus E'$, with orthonormal basis $\{e_*\}\cup\{\ket{y,b}_R\}$. Define $V:E'\to E\otimes R$ on the basis by
+\[ V\ket{y,b}=\begin{cases}\ket{y,b}\otimes e_*,& y\in X,\\ \ket{0,+}\otimes\ket{y,b}_R,& y\in X'\setminus X,\end{cases}\qquad \ket+=\tfrac1{\sqrt2}(\ket0+\ket1). \]
+(Address $0$ exists as $N\ge k\ge1$.) $V$ maps the orthonormal basis to an orthonormal set (those with $y\in X$ have $R$-component $e_*$ and distinct $E$-components; those with $y\notin X$ have distinct $R$-components in $E'\perp e_*$), so it is an isometry. For $S\in\cS_N$,
+\begin{equation}\label{eq:ex-int}
+(O_S\otimes I_R)V=VO'_S .
+\end{equation}
+For $y\in X$ both sides give $\ket{y,b\oplus[y\in S]}\otimes e_*$; for $y\notin X$, $y\notin S$ and $O_S\ket{0,+}=\ket{0,+}$ as the bit flip fixes $\ket+$. Put $K=R^{\otimes m}\otimes K'$ (separable), $H=E^{\otimes m}\otimes K$, and let the isometry $W:H'\to H$ be $V^{\otimes m}\otimes I_{K'}$ followed by reordering the factors. $WW^*$ projects onto its range, and by \eqref{eq:ex-int} in each slot, $O^{(m)}_SW=WO'^{(m)}_S$ for $S\in\cS_N$, where $O^{(m)}_S=O_S^{\otimes m}\otimes I_K$ and $O'^{(m)}_S=(O'_S)^{\otimes m}\otimes I_{K'}$.
+
+\emph{Step 2: the relabelling.} For $\pi\in\Sigma$ let $P_\pi$ be the permutation unitary $\ket y\mapsto\ket{\pi^{-1}(y)}$ of $\C^{N'}$ and $Q_\pi=(P_\pi\otimes I_{\C^2})^{\otimes m}\otimes I_{K'}$, a unitary of $H'$. On the basis $(P_\pi\otimes I)O'_T(P_\pi\otimes I)^*\ket{y,b}=\ket{y,b\oplus[\pi(y)\in T]}$, so this operator is $O'_{\pi^{-1}(T)}$ and $O'^{(m)}_SQ_\pi=Q_\pi O'^{(m)}_{\pi(S)}$. The isometry $W_\pi=WQ_\pi$ has $W_\pi W_\pi^*=WW^*$, and for $S\in\cS_N$
+\begin{equation}\label{eq:ex-intpi}
+O^{(m)}_SW_\pi=WO'^{(m)}_SQ_\pi=W_\pi O'^{(m)}_{\pi(S)}.
+\end{equation}
+
+\emph{Step 3: the algorithm $\mathcal A$.} Its initial vector is $\psi_0=W\psi'_0$. Its root $r$ is an operation node with children $r\pi$, $\pi\in\Sigma$, and operators $A_{r,\pi}=n^{-1/2}I_H$ (classical randomness, Remark~\ref{rem:s-reduce}(b)). Each $r\pi$ has one child and the unitary $U_\pi=WQ_\pi W^*+(I_H-WW^*)$: since $W^*(I_H-WW^*)=0$ and $Q_\pi$ is unitary, $U_\pi^*U_\pi=WW^*+(I_H-WW^*)=I_H$, likewise $U_\pi U_\pi^*=I_H$, and $U_\pi W=W_\pi$. Below $r\pi$ hangs a copy $\mathcal T_\pi$ of the tree of $\mathcal A'$, $v^\pi$ the copy of $v$; query nodes stay query nodes, and an operation node $v$ with children $vj$, $j\in J_v$ (nonempty, as noted after Definition~\ref{def:s-alg}), gets the operators
+\[ A^\pi_{v,j}=W_\pi A'_{v,j}W_\pi^*+[j=j_v]\,(I_H-WW^*), \]
+for a fixed $j_v\in J_v$. A halt node $v^\pi$ outputs $e_N(Z)$ if $Z=\pi^{-1}(D_{N'}(\mathrm{out}'(v)))$ is a $k$-subset of $X$, and $0$ otherwise. The tree is countably branching and independent of $S$. Cross terms in $(A^\pi_{v,j})^*A^\pi_{v,j}$ vanish as $W_\pi^*(I_H-W_\pi W_\pi^*)=0$, so for finite $F\subseteq J_v$,
+\[ \sum_{j\in F}(A^\pi_{v,j})^*A^\pi_{v,j}=W_\pi\Bigl(\sum_{j\in F}A'^*_{v,j}A'_{v,j}\Bigr)W_\pi^*+[j_v\in F]\,(I_H-WW^*), \]
+which tends strongly to $I_H$ as $F\uparrow J_v$. So $\mathcal A$ is an algorithm of Definition~\ref{def:g-alg} for $N$ with workspace $K$.
+
+\emph{Step 4: branch vectors.} By induction on depth, $\psi_S(v^\pi)=n^{-1/2}W_\pi\psi'_{\pi(S)}(v)$: at the root of $\mathcal T_\pi$ the vector is $U_\pi n^{-1/2}W\psi'_0=n^{-1/2}W_\pi\psi'_0$, $A^\pi_{v,j}W_\pi=W_\pi A'_{v,j}$ since $(I_H-WW^*)W_\pi=0$, and \eqref{eq:ex-intpi} handles queries. Hence $p_S(v^\pi)=\frac1np'_{\pi(S)}(v)$.
+
+\emph{Step 5: cost.} The query nodes of $\mathcal A$ are the $v^\pi$ with $v$ a query node of $\mathcal A'$, so
+\[ T_S(\mathcal A)=\frac1n\sum_{\pi\in\Sigma}T'_{\pi(S)}=\frac1{\binom{N'}k}\sum_{T\in\cS_{N'}}T'_T=T_{\mathrm{avg}}(\mathcal A'), \]
+because $\pi\mapsto\pi(S)$ maps $\Sigma$ onto $\cS_{N'}$ with every fibre a coset of the stabiliser of $S$, of size $k!(N'-k)!=n/\binom{N'}k$.
+
+\emph{Step 6: zero error.} If $p_S(v^\pi)>0$ at a halt node then $p'_{\pi(S)}(v)>0$, so $D_{N'}(\mathrm{out}'(v))=\pi(S)$ by Lemma~\ref{lem:g-tree}(iii) for $\mathcal A'$, and $\mathrm{out}(v^\pi)=e_N(S)$ is correct. Therefore
+\[ s_S(\mathcal A)=\sum_{\pi}\sum_{v\text{ halt}}\frac1np'_{\pi(S)}(v)\ \ge\ \frac1n\sum_\pi s'_{\pi(S)}=1. \]
+Since $s_S(\mathcal A)\le1$ (Lemma~\ref{lem:g-tree}(ii) at the root), $s_S(\mathcal A)=1$.
+
+\emph{Consequences.} The infimum over $\mathcal A'$ gives $\mathrm{opt}^{\max}(m,k,N)\le\mathrm{opt}(m,k,N')$ (trivially if it is $+\infty$); $N'=N$ and $T_{\mathrm{avg}}\le\max_ST_S$ give equality.
+\end{proof}
+
+\begin{remark}\label{rem:ex-model}
+Of Definition~\ref{def:g-alg} the proof uses only a finite operation node with scalar operators (classical randomness), single-child unitary operation nodes, a workspace fixed at the start (here $K=R^{\otimes m}\otimes K'$, enlarged by a finite-dimensional factor), and halt nodes carrying any integer. It needs none of the extensions (c) to (f) of Remark~\ref{rem:s-reduce}, which are not claimed for $m$-slot oracles. Of the oracles it uses that $O_S$, $O'_S$ agree on $[N]$, that an outside address can be parked at $0$ with marker $\ket+$, fixed by every $O_S$, and that relabelling permutes the $O'_T$. It holds verbatim for every $m,k\ge1$, and for $N'=N$ it is the find-all form of the symmetrization of Remark~\ref{rem:ex-twirl} (with the opposite convention for $P_\pi$).
+\end{remark}
+
+\begin{lemma}[dense subsequences]\label{lem:ex-dense}
+Let $k\le N\le N'$. Then $\bar f(N')\ge\sqrt{N/N'}\,\bar f(N)$ and $\bar f(N)\le\sqrt{N'/N}\,\bar f(N')$. Consequently, for every strictly increasing sequence $(N_j)$ of integers $\ge k$ with $N_{j+1}/N_j\to1$,
+\[ \liminf_{N\to\infty}\bar f(N)=\liminf_{j\to\infty}\bar f(N_j),\qquad \limsup_{N\to\infty}\bar f(N)=\limsup_{j\to\infty}\bar f(N_j), \]
+and $\lim_N \bar f(N)$ exists if and only if $\lim_j \bar f(N_j)$ exists. For $N_j=\lceil\rho^j\rceil$ with a fixed $\rho>1$ (for instance $N_j=2^j$; the sandwich below uses only that $N_j$ is nondecreasing and tends to infinity), $j$ large enough that $N_j\ge k$,
+\[ \limsup_{N}\bar f(N)\le\sqrt\rho\,\limsup_j \bar f(N_j),\qquad \liminf_N \bar f(N)\ge\rho^{-1/2}\liminf_j \bar f(N_j). \]
+\end{lemma}
+
+\begin{proof}
+Each of the two equivalent inequalities is Lemma~\ref{lem:ex-mono} divided by $\sqrt{N'}$ or by $\sqrt N$. For $N_j\le N\le N_{j+1}$ they give
+\[ \sqrt{N_j/N_{j+1}}\,\bar f(N_j)\ \le\ \bar f(N)\ \le\ \sqrt{N_{j+1}/N_j}\,\bar f(N_{j+1}). \]
+If $N_{j+1}/N_j\to1$ this gives one inequality for $\liminf$ and $\limsup$; the reverse ones hold for every subsequence. (All values are finite, $\bar f(N)\le N/\sqrt N$ by querying the addresses one by one, $m$ at a time, and outputting $e_N(S)$; this is not needed.) For $N_j=\lceil\rho^j\rceil$, $N_{j+1}/N_j\le\rho+1/N_j\to\rho$, and the same display gives the last two bounds.
+\end{proof}
+
+\begin{lemma}[what would close the gap]\label{lem:ex-fekete}
+Suppose one of the following holds, with $\varepsilon(N)\to0$ as $N\to\infty$.
+\begin{enumerate}
+\item[(U)] For every $N\ge k$ and every integer $a\ge1$, $\mathrm{opt}(m,k,aN)\le\sqrt a\,\mathrm{opt}(m,k,N)+\varepsilon(N)\sqrt{aN}$.
+\item[(L)] For every $N\ge k$ and every integer $a\ge1$, $\mathrm{opt}(m,k,aN)\ge\sqrt a\,\mathrm{opt}(m,k,N)-\varepsilon(N)\sqrt{aN}$.
+\end{enumerate}
+Then $\lim_N \bar f(N)$ exists (in $[0,\infty]$).
+\end{lemma}
+
+\begin{proof}
+Divided by $\sqrt{aN}$, (U) reads $\bar f(aN)\le \bar f(N)+\varepsilon(N)$ and (L) reads $\bar f(aN)\ge \bar f(N)-\varepsilon(N)$. Let $\ell=\liminf \bar f$, $u=\limsup \bar f$ and $\delta>0$. Under (U), assume $\ell<\infty$ and choose $N_0\ge k$ with $\bar f(N_0)\le\ell+\delta$ and $\varepsilon(N_0)\le\delta$ (possible since $\bar f(N)\le\ell+\delta$ for infinitely many $N$). For $M\ge N_0$ let $a=\lfloor M/N_0\rfloor\ge1$, so $M\le(a+1)N_0$; Lemma~\ref{lem:ex-dense} and (U) give $\bar f(M)\le\sqrt{(a+1)N_0/M}\,\bar f((a+1)N_0)\le\sqrt{(a+1)/a}\,(\ell+2\delta)$, and $a\to\infty$ as $M\to\infty$, so $u\le\ell+2\delta$. Under (L), choose $N_0$ with $\varepsilon(N_0)\le\delta$ and $\bar f(N_0)\ge\min(u,1/\delta)-\delta$. For $M\ge N_0$ with $a=\lfloor M/N_0\rfloor$, $aN_0\le M$, and Lemma~\ref{lem:ex-dense} and (L) give $\bar f(M)\ge\sqrt{aN_0/M}\,\bar f(aN_0)\ge\sqrt{a/(a+1)}\,(\bar f(N_0)-\delta)$, so $\ell\ge\min(u,1/\delta)-2\delta$. Letting $\delta\to0$ gives $u\le\ell$ in either case.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:ex-osc}]
+For real $x\ge3$ put $h(x)=\frac{53}{100}+\frac7{100}\sin(\ln\ln x)$ and $\phi(x)=\sqrt x\,h(x)$. Then $\phi'(x)=\bigl(h(x)+2xh'(x)\bigr)/(2\sqrt x)$ with $xh'(x)=\frac7{100}\cos(\ln\ln x)/\ln x$. Since $\ln x\ge\ln3>1$, $|2xh'(x)|\le\frac{14}{100}$, while $h(x)\ge\frac{46}{100}$; so $\phi'>0$ and $g=\phi|_{\mathbb Z}$ is strictly increasing. The values $\ln\ln N$ increase to $\infty$ with increments $\ln\ln(N+1)-\ln\ln N\to0$, so for every large $j$ some integer $N$ has $\ln\ln N$ within any given distance of $\frac\pi2+2\pi j$, and likewise of $-\frac\pi2+2\pi j$. Hence $\sin(\ln\ln N)$ has $\limsup$ $1$ and $\liminf$ $-1$ over the integers.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:ex-22}]
+At $(2,2)$, Theorem~\ref{thm:fa}(c) with $s=\sqrt{(N-1)/2}$ (valid once $8\le N-1$) gives $\bar f(N)\ge(\gam s-4/s)/\sqrt N\to\gam/\sqrt2=0.45445687\ldots$ (computed with \texttt{mpmath} at $30$ digits). The floor of Theorem~\ref{thm:fa}(b) gives only $F_2(N)/(2\sqrt N)\to(1+1/\sqrt2)/4=0.4268$, and Theorem~\ref{thm:G} gives $\gam/2$. The upper bound is Theorem~\ref{thm:mk-ub}. The ratio is $0.60580584488964808561/0.45445687893153477\ldots=1.33303262\ldots$. At $(1,2)$ use Theorem~\ref{thm:fa-lb}(a) and Corollary~\ref{cor:fa-ub}: $1.0180795584327081/1.0180788338650=1.0000007117\ldots$.
+\end{proof}
+
+\begin{remark}[the comparison with Google's coefficient in $\limsup$ form]\label{rem:ex-limsup}
+For each of the five cells of the Conjecture in Section~\ref{sec:limits}, let $c_G(m,k)$ be the leading coefficient that Google's certificate gives for the cell $(m,k)$, an upper bound on the coefficient of Google's program. The statement
+\[ \limsup_{N\to\infty}\frac{\mathrm{opt}(m,k,N)}{\sqrt N}<c_G(m,k) \]
+says that for some $\delta>0$ and $N_0$, every $N\ge N_0$ admits a zero-error algorithm with $T_{\mathrm{avg}}\le(c_G(m,k)-\delta)\sqrt N$, and by Lemma~\ref{lem:ex-mono} one with $\max_ST_S\le(c_G(m,k)-\delta/2)\sqrt N$. This is all that ``below Google's coefficient'' requires. With the conjecture of Section~\ref{sec:limits} (existence of $c(m,k)$, that is, $\liminf_N \bar f=\limsup_N \bar f$) it gives $c(m,k)<c_G(m,k)$; it does not assert that $c(m,k)$ exists. It is stronger than the statement over $N=2^n$, where Google's certificate is stated, and is proved for all five cells: Theorem~\ref{thm:mk-ub} at $(2,2)$, Theorem~\ref{thm:cu-ub} at $(4,2)$, $(8,2)$, $(2,4)$ and Theorem~\ref{thm:c4-ub} at $(4,4)$. By Lemma~\ref{lem:ex-dense} with $\rho=2$, a proof over $N=2^n$ alone would give only $\limsup_N \bar f<\sqrt2\,c_G(m,k)$, so these theorems are proved over all $N$. A $\liminf$ form would say only that infinitely many $N$ admit such algorithms.
+\end{remark}

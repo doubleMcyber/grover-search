@@ -1,0 +1,19 @@
+% v9 (writer D): condensed from v8/sections/exist.tex (v6 worker v6_exist, reviews/V6_EXIST.md); lemmas and proofs in app_D.tex (app:D-ex).
+
+\section{Does $\lim_N\mathrm{opt}(m,k,N)/\sqrt N$ exist?}\label{sec:ex}
+
+Fix integers $m,k\ge1$. For $N\ge\max(k,2)$ let $\cS_N$ be the family of $k$-subsets of $[N]$, and let $D_N$ be the decoding of Section~\ref{sec:mk} with digits in base $N$. Let $\mathrm{opt}(m,k,N)$ be the infimum of $T_{\mathrm{avg}}$ over all zero-error algorithms of Definition~\ref{def:g-alg} with $I=\cS_N$, $H=(\C^N\otimes\C^2)^{\otimes m}\otimes K$ for some separable Hilbert space $K$, $G_S=O^{(m)}_S$ (Lemma~\ref{lem:par}), and output $z$ correct for $S$ if and only if $D_N(z)=S$. Let $\mathrm{opt}^{\max}(m,k,N)$ be the same infimum with $\max_ST_S$ in place of $T_{\mathrm{avg}}$, and put $\bar f(N)=\mathrm{opt}(m,k,N)/\sqrt N$.
+
+Embedding the instance of size $N$ in one of size $N'\ge N$, after a uniformly random relabelling of the addresses, shows $\mathrm{opt}^{\max}(m,k,N)=\mathrm{opt}(m,k,N)\le\mathrm{opt}(m,k,N')$ (Lemma~\ref{lem:ex-mono}). Hence $\liminf$ and $\limsup$ of $\bar f$ may be taken along any sequence $N_j$ with $N_{j+1}/N_j\to1$, and along $N_j=\lceil\rho^j\rceil$ they are correct up to a factor $\sqrt\rho$ (Lemma~\ref{lem:ex-dense}). The limit would exist if $\mathrm{opt}(m,k,aN)\le\sqrt a\,\mathrm{opt}(m,k,N)+\varepsilon(N)\sqrt{aN}$ for all $N\ge k$ and $a\ge1$, with $\varepsilon(N)\to0$, or if the reverse inequality held with $-\varepsilon(N)\sqrt{aN}$ (Lemma~\ref{lem:ex-fekete}). Neither is proved here. Monotonicity gives only $\bar f(aN)\ge\bar f(N)/\sqrt a$, and together with the known asymptotic bounds at $(2,2)$ it cannot decide the question:
+
+\begin{proposition}[monotonicity alone does not suffice]\label{prop:ex-osc}
+Let $g(N)=\sqrt N\,\bigl(\frac{53}{100}+\frac7{100}\sin(\ln\ln N)\bigr)$ for integers $N\ge4$ (so $g(N)\ge g(4)>1$, consistent with Lemma~\ref{lem:g-one}). Then $g$ is strictly increasing, $\liminf_Ng(N)/\sqrt N=0.46$ and $\limsup_Ng(N)/\sqrt N=0.60$. In particular $g$ is nondecreasing, as $\mathrm{opt}(2,2,\cdot)$ is by Lemma~\ref{lem:ex-mono}, and satisfies the bounds $0.4544568\le\liminf\le\limsup\le0.6058059$ that are known for $\bar f$ at $(m,k)=(2,2)$ (Proposition~\ref{prop:ex-22}), and $\lim g(N)/\sqrt N$ does not exist.
+\end{proposition}
+
+\begin{proposition}[the gap at $(2,2)$ and $(1,2)$]\label{prop:ex-22}
+At $(m,k)=(2,2)$,
+\[ 0.4544568\ \le\ \frac{\gam}{\sqrt2}\ \le\ \liminf_N \bar f(N)\ \le\ \limsup_N \bar f(N)\ \le\ 0.6058059, \]
+so $\limsup_N \bar f/\liminf_N \bar f\le1.33304$. At $(1,2)$ the corresponding ratio is at most $1.0000008$.
+\end{proposition}
+
+For Proposition~\ref{prop:ex-osc}, the derivative of $\sqrt x\,h(x)$ is positive because $|2xh'(x)|\le0.14<h(x)$, and $\ln\ln N$ increases to $\infty$ with increments tending to $0$. Proposition~\ref{prop:ex-22} combines Theorem~\ref{thm:fa}(c) with Theorem~\ref{thm:mk-ub} at $(2,2)$, and Theorem~\ref{thm:fa-lb}(a) with Corollary~\ref{cor:fa-ub} at $(1,2)$. Lemma~\ref{lem:ex-mono} does not improve these ratios: the bounds are asymptotic in $N$ and monotonicity moves no constant from one scale to another. Remark~\ref{rem:ex-limsup} explains why the comparison with Google's coefficients is stated with $\limsup$ over all $N$. The proofs are in Appendix~\ref{app:D-ex}.

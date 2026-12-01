@@ -1,0 +1,69 @@
+% v5 section: exact least expected cost (stream A, brief 10). Source drafts/v5/A/exact.tex,
+% reviewed in reviews/V5_A.md (CORRECT WITH GAPS); findings applied by the lead, see reviews/V5_A_ANSWERS.md.
+% Numerical cross-checks: drafts/v5/A/*.out and reviews/v5a_checks/*.out.
+% v9: proofs, lemmas and the definitions of P_N and Q_N are in app_B.tex (Appendix app:B-exact, app:B-small).
+
+\subsection{The least expected cost}\label{sec:exact}
+
+Throughout, $N\ge2$, $\theta=\arcsin(1/\sqrt N)\in(0,\pi/4]$, and
+\[ a=\frac\pi4-\theta,\qquad E(t)=\frac{\cos2t+\cos2\theta}{2\sin2\theta},\qquad m=m(N)=\Bigl\lceil\frac\pi{8\theta}-\frac12\Bigr\rceil,\qquad L(N)=m+E(2m\theta). \]
+So $m$ is the least integer $\ge0$ with $(2m+1)\theta\ge\pi/4$, and
+\begin{equation}\label{eq:ex-L}
+L(N)=m+\frac{\cos(4m\theta)+\cos2\theta}{2\sin2\theta}=m+\frac{\cos((2m+1)\theta)\cos((2m-1)\theta)}{\sin2\theta}.
+\end{equation}
+Let $T^*_{\mathrm{avg}}(N)$ and $T^*_{\max}(N)$ be as in Corollary~\ref{prop:ub-exact}. That they are attained for $N\ge7$ is part of Theorem~\ref{thm:ex-main}(iii).
+
+\begin{theorem}[the least expected cost]\label{thm:ex-main}
+\begin{enumerate}
+\item[(i)] For every $N\ge2$, every zero-error adaptive query algorithm has $T_{\mathrm{avg}}\ge L(N)$.
+\item[(ii)] For every $N\ge7$ the algorithm $\mathcal P_N$ of Definition~\ref{def:ex-alg} below is zero-error and has $T_x=L(N)$ for every $x\in[N]$.
+\item[(iii)] Hence $T^*_{\mathrm{avg}}(N)=T^*_{\max}(N)=L(N)$ for every $N\ge7$, and also for $N=4$, where $L(4)=1$.
+\end{enumerate}
+\end{theorem}
+
+Part (iii) follows from (i) and (ii), since $T_{\mathrm{avg}}\le\max_xT_x$ for every algorithm; at $N=4$, $\theta=\pi/6$, $m=1$, $E(\pi/3)=0$, so $L(4)=1$, which the one-query algorithm of Section~\ref{sec:s-not} attains. Values: $L(7)=1.524891$, $L(10)=1.9$ exactly, $L(16)=2.453865$, $L(64)=5.087498$, $L(1024)=20.552533$ (part (P) of the ancillary file \texttt{exact/verify\_potential.py}).
+% The values at N = 5, 6 are discussed in Remark rem:ex-small; Theorem (iii) does not cover them.
+
+For (ii), the $\pi/4$ loop $\mathcal P_N$ makes $m$ Grover iterations, which bring the angle to $(2m+1)\theta\in[\pi/4,\pi/4+2\theta)$. An entry measurement on a flag qubit halts with probability $p_e$ and otherwise leaves the Grover state at the angle $\pi/4$. Then each round makes one Grover iteration (to the angle $\pi/4+2\theta$) and one measurement that halts with probability $p$ and otherwise returns the state to the angle $\pi/4$. The unitaries before the measurements exist by the Gram-matrix argument of Section~\ref{sec:reset}, and the cost is $m+(1-p_e)/p=L(N)$. For (i), let $\omega_v=\arccos\sqrt{C_v/W_v}$ be the angle between the branch family at a node $v$ and the constant families. One query increases $\omega$ by at most $2\theta$ (Lemma~\ref{lem:ex-query}, which sharpens Lemma~\ref{lem:s-query}). An explicit piecewise potential $G(\omega)$ with $G(0)=L(N)$ and $G(\pi/2-\theta)=0$ drops by at most $1$ per such step, and $g(r)=G(\arccos\sqrt r)$ is convex. The potential argument of Theorem~\ref{thm:S} then gives $T_{\mathrm{avg}}\ge L(N)$; zero error enters at the halt nodes, where $C_v/W_v=1/N$. In the Grover region the step inequality is an equality, which is why $\mathcal P_N$ attains the bound. The full proof is in Appendix~\ref{app:B-exact}.
+
+\begin{corollary}[expansion]\label{cor:ex-exp}
+Let $N\ge7$ and $\varepsilon=m-\frac\pi{8\theta}+\frac12\in[0,1)$. Then
+\[ T^*_{\mathrm{avg}}(N)=\frac\pi{8\theta}-\frac12+\varepsilon+\frac12\cot2\theta+\frac{\sin(2\theta(1-2\varepsilon))}{2\sin2\theta}, \]
+and, with a remainder bounded uniformly in $\varepsilon$,
+\[ T^*_{\mathrm{avg}}(N)=\gam\sqrt N-\Bigl(\frac\pi{48}+\frac38\Bigr)\frac1{\sqrt N}+\frac43\,\varepsilon(1-\varepsilon)(1-2\varepsilon)\,\frac1N+O\bigl(N^{-3/2}\bigr). \]
+So the coefficient of $1/\sqrt N$ in $T^*_{\mathrm{avg}}(N)-\gam\sqrt N$ is $-(\pi/48+3/8)=-0.4404498\ldots$, and the next term oscillates with amplitude at most $\frac43\max_{[0,1]}\lvert\varepsilon(1-\varepsilon)(1-2\varepsilon)\rvert=\frac2{9\sqrt3}=0.1283\ldots$.
+\end{corollary}
+
+The first formula is \eqref{eq:ex-L} with $\cos(4m\theta)=\sin(2\theta(1-2\varepsilon))$; the expansion follows from Taylor's theorem in $2\theta$ and $\theta=N^{-1/2}+\frac16N^{-3/2}+O(N^{-5/2})$. The full proof and numerical checks are in Appendix~\ref{app:B-exact}.
+
+\begin{remark}[relation to $\mathcal R_j$]\label{rem:ex-rj}
+$\mathcal R_j$ loops between the Grover angles $\varphi_j$ and $\varphi_{j+1}$; $\mathcal P_N$ loops between $\pi/4$ and $\pi/4+2\theta$, which are not Grover angles in general, and pays for this with one entry measurement. By Theorem~\ref{thm:ex-main}(i), $T(\mathcal R_j)\ge L(N)$ for every admissible $j$. Computed at every integer $11\le N\le10^4$: $T(\mathcal R_{j^*})-L(N)$ is positive, it is $6.8\times10^{-4}$ at $N=16$, and its least value is $3.6\times10^{-10}$ (at $N=9612$); and $(T(\mathcal R_{j^*})-L(N))/\theta\le0.5001$ for $16\le N\le10^6$. The difference is small when $(2m+1)\theta$ is close to $\pi/4$: then $p_e\approx0$, $\pi/4$ is close to a Grover angle, and $\mathcal P_N$ is close to a reset loop.
+\end{remark}
+
+\begin{remark}[small $N$]\label{rem:ex-small}
+For $N=2,3$ the bound $L(N)$ is $0.5$ and $0.764$, below the trivial bound $1$ of Lemma~\ref{lem:s-one}, which is attained. For $N=5,6$ the loop at $\pi/4$ does not exist ($\pi/4+2\theta>\pi/2$, so $c_\ell<0$), and Theorem~\ref{thm:ex-main} gives only $T^*_{\mathrm{avg}}\ge L(5)=1.2$ and $T^*_{\mathrm{avg}}\ge L(6)=1.372678$. The least costs are $29/24$ and $11/8$ (Theorem~\ref{thm:sm} below).
+\end{remark}
+
+% v5: N = 5, 6 (stream A step 2). Source drafts/v5/A/small/small.tex, review reviews/V5_A_SMALL.md (CORRECT, 5 optional findings applied, see reviews/V5_A_SMALL_ANSWERS.md).
+\subsection{The least expected cost for $N=5$ and $N=6$}\label{sec:small}
+
+Let $N\in\{5,6\}$, $\theta=\arcsin(1/\sqrt N)$, and let $c(\varphi)=\cos\varphi\cos(\varphi-2\theta)/\cos^2\theta$ as in Lemma~\ref{lem:rs-gram}. Put
+\[ r_h=\frac1N,\qquad r_1=\cos^22\theta,\qquad r_e=\sin^23\theta,\qquad k=\frac1{r_e-r_h},\qquad \lambda=k\,(r_1-r_h). \]
+Using $\sin\theta=1/\sqrt N$, the multiple-angle formulas give the following exact values.
+\begin{center}
+\begin{tabular}{c|ccccc|ccc|ccc}
+$N$ & $\sin2\theta$ & $\cos4\theta$ & $\sin4\theta$ & $\sin6\theta$ & $\frac{\sin6\theta}{\sin2\theta}$ & $r_h$ & $r_1$ & $r_e$ & $k$ & $c(3\theta)$ & $c(\frac\pi2-2\theta)$\\\hline
+$5$ & $\frac45$ & $-\frac7{25}$ & $\frac{24}{25}$ & $\frac{44}{125}$ & $\frac{11}{25}$ & $\frac15$ & $\frac9{25}$ & $\frac{121}{125}$ & $\frac{125}{96}$ & $\frac15$ & $\frac{24}{25}$\\
+$6$ & $\frac{\sqrt5}3$ & $-\frac19$ & $\frac{4\sqrt5}9$ & $\frac{7\sqrt5}{27}$ & $\frac79$ & $\frac16$ & $\frac49$ & $\frac{49}{54}$ & $\frac{27}{20}$ & $\frac13$ & $\frac89$
+\end{tabular}
+\end{center}
+Hence $\lambda=\frac5{24}$ for $N=5$ and $\lambda=\frac38$ for $N=6$, and in both cases $\lambda=c(3\theta)/c(\frac\pi2-2\theta)$, $0<r_h<r_1<r_e<1$, $\sin4\theta>0$ and $0<\sin6\theta<\sin2\theta$ (part~E of \texttt{anc/exact/g\_check.py}).
+
+\begin{theorem}[$N=5,6$]\label{thm:sm}
+For $N=5$ and $N=6$, every zero-error adaptive query algorithm has $T_{\mathrm{avg}}\ge1+\lambda$, and the algorithm $\mathcal Q_N$ of Definition~\ref{def:sm-alg} is zero-error with $T_x=1+\lambda$ for every $x$. Hence
+\[ T^*_{\mathrm{avg}}(5)=T^*_{\max}(5)=\frac{29}{24},\qquad T^*_{\mathrm{avg}}(6)=T^*_{\max}(6)=\frac{11}8. \]
+\end{theorem}
+
+With Theorem~\ref{thm:ex-main} and the values $1$ for $N\le4$, this determines $T^*_{\mathrm{avg}}(N)=T^*_{\max}(N)$ for every $N\ge2$. The values exceed $L(5)=\frac65$ by $\frac1{120}$ and $L(6)=1.372678$ by $0.002322$.
+
+The algorithm $\mathcal Q_N$ makes one Grover iteration, an entry measurement that halts with probability $p=1-\lambda$ and otherwise leaves the Grover state at the angle $\frac\pi2-2\theta$, and one more Grover iteration, which reaches $\ket x$, followed by a measurement of the address; so $T_x=2-p$. The lower bound runs the proof of Theorem~\ref{thm:ex-main}(i) with a different potential $g_N$, which is $0$ on $[0,1/N]$, affine on $[1/N,\sin^23\theta]$ and $1+k(\rho(r)-r_h)$ above, with $\rho(\cos^2\omega)=\cos^2(\omega+2\theta)$. The potential of Theorem~\ref{thm:ex-main} is not tight here because it is negative for $C/W<1/N$, where no halt node lies (Remark~\ref{rem:sm-why}). The full proof is in Appendix~\ref{app:B-small}.

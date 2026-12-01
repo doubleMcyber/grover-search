@@ -1,0 +1,75 @@
+% v9 (writer E): condensed from versions/v8/sections/fa_ub.tex; proofs, lemmas and remarks on proofs in app_E.tex.
+\section{Find-all: upper bounds}\label{sec:fa-ub}
+
+We keep the find-all setting and $\mathrm{opt}(m,k,N)$ of Section~\ref{sec:findall}, with $H=H_m=(\C^N\otimes\C^2)^{\otimes m}\otimes K$, $G_S=O_S^{(m)}$ (Lemma~\ref{lem:par}; one query node is one round of $m$ parallel calls) and output $z$ correct for $S$ if and only if $D(z)=S$; $\cS$ is the family of $k$-subsets of $[N]$.
+
+\paragraph{The common construction.} Each bound comes from an explicit zero-error algorithm $\mathcal A_N(P)$ built from a finite list $P$ of real parameters, a \emph{schedule} or \emph{plan}. Apart from the oracle its operators do not depend on $S$. The main ones are built from orthogonal projectors $\mathsf P$ onto subspaces that are invariant under relabelling the addresses: reflections, which alternate with oracle rounds as Grover-type walks, and instruments $\mathsf E_0=I-(1-\cos b)\mathsf P$, $\mathsf E_1=\sin b\,\mathsf P$ that measure $\mathsf P$ weakly. The outcome $\mathsf E_1$ is a \emph{click}. For fixed $S$ the branch vector stays in a subspace of dimension at most $5$ of functions invariant under the permutations that fix $S$, where all these operators are explicit orthogonal matrices or contractions in a fixed orthonormal basis. One \emph{attempt} is then a recursion for a real vector $x$: walks rotate $x$ and clicks remove weight from one coordinate. A click measures the address registers and checks the result with a verification round. The branch then halts with the correct output, continues with a search for the marked items not yet found (Sections~\ref{sec:cells-ub} and~\ref{sec:c4-ub}), or restarts; so does every attempt that ends without a click. Two quantities of an attempt determine the cost: a \emph{survival} sum of squared norms $|x|^2$ over the rounds, which, multiplied by the block lengths, gives its expected number of rounds, and its \emph{cumulative} click weight. Summing the geometric series over restarts gives the exact cost, the same for every $S$. One round rotates $x$ by an angle of order $1/\sqrt N$ and a walk has a rounded multiple of $\sqrt N$ rounds, so as $N\to\infty$ the recursion converges to a \emph{limit model} that does not depend on $N$, whose value $F(P)$ is the leading coefficient. Angle lemmas compare the rotation angles and axes at finite $N$ with their limits, perturbation lemmas carry these errors through the recursion, and the result is an explicit bound $B_N(P)=O(1/\sqrt N)$ on $|T(\mathcal A_N(P))/\sqrt N-F(P)|$. It decreases in $N$, so one interval evaluation at $N_0$ covers every $N\ge N_0$. A superscript ${}^{(*)}$ marks an interval enclosure computed with outward rounding. Proofs, plan files and numerical checks are in Appendix~\ref{app:E}.
+
+The results are:
+\begin{center}
+\begin{tabular}{cccc}
+ $(m,k)$ & our limit $\le$ & Google's coefficient $\ge$ & $N_0$\\\hline
+ $(1,2)$ & $1.0180795584327081$ & $1.0180814996312331$ & $10^{24}$\\
+ $(2,2)$ & $0.60580584488964808561$ & $0.63207351709193474069$ & $2\times10^7$\\
+ $(4,2)$ & $0.37508079232045322702$ & $0.39644468428875118803$ & $19{,}952{,}623{,}150$\\
+ $(8,2)$ & $0.25382279827904891365$ & $0.26787190479425897004$ & $63{,}095{,}734{,}449$\\
+ $(2,4)$ & $0.98050057078697317945$ & $0.98295935217652495420$ & $7{,}943{,}282{,}347{,}243$\\
+ $(4,4)$ & $0.51456322814035277547$ & $0.53685261225680687407$ & $125{,}892{,}541{,}180$
+\end{tabular}
+\end{center}
+Our limit is the upper end of an enclosure of $F(P)$. Google's coefficient is, at $(1,2)$, the attempt coefficient $\tau\,\mathrm{surv}(P_G)/(2\sqrt2)$ of its schedule (Corollary~\ref{cor:fa-ub} and Remark~\ref{rem:fa-ub-google}) and, at the other cells, the coefficient $c_G(m,k)$ certified by its Lean theorem (Remark~\ref{rem:mk-ub-google}); the table gives lower ends of enclosures. For $N\ge N_0$ the cost of $\mathcal A_N(P)$ is below Google's coefficient times $\sqrt N$ (Corollary~\ref{cor:fa-ub}, Theorems~\ref{thm:mk-ub}, \ref{thm:cu-ub} and~\ref{thm:c4-ub}).
+
+\subsection{One slot and two marked items}
+
+Here $m=1$, $k=2$ and $N\ge4$.
+
+\paragraph{Pulse schedules and the limit coefficient.} A \emph{schedule} $P$ is a real number $\tau>0$ and a finite list of angle pairs $(a_t,b_t)_{0\le t<T}$. (Google's schedule \cite{gdm,specs} and the schedules of this section are given by integers: $a_t=2\arctan(u_t/D_c)$, $b_t=2\arctan(v_t/D_c)$, so that $\cos a_t=(D_c^2-u_t^2)/(D_c^2+u_t^2)$ and $\sin a_t=2u_tD_c/(D_c^2+u_t^2)$ are rational.) For a pair of angles $\varphi=(\varphi_0,\varphi_1)$ let $R(\varphi)$ be the rotation of $\R^4$ by $\varphi_0$ in the coordinates $(0,1)$ and by $\varphi_1$ in the coordinates $(2,3)$, so $(R(\varphi)x)_1=\sin\varphi_0\,x_0+\cos\varphi_0\,x_1$ and $(R(\varphi)x)_3=\sin\varphi_1\,x_2+\cos\varphi_1\,x_3$. Put $x^{(0)}=(1,0,0,0)$ and, for $t<T$,
+\begin{equation}\label{eq:fa-ub-rec}
+ y^{(t)}=R(\varphi)x^{(t)},\qquad x^{(t+1)}=\bigl(y_0,\ \cos a_t\,y_1-\sin a_t\,y_2,\ \sin a_t\,y_1+\cos a_t\,y_2,\ \cos b_t\,y_3\bigr),\qquad p_t=\sin^2b_t\,\bigl(y^{(t)}_3\bigr)^2,
+\end{equation}
+where $y=y^{(t)}$ in the middle formula. Let $\mathrm{cum}_\varphi=\sum_{t<T}p_t$ and $\mathrm{surv}_\varphi=\sum_{t<T}\bigl(1-\sum_{j<t}p_j\bigr)$. Since $R(\varphi)$ and the rotation by $a_t$ are orthogonal, $\norm{x^{(t+1)}}^2=\norm{x^{(t)}}^2-p_t$, so
+\begin{equation}\label{eq:fa-ub-norm}
+ \sum_{j<t}p_j=1-\norm{x^{(t)}}^2,\qquad \mathrm{cum}_\varphi=1-\norm{x^{(T)}}^2\in[0,1],\qquad \mathrm{surv}_\varphi=\sum_{t<T}\norm{x^{(t)}}^2\le T.
+\end{equation}
+The \emph{limit model} is $\varphi=(\tau,\tau/\sqrt2)$; write $\mathrm{cum}(P)$, $\mathrm{surv}(P)$ for its values and, if $\mathrm{cum}(P)>0$,
+\[ F(P)=\frac{\tau\,\mathrm{surv}(P)}{2\sqrt2\,\mathrm{cum}(P)}. \]
+This is the recursion of Google's limit model, as we read it (re-implemented in \texttt{fa\_ub/cert\_check.py}); $\tau\,\mathrm{surv}(P)/(2\sqrt2)$ is the limit coefficient of one attempt of the schedule, and $F(P)$ is that coefficient divided by the probability that the attempt ends with a click.
+
+\paragraph{The algorithm.} The algorithm $\mathcal A_N(P)$ (Definition~\ref{def:fa-ub-alg}) takes $K=\C^N$ as a second address register and keeps the marker in $\ket-$. Put $\theta_0=2\arcsin\sqrt{2/N}$, $\theta_1=2\arcsin\sqrt{1/(N-2)}$, $q_N=(N-3)/(N-1)$ and $K_N=\lfloor\tau/\theta_0+\frac12\rfloor+1$. Pulse $t$ is $K_N$ rounds of a query followed by a reflection $\mathsf D$, a rotation $\mathsf W(a_t)$, and a click instrument with angle $b_t$. A click measures both registers, giving an ordered pair $(y,z)$, and two verification queries check $y$ and $z$. On the four-dimensional space $W_S$ of vectors fixed by the permutations that fix $S$, the $K_N$ rounds act as $R(K_N\theta_0,K_N\theta_1)$ (Lemma~\ref{lem:fa-ub-four}), so an attempt runs the recursion \eqref{eq:fa-ub-rec} with $\varphi=(K_N\theta_0,K_N\theta_1)$.
+
+\begin{theorem}[exact cost and zero error]\label{thm:fa-ub-cost}
+Let $N\ge4$ and let $\mathrm{surv}_N,\mathrm{cum}_N$ be the values of \eqref{eq:fa-ub-rec} for $\varphi=(K_N\theta_0,K_N\theta_1)$. If $\mathrm{cum}_N>0$, then $\mathcal A_N(P)$ is zero-error, and for every $S\in\cS$
+\[ T_S=T_{\mathrm{avg}}=\frac{K_N\,\mathrm{surv}_N+2\,\mathrm{cum}_N}{q_N\,\mathrm{cum}_N}. \]
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+On the no-click path the branch vector before pulse $t$ is $(\sum_jx^{(t)}_jb_j)\otimes\ket-$ in a basis $b_0,\dots,b_3$ of $W_S$, so each query of pulse $t$ has weight $\norm{x^{(t)}}^2$ and the click of pulse $t$ has weight $p_t$. The click branch measures an ordered pair equal to $S$ with weight $q_Np_t$, and the two verification queries reject every other pair. Restarts pass the remaining weight to fresh copies. So one attempt has query weight $K_N\mathrm{surv}_N+2\mathrm{cum}_N$ and halt weight $q_N\mathrm{cum}_N$, and the geometric series over restarts gives the ratio. The full proof is in Appendix~\ref{app:E-12}.
+\end{proof}
+
+As $N\to\infty$, $K_N\theta_0\to\tau$ and $K_N\theta_1\to\tau/\sqrt2$, which is why the limit model takes $\varphi=(\tau,\tau/\sqrt2)$. Lemma~\ref{lem:fa-ub-angles} bounds the angle error by an explicit $\bar\delta_N=O(N^{-1/2})$ and $|K_N/\sqrt N-\tau/(2\sqrt2)|$ by $e_N$; $T$ is the number of pulses of $P$.
+
+\begin{theorem}[the limit]\label{thm:fa-ub-limit}
+Let $P$ be a schedule with $\mathrm{cum}(P)>0$, and write $\mathrm{cum}=\mathrm{cum}(P)$, $\mathrm{surv}=\mathrm{surv}(P)$, $k_0=\tau/(2\sqrt2)$. For every $N\ge4$ with $2T\bar\delta_N<\mathrm{cum}$ we have $\mathrm{cum}_N>0$, so Theorem~\ref{thm:fa-ub-cost} applies, and
+\[ \Bigl|\frac{T(\mathcal A_N(P))}{\sqrt N}-F(P)\Bigr|\le B_N(P)=\frac{(k_0+e_N)\rho_N+e_N\,\mathrm{surv}/\mathrm{cum}}{q_N}+\frac2{q_N\sqrt N}+\frac{2F(P)}{N-3}, \]
+where $\rho_N=\dfrac{T(T-1)\bar\delta_N}{\mathrm{cum}-2T\bar\delta_N}+\dfrac{2T\bar\delta_N\,\mathrm{surv}}{(\mathrm{cum}-2T\bar\delta_N)\,\mathrm{cum}}$. In particular $T(\mathcal A_N(P))/\sqrt N=F(P)+O(1/\sqrt N)$, with a constant depending on $T,\tau,\mathrm{surv},\mathrm{cum}$, and $B_N(P)$ is decreasing in $N$ on the range where it is defined.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+Each pulse is an orthogonal map followed by a contraction, so an angle error $\delta$ moves $x^{(t)}$ by at most $t\delta$, $\mathrm{cum}$ by at most $2T\delta$ and $\mathrm{surv}$ by at most $T(T-1)\delta$ (Lemma~\ref{lem:fa-ub-pert}). Inserting these bounds and the bound on $K_N/\sqrt N$ into the formula of Theorem~\ref{thm:fa-ub-cost}, with $q_N^{-1}-1=2/(N-3)$, gives $B_N(P)$. The full proof is in Appendix~\ref{app:E-12}.
+\end{proof}
+
+\begin{corollary}[the find-all constant at $(1,2)$]\label{cor:fa-ub}
+For every schedule $P$ with $\mathrm{cum}(P)>0$,
+\[ \limsup_{N\to\infty}\frac{\mathrm{opt}(1,2,N)}{\sqrt N}\ \le\ F(P). \]
+For the schedule $P_8$ of $21{,}600$ pulses with $\tau=1/1600$ and $D_c=10^{15}$ (ancillary file \texttt{fa\_ub/pulses\_P8.json}), and Google's schedule $P_G$ of $2{,}700$ pulses with $\tau=1/200$, $D_c=10^9$ \cite{gdm,specs} (the $30$ pulse chunks of \texttt{LongTailM1K2Only.lean}; ancillary file \texttt{fa\_ub/google\_pulses.json}),
+\begin{multline*} \limsup_{N\to\infty}\frac{\mathrm{opt}(1,2,N)}{\sqrt N}\ \le\ F(P_8)\ \le\ 1.0180795584327081^{(*)}\\ <\ 1.0180814996312331^{(*)}\ \le\ \frac{\tau\,\mathrm{surv}(P_G)}{2\sqrt2}\ \le\ F(P_G), \end{multline*}
+and $\mathrm{opt}(1,2,N)/\sqrt N\le T(\mathcal A_N(P_8))/\sqrt N<1.0180814996312331$ for every $N\ge10^{24}$.
+\end{corollary}
+
+\begin{proof}[Proof sketch]
+The first claim follows from Theorems~\ref{thm:fa-ub-cost} and~\ref{thm:fa-ub-limit}. The starred numbers are enclosures of $F(P_8)$ and of $\tau\,\mathrm{surv}(P_G)/(2\sqrt2)$ computed from the integer pulse lists, and $F(P_G)\ge\tau\,\mathrm{surv}(P_G)/(2\sqrt2)$ because $\mathrm{cum}(P_G)\le1$. For the last claim, $B_{10^{24}}(P_8)$ is below the margin between the starred numbers and $B_N$ decreases in $N$. The full proof is in Appendix~\ref{app:E-12}.
+\end{proof}
+
+\begin{remark}[what the comparison with Google uses]\label{rem:fa-ub-google}
+Corollary~\ref{cor:fa-ub} compares two numbers computed from explicit pulse lists; it does not use Google's cost accounting (the Bellman inequality of its Lean file) or its certificates. Read as ``Google's schedule run in $\mathcal A_N$'', the comparison is $F(P_8)<F(P_G)$, entirely inside this subsection. Read as ``Google's program'', it needs a lower bound on that program's cost. If every attempt of that program runs the Grover blocks of the schedule until a click, as we read its Bellman inequality ($V_2\ge(K\,\mathrm{surv}+2+\sum_hp_hV(2-h))/p_{\mathrm{Succ}}$), then its leading coefficient is at least $\tau\,\mathrm{surv}(P_G)/(2\sqrt2)$; we did not check that reading against the circuit. The value $1.0180815$, which an earlier stage of this project conjectured for $c(1,2)$, is $\tau\,\mathrm{surv}(P_G)/(2\sqrt2)$ rounded, and it is at least the starred lower end under each reading.
+\end{remark}

@@ -1,0 +1,141 @@
+% versions/v5/sections/costs.tex -- stream C (brief 10), from drafts/v5/C/costs.tex (worker v5c_proof, 2026-11-26 PST).
+% Review reviews/V5_C.md: CORRECT WITH GAPS, 3 required and 8 optional findings, all applied
+% (reviews/V5_C_ANSWERS.md).  Renames against the draft: G(t) -> \bar P(t), c_m -> \eta_m, c_0 -> c_*,
+% L(k) -> B(k), prior p_x, \mu -> q_x, q.  Numerical checks: anc/costs/sanity.py, anc/costs/eps_bounds.py.
+% Literature statements checked against the arXiv texts on 2026-11-26: bbht Theorem 7, dh Theorem 9,
+% montanaro Propositions 2.1 and 2.4.
+% v9: lemmas and proofs are in app_B.tex (Appendix app:B-costs).
+
+\section{Other measures of cost}\label{sec:costs}
+
+Notation is that of Section~\ref{sec:standard}: $\theta=\arcsin(1/\sqrt N)$, $\beta=\arcsin(2/\sqrt N)$, $\kappa=2/\beta$, $\gam=\pi/8+1/4$, and $W_v,\mu_v,C_v$, $\varphi_v=\arccos\sqrt{C_v/W_v}$ as in Lemma~\ref{lem:s-mean}. Proofs are in Appendix~\ref{app:B-costs}.
+
+\subsection{The number of queries as a random variable}\label{sec:co-law}
+
+For a node $v$ of an algorithm of Definition~\ref{def:s-alg} let $a(v)$ be the number of query nodes among the proper ancestors of $v$. Put
+\[ P_x(Q_x>t)=\sum\{p_x(v): v\text{ a query node},\ a(v)=t\},\qquad t=0,1,2,\dots, \]
+the probability that the run with marked item $x$ makes more than $t$ queries, and $\bar P(t)=\frac1N\sum_xP_x(Q_x>t)$. The sum is at most $1$, and grouping the query nodes by $a(v)$ gives
+\begin{equation}\label{eq:co-tail}
+T_x=\sum_{t\ge0}P_x(Q_x>t),\qquad T_{\mathrm{avg}}=\sum_{t\ge0}\bar P(t).
+\end{equation}
+For a zero-error algorithm these tails define a probability distribution on $\{0,1,2,\dots\}$ with mean $T_x$ (Appendix~\ref{app:B-costs}).
+
+\begin{proposition}[the law of the query count of $\mathcal R_j$]\label{prop:co-law}
+Let $N\ge4$, $j$ admissible and $p=p_j$. For every $x\in[N]$ and every integer $t\ge0$,
+\[ P_x(Q_x>t)=1\ (t\le j),\qquad P_x(Q_x>j+t)=(1-p)^t\ (t\ge0),\qquad P_x(Q_x=j+1+k)=p(1-p)^k\ (k\ge0). \]
+So $Q_x=j+1+K$ with $K$ geometric on $\{0,1,\dots\}$ with parameter $p$, and
+\[ \mathbb E\,Q_x=j+\frac1p,\qquad \operatorname{Var}Q_x=\frac{1-p}{p^2},\qquad \operatorname{med}Q_x=j+\Bigl\lceil\frac{\ln2}{-\ln(1-p)}\Bigr\rceil\ (p<1),\quad \operatorname{med}Q_x=j+1\ (p=1), \]
+where $\operatorname{med}$ is the least $m$ with $P_x(Q_x>m)\le\frac12$. For $j=j^*=\lfloor\pi/(8\theta)\rfloor$ and $N\to\infty$: $p\sqrt N\to4$, $\sqrt{\operatorname{Var}Q_x}/\sqrt N\to\frac14$ and $\operatorname{med}Q_x/\sqrt N\to\frac\pi8+\frac{\ln2}4\approx0.5660$.
+\end{proposition}
+
+This is read off the branch weights of Lemma~\ref{lem:rs-run}. So the reset loop has the optimal mean to $O(1/\sqrt N)$, but its query count spreads over a range of order $\sqrt N$.
+
+\subsection{Quantiles of the query count}\label{sec:co-quant}
+
+\begin{theorem}[quantiles]\label{thm:co-quant}
+Let $N\ge16$, $\delta\in(0,1)$ and $u=\arccos\sqrt\delta=\pi/2-\arcsin\sqrt\delta\in(0,\pi/2)$. For an algorithm $A$ let $t^{\mathrm{avg}}_\delta(A)$ be the least $t$ with $\bar P(t)\le\delta$ and $t^{\max}_\delta(A)$ the least $t$ with $\max_xP_x(Q_x>t)\le\delta$; so $t^{\mathrm{avg}}_\delta\le t^{\max}_\delta$.
+\begin{enumerate}
+\item[(i)] Every zero-error algorithm has $\bar P(t)\ge\cos^2(\min(\theta+t\beta,\pi/2))/(1-1/N)$ for every $t$, hence
+\[ t^{\mathrm{avg}}_\delta(A)\ \ge\ \Bigl\lceil\frac{u-\theta}\beta\Bigr\rceil\ \ge\ \frac u2\sqrt N-0.51-\frac\pi{\sqrt N}. \]
+\item[(ii)] If $\delta\ge1/N$, the zero-error algorithm $\mathcal A^*_j$ below with $j=\max(0,\lceil(u/\theta-1)/2\rceil)$ has $\max_xP_x(Q_x>j+1)\le\delta$, hence
+\[ t^{\max}_\delta(\mathcal A^*_j)\ \le\ j+1\ \le\ \frac u{2\theta}+\frac32\ \le\ \frac u2\sqrt N+\frac32. \]
+\end{enumerate}
+So the least $\delta$-quantile, in either form, lies in $[\frac u2\sqrt N-0.51-\pi/\sqrt N,\ \frac u2\sqrt N+\frac32]$ for $\delta\in[1/N,1)$, and equals $\frac{\pi/2-\arcsin\sqrt\delta}{2\theta}+O(1)$ uniformly in $\delta\in[1/N,1)$, since $0\le\frac u2\sqrt N-\frac u{2\theta}\le\frac\pi{4\sqrt N}$.
+\end{theorem}
+
+For (i), a fixed-query bound proved directly in the adaptive model (Lemma~\ref{lem:co-fixed}: after $t$ queries the average probability of a correct halt is at most $\sin^2(\min(\theta+t\beta,\pi/2))$) is applied to the algorithm truncated after $t$ queries (Lemma~\ref{lem:co-trunc}). Its proof is an induction over the tree with a concave potential $P_m(C,W)$, using the halting capacity of a node (Lemma~\ref{lem:co-cap}) and the query step of Lemma~\ref{lem:s-query}. For (ii), $\mathcal A^*_j$ repeats rounds of $j$ Grover iterations, an address measurement and one verifying query. The full proof is in Appendix~\ref{app:B-costs}.
+
+\begin{remark}[what is not proved]\label{rem:co-zalka}
+Dohotaru and H{\o}yer \cite[Theorem~9]{dh} prove, for algorithms that make $T$ queries and then one final measurement, that success probability $\sin^2\Theta_T$ needs $T\ge(\Theta_T-\Theta)/(2\Theta)$ with $\Theta=\arcsin(1/\sqrt N)$; that is, success at most $\sin^2((2T+1)\theta)$. Their angle step is $2\theta$; Lemma~\ref{lem:co-fixed} has $\beta=\arcsin(2/\sqrt N)>2\theta$, because it is proved in the adaptive model of Definition~\ref{def:s-alg} directly, with no deferral of measurements. The angle $\theta+t\beta=(2t+1)\theta+t(\beta-2\theta)$, with $t(\beta-2\theta)=O(t/N^{3/2})$, costs $O(1/\sqrt N)$ in the quantile, inside the $O(1)$ window above. We did not prove the bound with $2\theta$ in the adaptive model.
+\end{remark}
+
+\begin{remark}[the tail sum]\label{rem:co-tailsum}
+By \eqref{eq:co-tail} and Theorem~\ref{thm:co-quant}(i), every zero-error algorithm has $T_{\mathrm{avg}}=\sum_t\bar P(t)\ge\sum_t\cos^2(\min(\theta+t\beta,\pi/2))\ge\frac1\beta\int_\theta^{\pi/2}\cos^2=\frac1\beta\bigl(\frac\pi4-\frac\theta2-\frac{\sin2\theta}4\bigr)=\frac\pi8\sqrt N+O(1)$ ($\cos^2$ decreases on $[\theta,\pi/2]$). This is the constant $\pi/8$ of the fixed-query route, below $\gam$ (at $N=2^{20}$ the closed form is $0.39221\sqrt N$ and the sum $0.39270\sqrt N$; \texttt{costs/sanity.out}). The quantile bound controls the shape of the law of $Q_x$, not its mean.
+\end{remark}
+
+\subsection{Bounded error}\label{sec:co-eps}
+
+Let $f(s)=G\bigl(\max(\arcsin\sqrt s-\theta,0)\bigr)$ for $s\in[0,1]$, with $G$ as in Lemma~\ref{lem:s-G}, and let $\hat f$ be the least concave majorant of $f$ on $[0,1]$. Since $G$ is continuous and nonincreasing, $f$ is continuous and nonincreasing, $f(0)=\gam$ and $f(1)=G(\pi/2-\theta)=\frac12\sin^2\theta=\frac1{2N}$ ($\pi/2-\theta\ge\pi/4$). Lemma~\ref{lem:co-fhat} shows that $\hat f$ is concave, nonincreasing and continuous, with $\hat f(0)=\gam$ and $\hat f(1)=\frac1{2N}$.
+
+\begin{theorem}[bounded error, lower bound]\label{thm:co-eps-low}
+Let $N\ge4$. Every algorithm of Definition~\ref{def:s-alg} satisfies
+\[ T_{\mathrm{avg}}\ \ge\ \kappa\bigl(\gam-\hat f(\bar s)\bigr),\qquad \bar s=\frac1N\sum_xs_x. \]
+In particular, if $\bar s\ge1-\varepsilon$ (or $s_x\ge1-\varepsilon$ for every $x$), then $T_{\mathrm{avg}}\ge\kappa(\gam-\hat f(1-\varepsilon))$.
+\end{theorem}
+
+The potential of Theorem~\ref{thm:S} is unchanged; only the end of its proof changes. By the halting capacity (Lemma~\ref{lem:co-cap}) a halt node $v$ with correct-output fraction $\sigma_v$ has potential at most $W_vf(\sigma_v)$, and concavity of $\hat f$ bounds the sum over the frontier by $\hat f(\bar s)$. The full proof is in Appendix~\ref{app:B-costs}.
+
+\begin{corollary}[zero error]\label{cor:co-zero}
+For $N\ge4$, every zero-error algorithm has $T_{\mathrm{avg}}\ge\kappa(\gam-\frac1{2N})$. This exceeds $\kappa\gam(1-\frac1N)$ of Corollary~\ref{cor:s-sharp} by $\kappa(\gam-\frac12)/N\approx0.14/\sqrt N$.
+\end{corollary}
+\begin{proof}
+$\bar s=1$ and $\hat f(1)=\frac1{2N}$ (Lemma~\ref{lem:co-fhat}).
+\end{proof}
+For $N\ge5$ the least cost itself is determined in Section~\ref{sec:exact} (Theorems~\ref{thm:ex-main} and~\ref{thm:sm}); Corollary~\ref{cor:co-zero} is recorded for comparison with the bounded-error bounds below. With $c_*=\gam/(2\gam-1)\approx2.251938$, Lemma~\ref{lem:co-lin} gives $\hat f(s)\le\gam(1-s)+c_*/N$ for $N\ge10$, and hence:
+
+\begin{corollary}\label{cor:co-eps-lin}
+Let $N\ge10$. Every algorithm of Definition~\ref{def:s-alg} satisfies
+\[ T_{\mathrm{avg}}\ \ge\ \kappa\Bigl(\gam\bar s-\frac{c_*}N\Bigr)\ \ge\ \gam\bar s\sqrt N-\frac{4\gam+c_*}{\sqrt N}\ \ge\ \gam\bar s\sqrt N-\frac{4.83}{\sqrt N}. \]
+\end{corollary}
+
+The linear form beats the remark after Theorem~\ref{thm:S}, $\kappa\gam(2\bar s-1-2/N)$, exactly when $\gam(1-\bar s)\ge(c_*-2\gam)/N$, that is $1-\bar s\ge(c_*-2\gam)/(\gam N)\approx1.504/N$; at $\bar s=1$ Corollary~\ref{cor:co-zero} beats it. At $\bar s\le1/2$ the remark is void while Corollary~\ref{cor:co-eps-lin} still gives $\gam\bar s\sqrt N-O(1/\sqrt N)$.
+
+\begin{proposition}[mixture]\label{prop:co-mix}
+Let $N\ge16$ and $0\le\varepsilon\le1-1/N$, and put $q=1-\varepsilon N/(N-1)\in[0,1]$. The algorithm whose root is an operation node with the operators $\sqrt q\,I$ and $\sqrt{1-q}\,I$, whose first child starts $\mathcal R_{j^*}$ and whose second child is an operation node with the $N$ operators $N^{-1/2}I$ followed by halt nodes with outputs $1,\dots,N$, has, for every $x$,
+\[ s_x=1-\varepsilon,\qquad T_x=q\,T(\mathcal R_{j^*})\le(1-\varepsilon)\Bigl(\gam\sqrt N+\frac1{10\sqrt N}\Bigr). \]
+\end{proposition}
+
+\begin{theorem}[the least expected cost with error $\varepsilon$]\label{thm:co-eps}
+For $N\ge4$ and $\varepsilon\in[0,1]$ let $T^*_{\mathrm{avg}}(N,\varepsilon)$ be the infimum of $T_{\mathrm{avg}}$ over algorithms with $\bar s\ge1-\varepsilon$, and $T^*_{\max}(N,\varepsilon)$ the infimum of $\max_xT_x$ over algorithms with $s_x\ge1-\varepsilon$ for every $x$. For $N\ge16$ and $0\le\varepsilon\le1-1/N$,
+\[ (1-\varepsilon)\gam\sqrt N-\frac{4.83}{\sqrt N}\ \le\ T^*_{\mathrm{avg}}(N,\varepsilon)\ \le\ T^*_{\max}(N,\varepsilon)\ \le\ (1-\varepsilon)\gam\sqrt N+\frac1{10\sqrt N}. \]
+So $\lvert T^*(N,\varepsilon)-(1-\varepsilon)\gam\sqrt N\rvert\le4.83/\sqrt N$ in both forms, uniformly in $\varepsilon$. The dependence on the error is the factor $1-\varepsilon$: $T^*(N,\varepsilon)-(1-2\varepsilon)\gam\sqrt N\ge\varepsilon\gam\sqrt N-4.83/\sqrt N$, which is positive once $\varepsilon N>4.83/\gam=7.52$ and grows linearly in $\varepsilon\sqrt N$.
+\end{theorem}
+\begin{proof}
+Lower: Corollary~\ref{cor:co-eps-lin} with $\bar s\ge1-\varepsilon$. Middle: the class for $T^*_{\max}$ is contained in that for $T^*_{\mathrm{avg}}$, and $T_{\mathrm{avg}}\le\max_xT_x$. Upper: Proposition~\ref{prop:co-mix}. The last sentence is the lower bound minus $(1-2\varepsilon)\gam\sqrt N$.
+\end{proof}
+% The upper side uses the interval-certified form of thm:rs-main (1/(10 sqrt N)); with the hand form
+% (3/(2 sqrt N)) the upper constant is 1.5 and the window is still within 4.83/sqrt N.
+
+The mixture is not optimal in the $1/\sqrt N$ term. A reset loop whose success branch stops at the angle $\psi$ instead of $\pi/2$ trades error for cost:
+
+\begin{proposition}[lossy reset loop]\label{prop:co-lossy}
+Let $N\ge4$, $j$ admissible and $\psi\in[\varphi_{j+1},\pi/2]$. Put $p'=(c_j-c_{j+1})/(c_j-c(\psi))$. Then $p'\in(0,1]$, and the algorithm $\mathcal R_{j,\psi}$ obtained from $\mathcal R_j$ by replacing $v_x$ with
+\[ v'_x=\sqrt{p'}\,\ket{w_x(\psi)}\ket-\ket1+\sqrt{1-p'}\,\ket{w_x(\varphi_j)}\ket-\ket0 \]
+(and $U_j$ with a unitary $U_{j,\psi}$, $U_{j,\psi}u_x=v'_x$) halts with probability one and has, for every $x$,
+\[ s_x=\sin^2\psi,\qquad T_x=j+\frac1{p'}=j+\frac{c_j-c(\psi)}{c_j-c_{j+1}}. \]
+For $\psi=\pi/2$ it is $\mathcal R_j$; for $\psi=\varphi_{j+1}$ it is $j+1$ Grover iterations followed by a measurement.
+\end{proposition}
+
+Root mixtures (Remark~\ref{rem:s-reduce}(b)) of the algorithms $\mathcal R_{j,\psi}$ and of the uniform guess achieve every point of the lower convex hull of the points $(\cos^2\psi,\ j+1/p')$ and $(1-1/N,0)$, with error and cost the same for every $x$. This hull lies below the mixture line of Proposition~\ref{prop:co-mix} by about $1.7/\sqrt N$ at $\varepsilon=0.01$ and $0.9/\sqrt N$ at $\varepsilon=0.5$ (computed, \texttt{costs/eps\_bounds.out}: $\sqrt N(\text{mixture}-\text{hull})=1.733$, $1.663$, $1.576$, $1.401$, $0.875$ at $N=4096$ for $\varepsilon=0.01,0.05,0.1,0.2,0.5$, stable from $N=1024$ to $10^6$). It improves the upper bound of Theorem~\ref{thm:co-eps} only in the $1/\sqrt N$ term.
+
+\begin{remark}[success probability $1/2$]\label{rem:co-bbht}
+Boyer, Brassard, H{\o}yer and Tapp \cite[Theorem~7]{bbht} state the lower bound $\lfloor\sin(\pi/8)\sqrt N\rfloor\approx0.383\sqrt N$ on the number of queries needed to find a uniformly random marked item with probability at least $1/2$; their proof fixes the number $r$ of queries of a run. Such a bound does not bound the expected number of queries of Definition~\ref{def:s-alg}: Proposition~\ref{prop:co-mix} with $\varepsilon=1/2$ has success exactly $1/2$ for every $x$ and expected cost at most $\frac12(\gam\sqrt N+\frac1{10\sqrt N})\approx0.321\sqrt N$.
+\end{remark}
+
+\subsection{Non-uniform priors}\label{sec:co-prior}
+
+For $X\subseteq[N]$ with $|X|=k$, call an algorithm \emph{zero-error on $X$} if $s_x=1$ for $x\in X$, and put $T^X_{\mathrm{avg}}=\frac1k\sum_{x\in X}T_x$. Let $\beta_k=\arcsin(2/\sqrt k)$ and $\kappa_k=2/\beta_k$ for $k\ge4$.
+
+\begin{theorem}[Theorem S for a subfamily]\label{thm:co-sub}
+Let $N\ge k\ge4$ and $X\subseteq[N]$ with $|X|=k$. Every algorithm of Definition~\ref{def:s-alg} (on $N$ addresses) that is zero-error on $X$ has
+\[ T^X_{\mathrm{avg}}\ \ge\ \kappa_k\Bigl(\gam-\frac1{2k}\Bigr)\ \ge\ \kappa_k\gam\Bigl(1-\frac1k\Bigr)\ \ge\ \gam\sqrt k-\frac4{\sqrt k}. \]
+The constant that becomes $\arcsin(2/\sqrt k)$ is $\beta=\arcsin(2/\sqrt N)$, in Lemma~\ref{lem:s-step} and hence in $\kappa$; $\theta$ does not enter.
+\end{theorem}
+
+The proof of Theorem~\ref{thm:S} goes through with averages over $X$ in place of averages over $[N]$ (Appendix~\ref{app:B-costs}). Put $B(1)=0$, $B(2)=B(3)=1$ and $B(k)=\max(1,\kappa_k\gam(1-1/k))$ for $k\ge4$; by Lemma~\ref{lem:co-L}, $T^X_{\mathrm{avg}}\ge B(k)\ge\gam\sqrt k-4/\sqrt k$ for every algorithm zero-error on a set $X$ of size $k$.
+
+\begin{theorem}[priors]\label{thm:co-prior}
+Let $q=(q_1\ge q_2\ge\dots\ge q_N)$ be a prior on $[N]$, labelled in nonincreasing order, $q_{N+1}=0$, and $T_A(q)=\sum_xq_xT_x$ for a zero-error algorithm $A$. With $\lambda_k=k(q_k-q_{k+1})$,
+\[ T_A(q)\ \ge\ \sum_{k=1}^N\lambda_kB(k)\ \ge\ \frac{3\gam}2\sum_xq_x\sqrt x-\Bigl(\frac{3\gam}4+4\Bigr)\sum_x\frac{q_x}{\sqrt x}\ \ge\ 0.964\sum_xq_x\sqrt x-4.49. \]
+\end{theorem}
+
+The prior is a mixture, with weights $\lambda_k$, of the uniform priors on $[k]$, and Lemma~\ref{lem:co-L} applies to each; Abel summation gives the explicit forms. The full proof is in Appendix~\ref{app:B-costs}.
+
+At the uniform prior, $\sum_xq_x\sqrt x=\frac1N\sum_x\sqrt x=\frac23\sqrt N+O(1)$, so the leading term is $\gam\sqrt N$, which Theorem~\ref{thm:rs-main} attains; the constant $3\gam/2$ cannot be raised in a bound of the form $c\sum_xq_x\sqrt x-O(1)$ valid for all priors. Montanaro \cite[Proposition~2.4]{montanaro} proves $0.206\sum_xq_x\sqrt x-1$ for the expected number of queries averaged over the prior; Theorem~\ref{thm:co-prior} has $0.964$ in place of $0.206$ at the price of the additive $4.49$ in place of $1$. At $N=10^6$ and the uniform prior the first bound of Theorem~\ref{thm:co-prior} is $642.7$, its last form $638.2$, and Montanaro's bound $136.3$ (\texttt{costs/sanity.out}, part F).
+
+\begin{proposition}[staged exact amplitude amplification]\label{prop:co-staged}
+For every prior $q$ labelled as in Theorem~\ref{thm:co-prior} there is a zero-error algorithm with
+\[ T_x\le\pi\sqrt x+\tfrac32\log_4x+\tfrac52-\tfrac\pi2\quad(x\in[N]),\qquad T(q)\le\pi\sum_xq_x\sqrt x+\tfrac32\sum_xq_x\log_4x+1\le3.94\sum_xq_x\sqrt x+1. \]
+\end{proposition}
+
+The algorithm runs exact amplitude amplification on the first $4^l$ addresses in stage $l=0,1,2,\dots$, verifies the measured address with one query, and moves to the next stage on failure (Appendix~\ref{app:B-costs}). Its constant $\pi+0.80\le3.94$ compares with $\pi e\approx8.54$ in \cite[Proposition~2.1]{montanaro}. With Theorem~\ref{thm:co-prior}, the least expected cost under a prior lies between $0.964\sum_xq_x\sqrt x-4.49$ and $3.94\sum_xq_x\sqrt x+1$.

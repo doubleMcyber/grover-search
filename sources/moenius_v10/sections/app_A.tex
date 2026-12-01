@@ -1,0 +1,439 @@
+\section{Proofs for Section~\ref{sec:standard}}\label{app:A}
+
+\paragraph{Conventions.} The depth $d(v)$ of a node is its distance from the root. Each depth level is countable (by induction on depth, a countable union of countable sets), so the tree has countably many nodes and every sum over nodes in this appendix is a sum of countably many nonnegative terms. Such sums, and sums over outcomes, Kraus indices and basis vectors of nonnegative terms, may be regrouped and exchanged with each other freely (Tonelli's theorem for counting measures); we use this without further comment. The condition $\sum_jA_{v,j}^*A_{v,j}=I$ is used only in the form $\sum_j\norm{A_{v,j}h}^2=\norm h^2$ for every $h\in H$, which it implies (take the inner product with $h$).
+
+\subsection{Reductions}\label{app:A-reduce}
+
+A \emph{generalized algorithm} has the same data as in Definition~\ref{def:s-alg}, except that the initial state is a density operator $\rho_0$ on $H$ that does not depend on $x$, and each operation node $v$ carries an instrument: for each outcome $j$ in a countable set $J_v$ a countable family $(A_{v,j,k})_{k\in K_{v,j}}$ with $\sum_{j,k}A_{v,j,k}^*A_{v,j,k}=I$ strongly. Its states are positive trace-class operators: $\rho_x(\mathrm{root})=\rho_0$, $\rho_x(vj)=\sum_kA_{v,j,k}\rho_x(v)A_{v,j,k}^*$ (the partial sums are positive, increase, and have traces bounded by $\operatorname{tr}\rho_x(v)$, so the series converges in trace norm), and $\rho_x(u)=O_x\rho_x(v)O_x^*$ below a query node. Put $p_x(v)=\operatorname{tr}\rho_x(v)$ and define $s_x$ and $T_x$ by the formulas of Definition~\ref{def:s-alg}.
+
+\begin{lemma}[refinement]\label{lem:s-refine}
+For every generalized algorithm there is an adaptive query algorithm with the same $s_x$ and the same $T_x$ for every $x$.
+\end{lemma}
+\begin{proof}
+Write $\rho_0=\sum_iq_i\ket{\varphi_i}\bra{\varphi_i}$ with a countable orthonormal family $(\varphi_i)$, $q_i\ge0$ and $\sum_iq_i=1$. Fix a unit vector $\psi_0$ and unitaries $U_i$ with $U_i\psi_0=\varphi_i$. The new tree has a root operation node with operators $(\sqrt{q_i}U_i)_i$, which satisfy $\sum_iq_iU_i^*U_i=I$; below child $i$ it has a copy of the old tree in which every old operation node $v$ becomes an operation node with the family $(A_{v,j,k})_{(j,k)}$ indexed by pairs, and its child $(j,k)$ is the root of a copy of the old subtree below $vj$. So the new tree ignores the label $k$. Halt nodes keep their outputs and query nodes stay query nodes. Every new node other than the root is a copy of exactly one old node $u$; let $\mathrm{Cop}(u)$ be the set of copies.
+
+We claim that for every old node $u$, every $x$ and every $h\in H$,
+\[ \sum_{c\in\mathrm{Cop}(u)}\lvert\ip h{\psi_x(c)}\rvert^2=\ip h{\rho_x(u)h}. \]
+For the root, $\mathrm{Cop}(\mathrm{root})$ consists of the children $i$ of the new root, with vectors $\sqrt{q_i}\varphi_i$, and the claim is the spectral decomposition. If the claim holds at an old operation node $u$, the copies of $uj$ are the pairs $(c,k)$ with $c\in\mathrm{Cop}(u)$ and $k\in K_{u,j}$, with vectors $A_{u,j,k}\psi_x(c)$, and
+\[ \sum_{c,k}\lvert\ip h{A_{u,j,k}\psi_x(c)}\rvert^2=\sum_k\sum_c\lvert\ip{A_{u,j,k}^*h}{\psi_x(c)}\rvert^2=\sum_k\ip{A^*_{u,j,k}h}{\rho_x(u)A^*_{u,j,k}h}=\ip h{\rho_x(uj)h}, \]
+by the convention on nonnegative sums. Below a query node the same computation with the single unitary $O_x$ applies. Summing the claim over an orthonormal basis $(e_n)$ of $H$ gives $\sum_{c\in\mathrm{Cop}(u)}p_x(c)=\sum_n\ip{e_n}{\rho_x(u)e_n}=\operatorname{tr}\rho_x(u)=p_x(u)$. The new root is an operation node, so $s_x$ and $T_x$ of the new algorithm are the sums over old halt nodes with output $x$ (respectively old query nodes) $u$ of $\sum_{c\in\mathrm{Cop}(u)}p_x(c)=p_x(u)$, which are $s_x$ and $T_x$ of the old one.
+\end{proof}
+
+\paragraph{The constructions of Remark~\ref{rem:s-reduce}.} (b) Drawing $i$ from a countable distribution $(q_i)$ is an operation node with $A_{v,i}=\sqrt{q_i}\,I$; then $p_x(vi)=q_ip_x(v)$ for every $x$.
+
+(c) An algorithm that adjoins ancillas or applies isometries or Kraus operators from $H_v$ into another space $\C^N\otimes\C^2\otimes K'$, with finite- or infinite-dimensional workspaces, is an extended algorithm (Section~\ref{sec:s-ext} below) with separable workspaces. Lemma~\ref{lem:s-ext} conjugates it, node by node and by unitaries that do not depend on $x$, to a generalized algorithm on one fixed space $\C^N\otimes\C^2\otimes K$ with the same $s_x$ and $T_x$, and Lemma~\ref{lem:s-refine} refines its tree to an algorithm of Definition~\ref{def:s-alg}. Conjugation alone cannot do the second step: it keeps the rank of a mixed initial state and keeps several Kraus operators inside one outcome.
+
+(d) Discarding a factor $K_2$ of the workspace is an operation node of an extended algorithm with the Kraus operators $I\otimes\bra{e_k}$ for an orthonormal basis $(e_k)$ of $K_2$. A register in the address or marker position is first moved into the workspace by an $x$-independent isometry, and a later refresh is an isometry as in (c); so Lemma~\ref{lem:s-ext} applies.
+
+(e) Let an algorithm on $H'=\C^N\otimes K'$ use $O^{\mathrm{ph}}_x\ket{y,w}=(-1)^{[y=x]}\ket{y,w}$. Run it on $\C^N\otimes\C^2\otimes K'$ with the marker held in $\ket-$: the initial vector is $\psi_0\otimes\ket-$ (factors in the order address, marker, workspace) and every operator $A$ is replaced by $A\otimes I_{\C^2}$. Since the bit flip maps $\ket-$ to $-\ket-$, $O_x(\psi\otimes\ket-)=(O^{\mathrm{ph}}_x\psi)\otimes\ket-$. By induction on depth every branch vector of the new algorithm is the old one tensored with $\ket-$, so every $p_x(v)$ is unchanged. (The proof of Theorem~\ref{thm:S} also applies directly to the phase oracle, which is $I-2\Pi_x$ with the mutually orthogonal projectors $\Pi_x=\ket x\bra x\otimes I$.)
+
+(f) Let $c$ be a control qubit and $\mathrm{c}O_x=\ket0\bra0_c\otimes I+\ket1\bra1_c\otimes O_x$. Keep a spare qubit $s$ in the workspace, prepared once in $\ket+$, and let $S$ be the unitary that swaps the marker with $s$ when $c=0$ and does nothing when $c=1$; $S$ does not depend on $x$. Then
+\[ S\,O_x\,S\,(\psi\otimes\ket+_s)=(\mathrm{c}O_x\psi)\otimes\ket+_s\qquad\text{for every }\psi. \]
+On the component with $c=1$, $S$ acts trivially and $O_x$ acts on the marker as usual, while $s$ stays in $\ket+$. On the component with $c=0$, the first $S$ puts $\ket+$ into the marker position; $\Pi_x$ annihilates every vector whose marker factor is $\ket+$, so $O_x=I-2\Pi_x$ acts as the identity; the second $S$ restores the marker and returns $s$ to $\ket+$. So a controlled query is an operation node, a query node and an operation node. (Directly, $\mathrm cO_x=I-2(\ket1\bra1_c\otimes\Pi_x)$, again a reflection about mutually orthogonal projectors.)
+
+(g) An operation node can have a query node as one child and an operation or halt node as another.
+
+A normal completely positive instrument with countably many outcomes on a separable Hilbert space has a countable family of Kraus operators for each outcome, so (a) covers instruments given abstractly. The use of $O_x=I-2\Pi_x$ alone is the remark after Lemma~\ref{lem:s-query}.
+
+\subsection{Extended algorithms}\label{sec:s-ext}
+
+In an extended algorithm the workspace may change from node to node, operators may map between different spaces, and an outcome may carry several Kraus operators, which is how discarding a register is written.
+
+\begin{definition}[extended algorithm]
+Fix $N\ge2$. An \emph{extended algorithm} consists of a rooted tree with countably many children at every node, each node being a halt node (a leaf with an output $\mathrm{out}(v)\in[N]$), an operation node or a query node (with exactly one child), together with the following data, none of which depends on the marked item.
+\begin{enumerate}
+\item For every node $v$ a separable Hilbert space $K_v\ne\{0\}$, finite or infinite dimensional, and $H_v=\C^N\otimes\C^2\otimes K_v$. If $v$ is a query node with child $u$, then $K_u=K_v$.
+\item A density operator $\rho_0$ on $H_{\mathrm{root}}$.
+\item For every operation node $v$, a countable set $J_v$ of outcomes, one child $vj$ for each $j\in J_v$, and for each $j$ a countable family $(A_{v,j,k})_{k\in I_{v,j}}$ of bounded operators $A_{v,j,k}:H_v\to H_{vj}$ with
+\[ \sum_{j,k}\norm{A_{v,j,k}h}^2=\norm h^2\qquad\text{for every }h\in H_v. \tag{$\ast$}\]
+\end{enumerate}
+At a query node $v$ the oracle acts on $H_v$ as $O^{(v)}_x=B_x\otimes I_{K_v}$, where $B_x\ket{y,b}=\ket{y,\,b\oplus[y=x]}$ on $\C^N\otimes\C^2$. The states are positive trace-class operators: $\rho_x(\mathrm{root})=\rho_0$, $\rho_x(vj)=\sum_kA_{v,j,k}\rho_x(v)A_{v,j,k}^*$ at the children of an operation node, and $\rho_x(u)=O^{(v)}_x\rho_x(v)O^{(v)*}_x$ at the child $u$ of a query node $v$. Put $p_x(v)=\operatorname{tr}\rho_x(v)$, and define $s_x$ and $T_x$ by the formulas of Definition~\ref{def:s-alg}.
+\end{definition}
+
+The series defining $\rho_x(vj)$ converges in trace norm as for generalized algorithms: for finite sets $F\subseteq F'$ of indices the partial sums satisfy $0\le S_F\le S_{F'}$, $\norm{S_{F'}-S_F}_1=\operatorname{tr}S_{F'}-\operatorname{tr}S_F$, and $\operatorname{tr}S_F=\sum_{k\in F}\operatorname{tr}(A_{v,j,k}\rho A_{v,j,k}^*)\le\operatorname{tr}\rho$ by $(\ast)$ applied to the eigenvectors of $\rho=\rho_x(v)$. Condition $(\ast)$ is the form in which $\sum A^*A=I$ is used throughout; the proof below shows that for operators on one space it implies strong convergence. Three special cases are the ones Remark~\ref{rem:s-reduce} needs.
+\begin{itemize}
+\item An algorithm of Definition~\ref{def:s-alg}, or a generalized algorithm, is an extended algorithm with $K_v=K$ for all $v$.
+\item An isometry $R:H_v\to H_{vj}$ for any target $H_{vj}=\C^N\otimes\C^2\otimes K'$ is an operation node with one outcome and one operator. This includes adjoining an ancilla in a state $a\in\mathcal A$ ($K'=K_v\otimes\mathcal A$, $R\psi=\psi\otimes a$), any isometry $H_v\to H_v\otimes\mathcal A$, and isometries that move registers between the address and marker positions and the workspace. For instance, with $K'=K_v\otimes\C^N\otimes\C^2$ and fixed unit vectors $a_0\in\C^N$, $b_0\in\C^2$, the map $R(\ket a\otimes\ket b\otimes w)=\ket{a_0}\otimes\ket{b_0}\otimes(w\otimes\ket a\otimes\ket b)$, extended linearly, is an isometry that moves the address and the marker into the workspace.
+\item Discarding a factor $K_2$ of $K_v=K_1\otimes K_2$ is an operation node with one outcome, child space $K_{vj}=K_1$, and the Kraus operators $A_{v,j,k}=I_{\C^N\otimes\C^2\otimes K_1}\otimes\bra{e_k}$, $k\in I_{v,j}$, for an orthonormal basis $(e_k)$ of $K_2$. Condition $(\ast)$ is Parseval's identity in $K_2$, and $\sum_kA_{v,j,k}\rho A_{v,j,k}^*=\operatorname{tr}_{K_2}\rho$. A register held in the address or marker position is discarded by first moving it into the workspace as in the previous item.
+\end{itemize}
+
+\begin{lemma}[extended algorithms]\label{lem:s-ext}
+For every extended algorithm there is a generalized algorithm on $H=\C^N\otimes\C^2\otimes\ell^2$, with the same tree, the same kinds of nodes and the same outputs, whose states satisfy
+\[ \tilde\rho_x(v)=V_v\bigl(\rho_x(v)\otimes\ket{e_0}\bra{e_0}\bigr)V_v^*\qquad\text{for every node }v\text{ and every }x, \]
+where each $V_v:H_v\otimes\ell^2\to H$ is a unitary that does not depend on $x$ and $e_0$ is a fixed unit vector of $\ell^2$. In particular it has the same $p_x(v)$ at every node, the same $s_x$ and the same $T_x$, and by Lemma~\ref{lem:s-refine} there is an adaptive query algorithm of Definition~\ref{def:s-alg} with the same $s_x$ and $T_x$ for every $x$. If $\rho_0=\ket{\psi_0}\bra{\psi_0}$ is pure and every outcome carries a single Kraus operator, the generalized algorithm is already an algorithm of Definition~\ref{def:s-alg}, with branch vectors $\tilde\psi_x(v)=V_v(\psi_x(v)\otimes e_0)$.
+\end{lemma}
+
+\begin{proof}
+Let $(e_n)_{n\ge0}$ be the standard orthonormal basis of $\ell^2=\ell^2(\N)$.
+
+\emph{The unitaries.} For every node $v$ the space $K_v\otimes\ell^2$ is separable and infinite dimensional: if $(f_i)_{i\in I}$ is an orthonormal basis of $K_v$, with $I$ countable and nonempty (because $K_v\ne\{0\}$), then $(f_i\otimes e_n)_{(i,n)\in I\times\N}$ is a countably infinite orthonormal basis. Hence there is a unitary $K_v\otimes\ell^2\to\ell^2$, for example the one that maps this basis onto $(e_n)$ along a bijection $I\times\N\to\N$. Choose unitaries $u_v:K_v\otimes\ell^2\to\ell^2$ by recursion on depth: $u_{\mathrm{root}}$ arbitrary; $u_u=u_v$ if $u$ is the child of a query node $v$ (possible because $K_u=K_v$); $u_{vj}$ arbitrary at a child of an operation node. Identifying $H_v\otimes\ell^2$ with $\C^N\otimes\C^2\otimes(K_v\otimes\ell^2)$, put $V_v=I_{\C^N\otimes\C^2}\otimes u_v:H_v\otimes\ell^2\to H$, a unitary.
+
+\emph{The generalized algorithm.} Its initial state is $\tilde\rho_0=V_{\mathrm{root}}(\rho_0\otimes\ket{e_0}\bra{e_0})V_{\mathrm{root}}^*$, a density operator on $H$. At an operation node $v$ it has the outcomes $J_v$ and the Kraus operators
+\[ \tilde A_{v,j,k}=V_{vj}\,(A_{v,j,k}\otimes I_{\ell^2})\,V_v^*\ :\ H\to H. \]
+Query nodes, halt nodes and outputs are as before. Nothing here depends on $x$.
+
+First, $(\ast)$ holds for the operators $A_{v,j,k}\otimes I_{\ell^2}$ on $H_v\otimes\ell^2$: every $g\in H_v\otimes\ell^2$ is $g=\sum_nh_n\otimes e_n$ with $\sum_n\norm{h_n}^2=\norm g^2$, so $\norm{(A_{v,j,k}\otimes I)g}^2=\sum_n\norm{A_{v,j,k}h_n}^2$, and summing over $(j,k)$ gives $\sum_n\norm{h_n}^2=\norm g^2$. Since $V_v$ and $V_{vj}$ are unitary, $\sum_{j,k}\norm{\tilde A_{v,j,k}h}^2=\norm h^2$ for every $h\in H$. Second, this implies $\sum_{j,k}\tilde A_{v,j,k}^*\tilde A_{v,j,k}=I$ in the strong operator topology, in any enumeration of the pairs $(j,k)$. For a finite set $F$ of pairs let $S_F=\sum_{(j,k)\in F}\tilde A_{v,j,k}^*\tilde A_{v,j,k}$. Then $\ip h{S_Fh}=\sum_F\norm{\tilde A_{v,j,k}h}^2\le\norm h^2$, so $0\le I-S_F\le I$, and $\norm{(I-S_F)h}^2\le\norm{(I-S_F)^{1/2}}^2\,\norm{(I-S_F)^{1/2}h}^2\le\ip h{(I-S_F)h}$, which tends to $0$ along the enumeration by $(\ast)$.
+
+\emph{The query.} Let $v$ be a query node with child $u$. Then $V_u=V_v$, and
+\[ V_v\bigl(O^{(v)}_x\otimes I_{\ell^2}\bigr)V_v^*=(I\otimes u_v)\bigl(B_x\otimes I_{K_v\otimes\ell^2}\bigr)(I\otimes u_v^*)=B_x\otimes I_{\ell^2}=O_x, \]
+the oracle of Definition~\ref{def:s-alg} on $H$ (with workspace $\ell^2$). So $V_u(O^{(v)}_x\otimes I_{\ell^2})V_v^*=O_x$.
+
+\emph{The states.} Write $E_0=\ket{e_0}\bra{e_0}$ and $\Gamma_v(X)=V_v(X\otimes E_0)V_v^*$ for trace-class $X$ on $H_v$. The map $\Gamma_v$ is linear, preserves positivity and the trace, and is an isometry for the trace norm, so it commutes with sums that converge in trace norm. We prove $\tilde\rho_x(v)=\Gamma_v(\rho_x(v))$ by induction on depth. At the root this is the definition of $\tilde\rho_0$. At a child $vj$ of an operation node, each term satisfies
+\[ \tilde A_{v,j,k}\,\Gamma_v(\rho)\,\tilde A_{v,j,k}^*=V_{vj}(A_{v,j,k}\otimes I)(\rho\otimes E_0)(A_{v,j,k}^*\otimes I)V_{vj}^*=\Gamma_{vj}\bigl(A_{v,j,k}\rho A_{v,j,k}^*\bigr), \]
+and summing over $k$ gives $\tilde\rho_x(vj)=\Gamma_{vj}(\rho_x(vj))$. At the child $u$ of a query node $v$, by the previous paragraph, $O_x\Gamma_v(\rho)O_x^*=V_u(O^{(v)}_x\otimes I)(\rho\otimes E_0)(O^{(v)*}_x\otimes I)V_u^*=\Gamma_u(O^{(v)}_x\rho O^{(v)*}_x)$.
+
+\emph{Conclusion.} Since $\Gamma_v$ preserves the trace, $\tilde p_x(v)=p_x(v)$ at every node. The tree, the kinds of nodes and the outputs are unchanged, so $s_x$ and $T_x$ are unchanged, and Lemma~\ref{lem:s-refine} gives an algorithm of Definition~\ref{def:s-alg} with the same $s_x$ and $T_x$. In the pure case with one Kraus operator per outcome, $\tilde\rho_0=\ket{\tilde\psi_0}\bra{\tilde\psi_0}$ with $\tilde\psi_0=V_{\mathrm{root}}(\psi_0\otimes e_0)$, every operation node carries one operator per child with $\sum_j\tilde A_{v,j}^*\tilde A_{v,j}=I$ strongly, and the same induction applied to vectors gives $\tilde\psi_x(v)=V_v(\psi_x(v)\otimes e_0)$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:S}}\label{app:A-proof}
+
+Throughout, $N\ge4$, $t=\sqrt N\ge2$, $\beta=\arcsin(2/\sqrt N)\in(0,\pi/2]$ and $\kappa=2/\beta$. For a node $u$ and $M\ge0$ let $F_M(u)$ be the set of nodes $v$ in the subtree of $u$ with $d(v)-d(u)=M$, together with the halt nodes $v$ in that subtree with $d(v)-d(u)<M$. Write $F_M=F_M(\mathrm{root})$.
+
+\begin{lemma}[frontier]\label{lem:s-tree}
+For every node $u$, every $M\ge0$ and every $x$:
+\begin{enumerate}
+\item[(i)] $\sum_{v\in F_M(u)}p_x(v)=p_x(u)$; in particular $\sum_{v\in F_M}p_x(v)=1$.
+\item[(ii)] For every set $\mathcal H$ of halt nodes in the subtree of $u$, $\sum_{v\in\mathcal H}p_x(v)\le p_x(u)$.
+\item[(iii)] If the algorithm is zero-error, then $p_x(v)=0$ for every halt node $v$ with $\mathrm{out}(v)\ne x$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) For $M=0$, $F_0(u)=\{u\}$. The set $F_{M+1}(u)$ arises from $F_M(u)$ by keeping its halt nodes and replacing each non-halt node $v$ with $d(v)-d(u)=M$ by its children. If $v$ is an operation node, $\sum_jp_x(vj)=\sum_j\norm{A_{v,j}\psi_x(v)}^2=p_x(v)$; if $v$ is a query node, its child has $\norm{O_x\psi_x(v)}^2=p_x(v)$. So the sum is the same for $M$ and $M+1$. (ii) A finite subset of $\mathcal H$ lies in $F_M(u)$ once $M$ exceeds the largest relative depth in it, so its sum is at most $p_x(u)$ by (i); the sum over $\mathcal H$ is the supremum over finite subsets. (iii) By (ii) with $u$ the root, the sum of $p_x$ over all halt nodes is at most $1$, and the part with output $x$ is $s_x=1$.
+\end{proof}
+
+\paragraph{Mean vectors.} For a node $v$ put
+\[ W_v=\frac1N\sum_xp_x(v),\qquad \mu_v=\frac1N\sum_x\psi_x(v),\qquad C_v=\norm{\mu_v}^2. \]
+
+\begin{lemma}[mean vector]\label{lem:s-mean}
+For every node $v$:
+\begin{enumerate}
+\item[(i)] $W_v-C_v=\frac1N\sum_x\norm{\psi_x(v)-\mu_v}^2$; hence $0\le C_v\le W_v$.
+\item[(ii)] If $v$ is an operation node, then $\mu_{vj}=A_{v,j}\mu_v$, $\sum_jC_{vj}=C_v$ and $\sum_jW_{vj}=W_v$.
+\item[(iii)] If $v$ is a query node with child $u$, then $W_u=W_v$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) Expanding, $\frac1N\sum_x\norm{\psi_x-\mu}^2=\frac1N\sum_x\norm{\psi_x}^2-2\,\mathrm{Re}\ip{\mu}{\frac1N\sum_x\psi_x}+\norm\mu^2=W-2C+C$. (ii) $A_{v,j}$ is linear, so $\mu_{vj}=A_{v,j}\mu_v$; then $\sum_jC_{vj}=\sum_j\norm{A_{v,j}\mu_v}^2=\norm{\mu_v}^2$, and $\sum_jW_{vj}=\frac1N\sum_x\sum_j\norm{A_{v,j}\psi_x(v)}^2=W_v$. (iii) $O_x$ is unitary.
+\end{proof}
+
+\begin{lemma}[query]\label{lem:s-query}
+Let $v$ be a query node with child $u$. Then
+\[ \Bigl(1-\frac2N\Bigr)\sqrt{C_v}-\frac2{\sqrt N}\sqrt{W_v-C_v}\ \le\ \sqrt{C_u}. \]
+\end{lemma}
+\begin{proof}
+Write $\psi_x=\psi_x(v)$, $\mu=\mu_v$, $C=C_v$, $W=W_v$ and $d_x=\psi_x-\mu$. Since $O_x=I-2\Pi_x$, the new mean is $\mu_u=\mu-\frac2Na$ with $a=\sum_x\Pi_x\psi_x$, so $\sqrt{C_u}=\norm{\mu_u}\ge\norm\mu-\frac2N\norm a$. The vectors $\Pi_x\psi_x$ lie in the mutually orthogonal ranges of the $\Pi_x$, so $\norm a^2=\sum_x\norm{\Pi_x\psi_x}^2$. By Minkowski's inequality in $\ell^2([N];H)$, applied to $\Pi_x\psi_x=\Pi_x\mu+\Pi_xd_x$,
+\[ \norm a\le\Bigl(\sum_x\norm{\Pi_x\mu}^2\Bigr)^{1/2}+\Bigl(\sum_x\norm{\Pi_xd_x}^2\Bigr)^{1/2}\le\norm\mu+\Bigl(\sum_x\norm{d_x}^2\Bigr)^{1/2}=\sqrt C+\sqrt{N(W-C)}. \]
+Here $\sum_x\norm{\Pi_x\mu}^2=\norm{\sum_x\Pi_x\mu}^2\le\norm\mu^2$ because $\sum_x\Pi_x$ is an orthogonal projector, $\norm{\Pi_xd_x}\le\norm{d_x}$, and the last equality is Lemma~\ref{lem:s-mean}(i). Hence $\sqrt{C_u}\ge\sqrt C-\frac2N\sqrt C-\frac2N\sqrt{N(W-C)}$, which is the claim.
+\end{proof}
+
+The proof uses only that the $\Pi_x$ are orthogonal projectors with mutually orthogonal ranges.
+
+\paragraph{The potential.} Define $g:[0,1]\to\R$ by
+\[ g(r)=\frac r2\quad(0\le r\le\tfrac12),\qquad g(r)=\frac14+\frac14\arcsin(2r-1)\quad(\tfrac12\le r\le1). \]
+Both formulas give $1/4$ at $r=1/2$. Let $\mathcal D=\{(C,W)\in\R^2:0\le C\le W\}$ and define $V:\mathcal D\to\R$ by $V(C,W)=W\,g(C/W)$ if $W>0$ and $V(0,0)=0$.
+
+\begin{lemma}[properties of $g$]\label{lem:s-g}
+$g$ is continuous, nondecreasing and convex on $[0,1]$, with $g(0)=0$, $g(1/2)=1/4$, $g(1)=\gam$ and $0\le g(r)\le\gam r$.
+\end{lemma}
+\begin{proof}
+Let $f(s)=1/2$ for $0\le s\le1/2$ and $f(s)=1/(4\sqrt{s(1-s)})$ for $1/2<s<1$. On $(1/2,1)$ the product $s(1-s)$ decreases, so $f$ increases there, and $f(s)\to1/(4\cdot\frac12)=1/2$ as $s\downarrow1/2$. Hence $f$ is positive and nondecreasing on $[0,1)$.
+
+We show $g(r)=\int_0^rf(s)\,ds$ for all $r\in[0,1]$. For $r\le1/2$ this is clear. On $(1/2,1)$ the function $F(s)=\frac14+\frac14\arcsin(2s-1)$ has $F'(s)=\frac14\cdot\frac{2}{\sqrt{1-(2s-1)^2}}=\frac{1}{2\sqrt{4s(1-s)}}=f(s)$, and $F$ is continuous on $[1/2,1]$ with $F(1/2)=1/4$. So for $1/2<r<1$, $\int_{1/2}^rf=F(r)-\frac14$ by the fundamental theorem of calculus ($f$ is continuous on $[1/2,r]$). For $r=1$ let $r\uparrow1$: by monotone convergence and continuity of $\arcsin$ at $1$, $\int_{1/2}^1f=\frac14\arcsin1=\frac\pi8$, which is finite. Thus $g=\int_0^{\cdot}f$ on $[0,1]$, and $g(1)=\frac14+\frac\pi8=\gam$.
+
+Since $f$ is integrable and positive, $g$ is continuous and nondecreasing, and $g(0)=0$. For convexity let $0\le a<b<c\le1$. Then $b<1$, and since $f$ is nondecreasing,
+\[ \frac{g(b)-g(a)}{b-a}=\frac1{b-a}\int_a^bf\le f(b)\le\frac1{c-b}\int_b^cf=\frac{g(c)-g(b)}{c-b}. \]
+Write $b=(1-\lambda)a+\lambda c$ with $\lambda\in(0,1)$ and call the two slopes $\sigma_1\le\sigma_2$. Then $b-a=\lambda(c-a)$, $c-b=(1-\lambda)(c-a)$ and $g(c)-g(a)=(c-a)(\lambda\sigma_1+(1-\lambda)\sigma_2)$, so
+\[ (1-\lambda)g(a)+\lambda g(c)-g(b)=\lambda\bigl(g(c)-g(a)\bigr)-\bigl(g(b)-g(a)\bigr)=\lambda(1-\lambda)(c-a)(\sigma_2-\sigma_1)\ge0. \]
+This is convexity on all of $[0,1]$, including across $r=1/2$, where the integrand $f$ is continuous. Finally convexity and $g(0)=0$ give $g(r)=g((1-r)\cdot0+r\cdot1)\le r\,g(1)=\gam r$.
+\end{proof}
+
+\begin{lemma}[properties of $V$]\label{lem:s-V}
+\begin{enumerate}
+\item[(i)] $V(W,W)=\gam W$ and $0\le V(C,W)\le\gam C$ on $\mathcal D$; $V$ is continuous on $\mathcal D$.
+\item[(ii)] (Subadditivity.) Let $(C_j,W_j)_{j\in J}$ be a countable family in $\mathcal D$ with $\sum_jW_j<\infty$. Then $(\sum_jC_j,\sum_jW_j)\in\mathcal D$ and
+\[ V\Bigl(\sum_jC_j,\sum_jW_j\Bigr)\le\sum_jV(C_j,W_j). \]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) $V(W,W)=Wg(1)$, and $0\le Wg(C/W)\le W\gam C/W$ by Lemma~\ref{lem:s-g}; at $W=0$ all three quantities vanish. At points with $W>0$, $V$ is continuous because $g$ is continuous. At $(0,0)$, $0\le V(C,W)\le\gam C\to0$.
+
+(ii) Two terms. If $W_1=0$ then $C_1=0$, and the inequality reads $V(C_2,W_2)\le0+V(C_2,W_2)$; likewise if $W_2=0$. Otherwise $W=W_1+W_2>0$, and with $\lambda=W_1/W$ and $r_i=C_i/W_i$ we have $(C_1+C_2)/W=\lambda r_1+(1-\lambda)r_2$, so convexity of $g$ gives $Wg\bigl(\frac{C_1+C_2}W\bigr)\le W_1g(r_1)+W_2g(r_2)$. Since $\mathcal D$ is closed under addition, finite families follow by induction. For an infinite family enumerate $J$ as $j_1,j_2,\dots$ and let $(C^{(n)},W^{(n)})$ be the partial sums. They lie in $\mathcal D$ and converge to $(\sum C_j,\sum W_j)$, which lies in $\mathcal D$ because $\mathcal D$ is closed (and $\sum_jC_j\le\sum_jW_j<\infty$). By the finite case $V(C^{(n)},W^{(n)})\le\sum_{i\le n}V(C_{j_i},W_{j_i})\le\sum_jV(C_j,W_j)$, where the right side is finite because it is at most $\gam\sum_jC_j$. Letting $n\to\infty$ and using continuity of $V$ on $\mathcal D$ gives the claim. Terms with $W_j=0$ have $C_j=0$ and $V(C_j,W_j)=0$ and contribute nothing to either side.
+\end{proof}
+
+\paragraph{The potential in the angle.} For $\varphi\in[0,\pi/2]$ let $G(\varphi)=g(\cos^2\varphi)$. If $W>0$ and $\varphi=\arccos\sqrt{C/W}\in[0,\pi/2]$, then $V(C,W)=W\,G(\varphi)$.
+
+\begin{lemma}[$G$]\label{lem:s-G}
+\begin{enumerate}
+\item[(i)] $G(\varphi)=\gam-\varphi/2$ for $0\le\varphi\le\pi/4$, and $G(\varphi)=\frac12\cos^2\varphi$ for $\pi/4\le\varphi\le\pi/2$. Both formulas give $1/4$ at $\pi/4$.
+\item[(ii)] For $0\le\varphi\le\varphi'\le\pi/2$, $0\le G(\varphi)-G(\varphi')\le(\varphi'-\varphi)/2$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) For $\varphi\in[0,\pi/2]$, $\cos^2\varphi\ge1/2$ if and only if $\varphi\le\pi/4$. If $\varphi\le\pi/4$, then $2\cos^2\varphi-1=\cos2\varphi=\sin(\pi/2-2\varphi)$ with $\pi/2-2\varphi\in[0,\pi/2]$, so $\arcsin(2\cos^2\varphi-1)=\pi/2-2\varphi$ and $G(\varphi)=\frac14+\frac\pi8-\frac\varphi2=\gam-\frac\varphi2$. If $\varphi\ge\pi/4$, then $\cos^2\varphi\le1/2$ and $G(\varphi)=\frac12\cos^2\varphi$. At $\varphi=\pi/4$, $\gam-\pi/8=1/4=\frac12\cdot\frac12$; each formula is valid on its closed interval, since $r=1/2$ belongs to both pieces of the definition of $g$.
+
+(ii) On $[0,\pi/4]$, $G$ is differentiable with $G'=-1/2$. On $[\pi/4,\pi/2]$, $G'(\varphi)=-\cos\varphi\sin\varphi=-\frac12\sin2\varphi\in[-\frac12,0]$. By the mean value theorem on each closed piece, $0\le G(a)-G(b)\le(b-a)/2$ whenever $a\le b$ lie in the same piece. If $\varphi\le\pi/4\le\varphi'$, apply this to $[\varphi,\pi/4]$ and to $[\pi/4,\varphi']$ and add; this uses that $G$ is continuous at $\pi/4$.
+\end{proof}
+
+\begin{lemma}[step]\label{lem:s-step}
+Let $(C,W)\in\mathcal D$ and $(C',W)\in\mathcal D$ with $(1-2/N)\sqrt C-(2/\sqrt N)\sqrt{W-C}\le\sqrt{C'}$. Then $\kappa V(C,W)-W\le\kappa V(C',W)$.
+\end{lemma}
+\begin{proof}
+If $W=0$, both sides are $0$. Otherwise let $\varphi=\arccos\sqrt{C/W}$ and $\varphi'=\arccos\sqrt{C'/W}$ in $[0,\pi/2]$, so that $V(C,W)=WG(\varphi)$, $V(C',W)=WG(\varphi')$, $\sqrt{C/W}=\cos\varphi$ and $\sqrt{(W-C)/W}=\sin\varphi$. If $\varphi'\le\varphi$, then $G(\varphi')\ge G(\varphi)$ by Lemma~\ref{lem:s-G}(ii), so $\kappa V(C',W)\ge\kappa V(C,W)\ge\kappa V(C,W)-W$. Suppose $\varphi'>\varphi$. We have $\sin\beta=2/\sqrt N$ and $\cos\beta=\sqrt{1-4/N}\le1-2/N$, because both sides are nonnegative ($N\ge4$) and $(1-2/N)^2=1-4/N+4/N^2$. Dividing the hypothesis by $\sqrt W$ and using $\cos\varphi\ge0$,
+\[ \cos\varphi'\ge\Bigl(1-\frac2N\Bigr)\cos\varphi-\frac2{\sqrt N}\sin\varphi\ge\cos\beta\cos\varphi-\sin\beta\sin\varphi=\cos(\varphi+\beta). \]
+If $\varphi+\beta\ge\pi/2$, then $\varphi'\le\pi/2\le\varphi+\beta$. Otherwise $\varphi'$ and $\varphi+\beta$ lie in $[0,\pi/2]$, where $\cos$ is decreasing, so again $\varphi'\le\varphi+\beta$. By Lemma~\ref{lem:s-G}(ii), $G(\varphi)-G(\varphi')\le(\varphi'-\varphi)/2\le\beta/2$. Multiplying by $\kappa W$ and using $\kappa\beta/2=1$ gives $\kappa WG(\varphi)-W\le\kappa WG(\varphi')$.
+\end{proof}
+
+\paragraph{A quantity that does not decrease.} Let $Q_M$ be the set of query nodes of depth less than $M$ and put
+\[ \Phi_M=\kappa\sum_{v\in F_M}V(C_v,W_v)+\sum_{v\in Q_M}W_v. \]
+Both sums are finite: $\sum_{v\in F_M}V(C_v,W_v)\le\gam\sum_{v\in F_M}C_v\le\gam\sum_{v\in F_M}W_v=\gam$ by Lemmas~\ref{lem:s-V}(i), \ref{lem:s-mean}(i) and~\ref{lem:s-tree}(i), and the query nodes of depth $d$ are non-halt nodes of $F_d$, so $\sum_{v\in Q_M}W_v\le M$.
+
+\begin{lemma}[monotonicity]\label{lem:s-mono}
+$\Phi_0=\kappa\gam$, and $\Phi_{M+1}\ge\Phi_M$ for every $M\ge0$.
+\end{lemma}
+\begin{proof}
+At the root $\psi_x=\psi_0$ for every $x$, so $W=1$, $\mu=\psi_0$, $C=1$, and $\Phi_0=\kappa V(1,1)=\kappa\gam$. Let $D_M$ be the set of non-halt nodes of depth $M$. Then $F_{M+1}$ consists of the halt nodes of $F_M$ and the children of the nodes of $D_M$, and $Q_{M+1}=Q_M\cup(Q_{M+1}\cap D_M)$. All the series involved are finite, so
+\[ \Phi_{M+1}-\Phi_M=\sum_{v\in D_M}\Delta_v,\qquad \Delta_v=\kappa\sum_{u\text{ child of }v}V(C_u,W_u)+[v\text{ is a query node}]\,W_v-\kappa V(C_v,W_v). \]
+It suffices to show $\Delta_v\ge0$. If $v$ is an operation node, Lemma~\ref{lem:s-mean}(ii) gives $\sum_jC_{vj}=C_v$ and $\sum_jW_{vj}=W_v<\infty$, with $(C_{vj},W_{vj})\in\mathcal D$, and Lemma~\ref{lem:s-V}(ii) gives $\sum_jV(C_{vj},W_{vj})\ge V(C_v,W_v)$. If $v$ is a query node with child $u$, then $W_u=W_v$ (Lemma~\ref{lem:s-mean}(iii)), $(C_u,W_u)\in\mathcal D$, and Lemma~\ref{lem:s-query} supplies the hypothesis of Lemma~\ref{lem:s-step}, which gives $\kappa V(C_u,W_u)\ge\kappa V(C_v,W_v)-W_v$.
+\end{proof}
+
+\paragraph{The end.} Let $s_x^{(M)}$ be the sum of $p_x(v)$ over the halt nodes $v\in F_M$ (that is, of depth at most $M$) with $\mathrm{out}(v)=x$, and $T_x^{(M)}=\sum_{v\in Q_M}p_x(v)\le T_x$. Then $\sum_{v\in Q_M}W_v=\frac1N\sum_xT^{(M)}_x\le T_{\mathrm{avg}}$.
+
+\begin{lemma}[end]\label{lem:s-end}
+For every node $v$ and every $T\subseteq[N]$ with $|T|\le1$,
+\[ C_v\le\frac2{N^2}\sum_{x\in T}p_x(v)+\frac2N\sum_{x\notin T}p_x(v). \]
+Consequently $\sum_{v\in F_M}C_v\le\frac2N+\frac2N\sum_x\bigl(1-s_x^{(M)}\bigr)$ and
+\[ \Phi_M\le\kappa\gam\Bigl(\frac2N+\frac2N\sum_x\bigl(1-s^{(M)}_x\bigr)\Bigr)+T_{\mathrm{avg}}. \]
+\end{lemma}
+\begin{proof}
+Write $N\mu_v=\sum_{x\in T}\psi_x(v)+\sum_{x\notin T}\psi_x(v)$ and use $\norm{a+b}^2\le2\norm a^2+2\norm b^2$ and the Cauchy--Schwarz inequality $\norm{\sum_{x\in S}\psi_x}^2\le|S|\sum_{x\in S}\norm{\psi_x}^2$ with $|T|\le1$ and $|[N]\setminus T|\le N$:
+\[ N^2C_v\le2\sum_{x\in T}p_x(v)+2N\sum_{x\notin T}p_x(v). \]
+For $v\in F_M$ take $T_v=\{\mathrm{out}(v)\}$ if $v$ is a halt node and $T_v=\emptyset$ otherwise. Summing over $v\in F_M$, the first terms give at most $\frac2{N^2}\sum_x\sum_{v\in F_M}p_x(v)=\frac2N$ by Lemma~\ref{lem:s-tree}(i). In the second terms, for each $x$, $\sum_{v\in F_M,\,x\notin T_v}p_x(v)=\sum_{v\in F_M}p_x(v)-s_x^{(M)}=1-s_x^{(M)}$. The bound on $\Phi_M$ follows from $V(C_v,W_v)\le\gam C_v$ (Lemma~\ref{lem:s-V}(i)) and $\sum_{v\in Q_M}W_v\le T_{\mathrm{avg}}$.
+\end{proof}
+
+Lemma~\ref{lem:s-end} does not use zero error, which the bounded-error remark after Corollary~\ref{cor:s-sharp} uses.
+
+\begin{lemma}[$\kappa$]\label{lem:s-kappa}
+For $t\ge2$, $\kappa=2/\arcsin(2/t)$ satisfies $\kappa\ge\sqrt{t^2-4}\ge t-4/t\ge0$, and
+\[ \kappa\,\gam\Bigl(1-\frac2{t^2}\Bigr)\ge\gam t-\frac4t. \]
+\end{lemma}
+\begin{proof}
+Let $\beta=\arcsin(2/t)\in(0,\pi/2]$. If $t=2$, then $\beta=\pi/2$ and $\sqrt{t^2-4}=0=t-4/t$, so the chain holds with $\kappa=4/\pi$. If $t>2$, then $\beta<\pi/2$ and $\tan\beta=\frac{2/t}{\sqrt{1-4/t^2}}=\frac2{\sqrt{t^2-4}}$; since $\tan0=0$ and $\tan'=1+\tan^2\ge1$ on $[0,\pi/2)$, $\beta\le\tan\beta$, hence $\kappa=2/\beta\ge2/\tan\beta=\sqrt{t^2-4}$. Next, $t-4/t\ge0$ because $t^2\ge4$, and $(t-4/t)^2=t^2-8+16/t^2\le t^2-4$ because $16/t^2\le4$; taking nonnegative square roots, $\sqrt{t^2-4}\ge t-4/t$.
+
+Since $1-2/t^2\ge1/2>0$ and $\kappa\ge t-4/t$,
+\[ \kappa\gam\Bigl(1-\frac2{t^2}\Bigr)\ge\gam\Bigl(t-\frac4t\Bigr)\Bigl(1-\frac2{t^2}\Bigr)=\gam t-\frac{6\gam}t+\frac{8\gam}{t^3}\ge\gam t-\frac4t, \]
+where the last step holds because $6\gam\le4$ and $8\gam/t^3\ge0$. Indeed $6\gam=\frac{3\pi}4+\frac32\le4$ is equivalent to $\pi\le\frac{10}3$, which holds ($6\gam\approx3.8562$). At $t=2$ the two sides are $2\gam/\pi\approx0.4092$ and $2\gam-2\approx-0.7146$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:S}]
+If $T_{\mathrm{avg}}=\infty$ there is nothing to prove. Otherwise Lemmas~\ref{lem:s-mono} and~\ref{lem:s-end} give, for every $M$,
+\[ \kappa\gam=\Phi_0\le\Phi_M\le\kappa\gam\Bigl(\frac2N+\frac2N\sum_x\bigl(1-s_x^{(M)}\bigr)\Bigr)+T_{\mathrm{avg}}. \]
+For each $x$, the halt nodes in $F_M$ form a set that increases with $M$, and every halt node has finite depth, so it belongs to $F_M$ for all $M\ge d(v)$. By monotone convergence, $s^{(M)}_x$ increases to $s_x$, which is $1$ because the algorithm is zero-error. The sum over $x$ is finite, so $\sum_x(1-s_x^{(M)})\to0$. Letting $M\to\infty$ gives $\kappa\gam(1-2/N)\le T_{\mathrm{avg}}$, and Lemma~\ref{lem:s-kappa} with $t=\sqrt N$ gives $\kappa\gam(1-2/N)\ge\gam\sqrt N-4/\sqrt N$. Finally $\max_xT_x\ge T_{\mathrm{avg}}$.
+
+No other limit is taken. The infinite sums over nodes in $\Phi_M$ are controlled by Lemma~\ref{lem:s-tree}(i), $\sum_{v\in F_M}p_x(v)=1$, which bounds every sum over $F_M$ (through $C_v\le W_v$ and $V\le\gam C$); the cost terms satisfy $T^{(M)}_x\le T_x$ for every $M$, so they need no limit at all; and the only limit, $s_x^{(M)}\to s_x$, is monotone.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:s-sharp}]
+Assume $T_{\mathrm{avg}}<\infty$. By Lemma~\ref{lem:s-tree}(iii), a halt node $v$ with output $y$ has $\psi_x(v)=0$ for $x\ne y$, hence $N\mu_v=\psi_y(v)$ and $C_v=p_y(v)/N^2=W_v/N$ exactly, while every node has $C_v\le W_v$. The halt nodes of $F_M$ have total weight at most $\frac1N\sum_x\sum_{v\in F_M}p_x(v)=1$ (Lemma~\ref{lem:s-tree}(i)), and the non-halt nodes of $F_M$ have total weight $\frac1N\sum_x(1-h_x^{(M)})$, where $h_x^{(M)}\ge s_x^{(M)}$ is the probability of halting at depth at most $M$. Hence $\sum_{v\in F_M}C_v\le\frac1N+\frac1N\sum_x(1-s_x^{(M)})$. With $V(C_v,W_v)\le\gam C_v$ (Lemma~\ref{lem:s-V}(i)) and $\sum_{v\in Q_M}W_v\le T_{\mathrm{avg}}$, as in the proof of Lemma~\ref{lem:s-end}, Lemma~\ref{lem:s-mono} gives
+\[ \kappa\gam=\Phi_0\le\Phi_M\le\kappa\gam\Bigl(\frac1N+\frac1N\sum_x\bigl(1-s_x^{(M)}\bigr)\Bigr)+T_{\mathrm{avg}}. \]
+Letting $M\to\infty$ as in the proof of Theorem~\ref{thm:S} gives $T_{\mathrm{avg}}\ge\kappa\gam(1-1/N)$.
+\end{proof}
+
+\paragraph{Small $N$.}
+
+\begin{lemma}[one query]\label{lem:s-one}
+For every $N\ge2$, every zero-error adaptive query algorithm has $T_x\ge1$ for every $x$.
+\end{lemma}
+\begin{proof}
+Let $R$ be the set of query nodes that have no query node as a proper ancestor. A halt node $v$ with no query ancestor has $\psi_x(v)=A_{d}\cdots A_{1}\psi_0$ for the operators on its path, independent of $x$. If $\mathrm{out}(v)=y$, pick $x\ne y$; then $p_x(v)=0$ by Lemma~\ref{lem:s-tree}(iii), so $p_{x'}(v)=0$ for every $x'$. Every other halt node lies in the subtree of exactly one $u\in R$ (its first query ancestor), and the subtrees of distinct elements of $R$ are disjoint, since neither element is an ancestor of the other. By Lemma~\ref{lem:s-tree}(ii) applied in each subtree, $1=s_x\le\sum_{u\in R}p_x(u)\le T_x$.
+\end{proof}
+
+At $N=4$ one query suffices. Take $K=\C$, $\psi_0=\ket s\otimes\ket-$ with $\ket s=\frac12\sum_y\ket y$, a root query node, then an operation node with the single unitary $(2\ket s\bra s-I)\otimes I$, then an operation node with the projectors $\ket y\bra y\otimes I$, $y\in[4]$, whose children are halt nodes with output $y$. The query gives $(\ket s-\ket x)\otimes\ket-$, and $(2\ket s\bra s-I)(\ket s-\ket x)=\ket s-2\ip sx\ket s+\ket x=\ket x$ since $\ip sx=1/2$. So $p_x(\text{halt }y)=[y=x]$, $s_x=1$ and $T_x=1$ for every $x$. (We checked this by direct computation of the four branch vectors.) At $N=2$ one classical query at a fixed address suffices. At $N=3$ fix an address $a$ and take $\psi_0=\frac12\sum_{y}\ket y\ket-+\frac12\ket a\ket+$, a uniform superposition of four orthonormal vectors of which the oracle flips the sign of exactly one, $\ket x\ket-$; one reflection $2\ket{\psi_0}\bra{\psi_0}-I$ after the query maps the state to $\ket x\ket-$, and measuring the address gives $x$ (checked by direct computation for each of the three $x$).
+
+\subsection{Finite memory}\label{app:A-fin}
+
+\begin{lemma}[finite memory]\label{lem:s-fin}
+Let $\mathcal A$ be an adaptive query algorithm (Definition~\ref{def:s-alg}) for $N\ge2$, and put $d=2N^2$. There is an adaptive query algorithm $\mathcal A'$ with workspace $\C^d$ in which every operation node has finitely many children, such that $s'_x=s_x$ and $T'_x=T_x$ for every $x\in[N]$. If every operation node of $\mathcal A$ has finitely many children, $\mathcal A'$ can be chosen with the tree of $\mathcal A$ plus one extra halt leaf below each operation node; otherwise the operation nodes of $\mathcal A$ with infinitely many children become chains of nodes with three children each.
+\end{lemma}
+
+Step 1 compresses the workspace node by node; step 2 replaces a countable instrument by a chain of three-outcome instruments. Step 2 uses pseudo-inverses, which are bounded because step 1 has made the space finite dimensional. Write $\C^{2N}=\C^N\otimes\C^2$ for the address and marker registers, so that $H=\C^{2N}\otimes K$ and every $O_x$ acts as $B_x\otimes I_K$ with $B_x\ket{y,b}=\ket{y,b\oplus[y=x]}$, a permutation unitary on $\C^{2N}$.
+
+\begin{proof}[Proof of Lemma~\ref{lem:s-fin}, step 1: compression]
+For a node $v$ and $x\in[N]$ write $\psi_x(v)=\sum_{y,b}\ket{y,b}\otimes w_{x,y,b}(v)$ with $w_{x,y,b}(v)\in K$, and let $W_v\subseteq K$ be the span of the $2N^2$ vectors $w_{x,y,b}(v)$ ($x,y\in[N]$, $b\in\{0,1\}$). Then $\dim W_v\le d$ and $\psi_x(v)\in\C^{2N}\otimes W_v$ for every $x$. Let $P_v$ be the orthogonal projector of $K$ onto $W_v$.
+
+Choose linear maps $U_v:K\to\C^d$ with $U_v^*U_v=P_v$ (an isometry of $W_v$ into $\C^d$, extended by $0$ on $W_v^\perp$), by recursion on the depth of $v$. At the root take any such map. If $v$ is a query node with child $u$, then $\psi_x(u)=O_x\psi_x(v)$ has components $w_{x,y,b}(u)=w_{x,y,b\oplus[y=x]}(v)$; for fixed $x,y$ the map $b\mapsto b\oplus[y=x]$ is a bijection of $\{0,1\}$, so $W_u=W_v$, and we take $U_u=U_v$. If $v$ is an operation node, take any admissible $U_{vj}$ for each child. (A canonical choice also exists at the root and at the children of operation nodes: Gram--Schmidt on the $w_{x,y,b}(v)$ in a fixed order, sent to the first basis vectors of $\C^d$. At the child of a query node we always take $U_u=U_v$; Gram--Schmidt applied there to the permuted family would in general give a different map.)
+
+Put $\tilde U_v=I_{2N}\otimes U_v:H\to H_{\mathrm{fin}}=\C^{2N}\otimes\C^d$ and $\psi'_x(v)=\tilde U_v\psi_x(v)$. Because $\psi_x(v)\in\C^{2N}\otimes W_v$ and $U_v$ is isometric there, $\norm{\psi'_x(v)}^2=p_x(v)$ and $\tilde U_v^*\psi'_x(v)=\psi_x(v)$.
+
+Define $\mathcal A_1$ on $H_{\mathrm{fin}}$ with the tree of $\mathcal A$, one extra child $v\bot$ (a halt node with any output) below each operation node $v$, the same halt outputs, the initial vector $\psi'_x(\mathrm{root})=\tilde U_{\mathrm{root}}\psi_0$ (a unit vector independent of $x$), the oracle $O'_x=B_x\otimes I_d$, and at an operation node $v$ the operators
+\[ A'_{v,j}=\tilde U_{vj}\,A_{v,j}\,\tilde U_v^*\quad(j\in J_v),\qquad A'_{v,\bot}=\Bigl(I-\sum_{j\in J_v}A_{v,j}'^{\,*}A'_{v,j}\Bigr)^{1/2}. \]
+None of these depends on $x$. The sum converges and is at most $I$: for $h\in H_{\mathrm{fin}}$,
+\[ \sum_j\norm{A'_{v,j}h}^2=\sum_j\norm{(I\otimes P_{vj})A_{v,j}\tilde U_v^*h}^2\le\sum_j\norm{A_{v,j}\tilde U_v^*h}^2=\norm{\tilde U_v^*h}^2\le\norm h^2, \]
+using $U_{vj}^*U_{vj}=P_{vj}$, the completeness of $(A_{v,j})_j$ and $\norm{\tilde U_v^*}\le1$. The partial sums of the positive operators $A_{v,j}'^{\,*}A'_{v,j}$ increase and are bounded by $I$ on the finite-dimensional space $H_{\mathrm{fin}}$, so they converge in norm to a positive operator $S_v\le I$ that does not depend on the enumeration of $J_v$; hence $A'_{v,\bot}=(I-S_v)^{1/2}$ is defined, and $\sum_{j\in J_v\cup\{\bot\}}A_{v,j}'^{\,*}A'_{v,j}=I$.
+
+The branch vectors of $\mathcal A_1$ are the $\psi'_x(v)$ on the nodes of $\mathcal A$ and $0$ on the new leaves, by induction on depth. At the root this is the definition. Below a query node, $O'_x\tilde U_v=\tilde U_vO_x$ (the two act on different factors) and $\tilde U_u=\tilde U_v$, so $O'_x\psi'_x(v)=\tilde U_u\psi_x(u)=\psi'_x(u)$. Below an operation node, $A'_{v,j}\psi'_x(v)=\tilde U_{vj}A_{v,j}\tilde U_v^*\tilde U_v\psi_x(v)=\tilde U_{vj}\psi_x(vj)=\psi'_x(vj)$, and
+\[ \norm{A'_{v,\bot}\psi'_x(v)}^2=\norm{\psi'_x(v)}^2-\sum_j\norm{A'_{v,j}\psi'_x(v)}^2=p_x(v)-\sum_jp_x(vj)=0, \]
+where the last equality is the completeness of $(A_{v,j})_j$ applied to $\psi_x(v)$. So $p^{(1)}_x(v)=p_x(v)$ on the nodes of $\mathcal A$ and $p^{(1)}_x(v\bot)=0$. Query nodes, halt nodes and outputs are those of $\mathcal A$, apart from the new halt leaves, which carry probability $0$. Hence $s^{(1)}_x=s_x$ and $T^{(1)}_x=T_x$, in $[0,\infty]$. If $J_v$ is finite, $v$ has $|J_v|+1$ children in $\mathcal A_1$; this proves the finite case of the last sentence of the lemma, and step 2 leaves such nodes unchanged.
+\end{proof}
+
+\begin{proof}[Step 2: countable instruments]
+Let $v$ be an operation node of $\mathcal A_1$ with infinitely many children, and enumerate its family as $(F_k)_{k\ge0}$, a complete family of operators on the finite-dimensional space $H_{\mathrm{fin}}$. Put $E_k=\sum_{i\ge k}F_i^*F_i$ (norm convergent, $E_0=I$, $E_0\ge E_1\ge\dots\ge0$), $R_k=E_k^{1/2}$, let $R_k^+$ be the Moore--Penrose inverse of $R_k$ and $Q_k=R_kR_k^+$ the orthogonal projector onto the range of $R_k$. Two facts are used. First, $\ker R_k\subseteq\ker R_{k+1}$ and $\ker R_k\subseteq\ker F_k$: if $R_kh=0$ then $0=\langle E_kh,h\rangle=\norm{F_kh}^2+\langle E_{k+1}h,h\rangle$ and both terms vanish. Hence $R_{k+1}Q_k=R_{k+1}$ and $F_kQ_k=F_k$, since $I-Q_k$ projects onto $\ker R_k$. Second, $R_k^+E_kR_k^+=Q_k$, since $R_k^+$ is self-adjoint, commutes with $R_k$ and $R_k^+R_k=Q_k$.
+
+Replace $v$ by an infinite chain of operation nodes $c_0=v,c_1,c_2,\dots$, where $c_k$ has three children: \emph{yes}, with operator $F_kR_k^+$, which becomes the root of a copy of the subtree of $\mathcal A_1$ below the $k$-th child of $v$; \emph{no}, with operator $R_{k+1}R_k^+$, which is $c_{k+1}$; and \emph{junk}, with operator $I-Q_k$, a halt leaf with any output. The family at $c_k$ is complete:
+\[ R_k^+F_k^*F_kR_k^+ + R_k^+E_{k+1}R_k^+ + (I-Q_k)^2 = R_k^+E_kR_k^+ + I-Q_k = I. \]
+For a vector $\phi$ arriving at $v$, the vector at $c_k$ is $R_k\phi$, by induction: $R_0=I$, and $R_{k+1}R_k^+R_k\phi=R_{k+1}Q_k\phi=R_{k+1}\phi$. So the vector at the \emph{yes} child of $c_k$ is $F_kR_k^+R_k\phi=F_kQ_k\phi=F_k\phi$, the vector the $k$-th child of $v$ received in $\mathcal A_1$, and the vector at the \emph{junk} leaf is $(I-Q_k)R_k\phi=0$. The chain contains no query node and no halt node of positive probability, and the infinite path $c_0c_1c_2\cdots$ contains neither queries nor halts.
+
+Formally, $\mathcal A'$ and a map $\iota$ from the nodes of $\mathcal A_1$ to the nodes of $\mathcal A'$ are built together by recursion on depth in $\mathcal A_1$. The root goes to the root. If $u$ has been placed at $\iota(u)$, then: when $u$ is a query node, $\iota(u)$ is a query node whose child is $\iota$ of the child of $u$; when $u$ is an operation node with finitely many children, $\iota(u)$ carries the operators of $u$ and its children are the $\iota(uj)$; when $u$ has infinitely many children, a chain $c_0=\iota(u),c_1,\dots$ with its junk leaves is hung below $\iota(u)$ as above, and $\iota$ of the $k$-th child of $u$ is the \emph{yes} child of $c_k$; when $u$ is a halt node, $\iota(u)$ is a halt node with the same output. Replaced nodes inside the subtree of another replaced node are handled by the same recursion. The operators do not depend on $x$, so $\mathcal A'$ is an adaptive query algorithm. Every node of $\mathcal A'$ has finite depth: $\iota$ of the $k$-th child of a replaced node $u$ has depth $\operatorname{depth}(\iota(u))+k+1$, $\iota$ of any other child of $u$ has depth $\operatorname{depth}(\iota(u))+1$, and the chain nodes and junk leaves hung below $\iota(u)$ have depth at most $\operatorname{depth}(\iota(u))+k+1$ for some $k$; so induction on depth in $\mathcal A_1$ gives finite depth for $\iota(u)$ and for every node placed below it. The map $\iota$ preserves the kind of a node and the output of a halt node, and by induction on depth, using the computation above at replaced nodes, the branch vector of $\iota(u)$ in $\mathcal A'$ equals $\psi^{(1)}_x(u)$ for every $x$. Every node of $\mathcal A'$ outside the image of $\iota$ is a chain node $c_k$ with $k\ge1$ (an operation node) or a junk leaf (a halt node of probability $0$). Hence $s'_x=s^{(1)}_x=s_x$ and $T'_x=T^{(1)}_x=T_x$.
+\end{proof}
+
+The proof does not use the separability of $K$: each $W_v$ is finite dimensional, so its orthogonal projector exists in any Hilbert space. Countability of the outcome sets is used in step 2, to enumerate them.
+
+\begin{proof}[Proof of Corollary~\ref{cor:s-fin}]
+Let $N\ge4$ and let $\mathcal A$ be zero-error. Lemma~\ref{lem:s-fin} gives $\mathcal A'$ with workspace $\C^d$, finitely many children at every operation node, $s'_x=s_x=1$ and $T'_x=T_x$. Identify $\C^N\otimes\C^2\otimes\C^d$ in its standard basis with the Lean space \lean{H N (Fin d)}, the Euclidean space with basis \lean{Fin N}${}\times{}$\lean{Bool}${}\times{}$\lean{Fin d}, sending the marker basis vectors $\ket0,\ket1$ to \lean{false}, \lean{true}. Under this unitary identification $O'_x=B_x\otimes I_d$ is \lean{oracle x}, and adjoints, hence completeness, are preserved. Label the children of each operation node by distinct natural numbers and the child of each query node by $0$; then each node is a finite list of natural numbers (the outcomes on the path from the root, newest first), distinct nodes give distinct lists, and the tree has countably many nodes. With $[N]=\{0,\dots,N-1\}$ identified with \lean{Fin N}, and the Kraus family of an operation node set to $0$ at labels outside its outcome set (the Lean branch vector never uses those values), this is an algorithm \lean{A : Alg N (Fin d)} of the Lean model once every list that is not a node is declared a query node; the completeness condition then holds at every list. The Lean branch vector of a node is its branch vector in $\mathcal A'$, and that of a list outside the tree is $0$ (the first step that leaves the tree gives $0$, and every later step maps $0$ to $0$). An $[0,\infty]$-valued \lean{tsum} over \lean{List}~$\mathbb N$ is the unordered sum of its terms, and the terms at lists that are not query nodes (respectively halt nodes with output $x$) of the tree vanish. So \lean{A.success x} $=s'_x=1$, \lean{A.cost x} $=T'_x=T_x$ in $[0,\infty]$, and \lean{A.ZeroError} holds. If $T_{\mathrm{avg}}=\infty$ there is nothing to prove. Otherwise \lean{theoremSFin} says $\mathrm{ofReal}(b_1)\le T_{\mathrm{avg}}$ with $b_1=\frac{2}{\arcsin(2/\sqrt N)}\gam(1-\frac2N)>0$, hence $b_1\le T_{\mathrm{avg}}$, and \lean{theoremSFin'} gives $\gam\sqrt N-4/\sqrt N\le T_{\mathrm{avg}}$ in the same way when that number is positive, and trivially otherwise.
+\end{proof}
+
+The middle inequality of Theorem~\ref{thm:S}, between the two bounds, is a statement about real numbers. The paper proves it as Lemma~\ref{lem:s-kappa}; the Lean proof files prove it as \lean{kappa\_end} (with $t=\sqrt N$), which the proofs of \lean{theoremSFin'} and \lean{theoremSInf'} use, but it is not part of either Lean statement file.
+
+\begin{remark}[what the reduction does not cover]\label{rem:s-fin-not}
+Lemma~\ref{lem:s-fin} uses that the outcomes at a node are countable: each outcome becomes a node of a countable tree that carries the same branch vector. The algorithms of Definition~\ref{def:s-meas} have no branch vectors attached to single outcomes. Their states are operator-valued measures on histories, and when the outcome distribution of an instrument has no atoms (for instance a position measurement on $L^2[0,1]$ in a state whose outcome distribution is absolutely continuous) no single outcome carries positive weight, so the construction has nothing to act on. We do not know whether some other reduction of Theorem~\ref{thm:S-meas} to Definition~\ref{def:s-alg}, exact or approximate, exists. One candidate keeps the continuous outcome in an infinite-dimensional probe register and puts only the kind of node and the output into the classical tree; we have not checked it. The countable Lean statement \lean{TheoremSInf} does not reach these algorithms either, since its outcome sets are countable. The two lower bounds that Theorem~\ref{thm:S-meas} shares with Theorem~\ref{thm:S} are proved in a separate Lean model (Section~\ref{sec:lean-fin}), and its sharper and bounded-error forms rest on the paper proof alone. The reductions (a) to (g) of Remark~\ref{rem:s-reduce} produce algorithms of Definition~\ref{def:s-alg}, by Lemmas~\ref{lem:s-refine} and~\ref{lem:s-ext}, so they compose with Lemma~\ref{lem:s-fin}.
+\end{remark}
+
+\subsection{Measurable outcome spaces}\label{app:A-meas}
+
+\paragraph{Notation.} We fix an orthonormal basis $(e_n)_{n\ge1}$ of $L$ (finite or countable) and let $P_n$ be the projector onto the span of $e_1,\dots,e_n$. A linear map $\Gamma:\mathcal T(L)\to\mathcal T(L)$ is \emph{completely positive} if $\mathrm{id}_{\C^{d}}\otimes\Gamma$ maps positive operators on $\C^d\otimes L$ to positive operators for every $d$. If $\Gamma$ is positive and $\operatorname{tr}\Gamma(Y)\le\operatorname{tr}Y$ for $Y\ge0$, then $\norm{\Gamma(Z)}_1\le\norm Z_1$ for self-adjoint $Z$ (write $Z=Z_+-Z_-$ with $\norm Z_1=\operatorname{tr}Z_++\operatorname{tr}Z_-$). Two standard facts about a positive trace-class $Y$ are used. First, $\norm{Y-P_nYP_n}_1\to0$: indeed $\norm{Y-P_nYP_n}_1\le\norm{(I-P_n)Y}_1+\norm{P_nY(I-P_n)}_1\le2\norm{(I-P_n)Y^{1/2}}_2\norm{Y^{1/2}}_2$ by H\"older's inequality for Hilbert--Schmidt norms, and $\norm{(I-P_n)Y^{1/2}}_2^2=\sum_{k>n}\ip{e_k}{Ye_k}\to0$. Consequently, for every $B\in\mathcal B(L)$,
+\[ \operatorname{tr}(BY)=\lim_{n\to\infty}\operatorname{tr}(P_nBP_nY)=\lim_{n\to\infty}\sum_{i,j\le n}\ip{e_i}{Be_j}\ip{e_j}{Ye_i}. \tag{M1}\]
+Second, a positive operator $Y$ with $\sum_n\ip{e_n}{Ye_n}<\infty$ is trace class, with trace equal to that sum.
+
+\paragraph{Operator measures.} Let $(X,\mathfrak X)$ be a measurable space. A \emph{positive operator measure} on $X$ with values in $\mathcal T(L)$ is a map $\Lambda:\mathfrak X\to\mathcal T(L)_+$ such that $E\mapsto\ip a{\Lambda(E)b}$ is countably additive for all $a,b\in L$. Then $E\mapsto\operatorname{tr}\Lambda(E)=\sum_n\ip{e_n}{\Lambda(E)e_n}$ is a finite measure, and $E\subseteq E'$ implies $\Lambda(E)\le\Lambda(E')$.
+
+\begin{lemma}[weak integral]\label{lem:m-int}
+Let $\tau$ be a measure on $(X,\mathfrak X)$ and $h\mapsto Y_h\in\mathcal T(L)_+$ a map such that $h\mapsto\ip a{Y_hb}$ is measurable for all $a,b\in L$ and $\int\operatorname{tr}Y_h\,\tau(dh)<\infty$.
+\begin{enumerate}
+\item[(i)] For every $B\in\mathcal B(L)$ the function $h\mapsto\operatorname{tr}(BY_h)$ is measurable and $\lvert\operatorname{tr}(BY_h)\rvert\le\norm B\operatorname{tr}Y_h$.
+\item[(ii)] There is a unique $Y\in\mathcal T(L)_+$, written $\int Y_h\,\tau(dh)$, with $\operatorname{tr}(BY)=\int\operatorname{tr}(BY_h)\,\tau(dh)$ for every $B\in\mathcal B(L)$.
+\item[(iii)] If $\Theta:\mathcal T(L)\to\mathcal T(L')$ is a bounded linear map with $\Theta(Y_h)\ge0$ for all $h$, then $h\mapsto\Theta(Y_h)$ satisfies the hypotheses with $L'$ in place of $L$ whenever $\int\operatorname{tr}\Theta(Y_h)\,\tau(dh)<\infty$, and then $\Theta\bigl(\int Y_h\,\tau(dh)\bigr)=\int\Theta(Y_h)\,\tau(dh)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) By (M1), $\operatorname{tr}(BY_h)$ is the pointwise limit of finite linear combinations of the measurable functions $\ip{e_j}{Y_he_i}$. The bound is $\lvert\operatorname{tr}(BY)\rvert\le\norm B\norm Y_1$.
+
+(ii) The form $q(a,b)=\int\ip a{Y_hb}\,\tau(dh)$ is sesquilinear, satisfies $\lvert q(a,b)\rvert\le\norm a\norm b\int\operatorname{tr}Y_h\,d\tau$ and $q(a,a)\ge0$, so $q(a,b)=\ip a{Yb}$ for a bounded positive operator $Y$. By monotone convergence $\sum_n\ip{e_n}{Ye_n}=\int\operatorname{tr}Y_h\,d\tau<\infty$, so $Y$ is trace class. The identity $\operatorname{tr}(BY)=\int\operatorname{tr}(BY_h)\,d\tau$ holds for $P_nBP_n$, a finite combination of matrix units; for general $B$ let $n\to\infty$: the left side converges by (M1), the right side by (M1) for each $Y_h$ and dominated convergence with the bound $\norm B\operatorname{tr}Y_h$ from (i). Uniqueness holds because $\ip a{Yb}=\operatorname{tr}(\ket b\bra a\,Y)$ determines $Y$.
+
+(iii) The Banach adjoint $\Theta^*:\mathcal B(L')\to\mathcal B(L)$ satisfies $\operatorname{tr}(B\,\Theta(Z))=\operatorname{tr}(\Theta^*(B)Z)$. Hence $\ip a{\Theta(Y_h)b}=\operatorname{tr}(\Theta^*(\ket b\bra a)Y_h)$ is measurable by (i), and $\operatorname{tr}(B\,\Theta(Y))=\operatorname{tr}(\Theta^*(B)Y)=\int\operatorname{tr}(\Theta^*(B)Y_h)\,d\tau=\int\operatorname{tr}(B\,\Theta(Y_h))\,d\tau$.
+\end{proof}
+
+\begin{lemma}[densities]\label{lem:m-dens}
+Let $\Lambda$ be a positive operator measure on $(X,\mathfrak X)$ with values in $\mathcal T(L)$, and $\tau=\operatorname{tr}\Lambda$. There is a map $\sigma:X\to\mathcal T(L)_+$ with $\operatorname{tr}\sigma(h)=1$ for every $h$ and $h\mapsto\ip a{\sigma(h)b}$ measurable for all $a,b$, such that $\Lambda(E)=\int\mathbf 1_E(h)\sigma(h)\,\tau(dh)$ for every $E\in\mathfrak X$. If $\nu$ is a finite measure and $\xi,\xi':X\to\mathcal T(L)_+$ both have measurable matrix elements and integrable traces and satisfy $\Lambda(E)=\int\mathbf 1_E\xi\,d\nu=\int\mathbf 1_E\xi'\,d\nu$ for all $E$, then $\xi(h)=\xi'(h)$ for $\nu$-almost every $h$.
+\end{lemma}
+\begin{proof}
+For $a,b\in L$ the complex measure $E\mapsto\ip a{\Lambda(E)b}$ satisfies $\lvert\ip a{\Lambda(E)b}\rvert\le\ip a{\Lambda(E)a}^{1/2}\ip b{\Lambda(E)b}^{1/2}\le\norm a\norm b\,\tau(E)$, so it has a Radon--Nikodym density $f_{a,b}$ with respect to $\tau$, and $\lvert f_{a,b}\rvert\le\norm a\norm b$ $\tau$-almost everywhere. Let $D$ be the countable set of finite linear combinations of the $e_n$ with coefficients in $\mathbb Q+i\mathbb Q$. Densities are unique almost everywhere, so there is a $\tau$-null set $Z$ outside which, for all $a,a',b\in D$ and $r\in\mathbb Q+i\mathbb Q$: $f_{a+a',b}=f_{a,b}+f_{a',b}$, $f_{b,a+a'}=f_{b,a}+f_{b,a'}$, $f_{ra,b}=\bar rf_{a,b}$, $f_{a,rb}=rf_{a,b}$, $\lvert f_{a,b}\rvert\le\norm a\norm b$, $f_{a,a}\ge0$ (because $\ip a{\Lambda(E)a}\ge0$ for all $E$), and $\sum_nf_{e_n,e_n}=1$ (because $\int\mathbf 1_E\sum_nf_{e_n,e_n}\,d\tau=\sum_n\ip{e_n}{\Lambda(E)e_n}=\tau(E)$ for all $E$, by monotone convergence). For $h\notin Z$ the form $(a,b)\mapsto f_{a,b}(h)$ on $D$ extends by continuity to a bounded positive sesquilinear form on $L$, which is $\ip a{\sigma(h)b}$ for a positive operator $\sigma(h)$ with $\sum_n\ip{e_n}{\sigma(h)e_n}=1$; so $\sigma(h)$ is trace class with trace $1$. For $h\in Z$ let $\sigma(h)$ be a fixed density operator. Each $\ip a{\sigma(h)b}$ is a pointwise limit of functions $f_{a_k,b_k}$ with $a_k,b_k\in D$ off $Z$, hence measurable. The identity $\ip a{\Lambda(E)b}=\int\mathbf 1_E\ip a{\sigma b}\,d\tau$ holds for $a,b\in D$ by construction and for all $a,b$ by continuity of both sides (on the right by dominated convergence with the bound $\norm{a_k}\norm{b_k}$). By Lemma~\ref{lem:m-int}(ii) this is $\Lambda(E)=\int\mathbf 1_E\sigma\,d\tau$. For uniqueness, $\ip a{\xi b}$ and $\ip a{\xi'b}$ are densities of the same complex measure with respect to $\nu$, so they agree $\nu$-almost everywhere for all $a,b$ in the countable set $D$ at once, and then $\xi=\xi'$ off that null set by continuity.
+\end{proof}
+
+\paragraph{Kernels.} Let $(\Omega,\mathfrak F)$ be a second measurable space. For $G\subseteq X\times\Omega$ and $h\in X$ let $G_h=\{\omega:(h,\omega)\in G\}$; if $G$ is in the product $\sigma$-algebra $\mathfrak X\otimes\mathfrak F$ then $G_h\in\mathfrak F$. A \emph{measurable CP kernel} from $X$ to $\Omega$ on $L$ assigns to each $h\in X$ and $F\in\mathfrak F$ a bounded completely positive map $\Gamma_h(F):\mathcal T(L)\to\mathcal T(L)$ such that, for all $h$, $Y\in\mathcal T(L)$ and $B\in\mathcal B(L)$, the map $F\mapsto\operatorname{tr}(B\,\Gamma_h(F)(Y))$ is countably additive, $\operatorname{tr}\Gamma_h(\Omega)(Y)\le\operatorname{tr}Y$ for $Y\ge0$, and, for all $F$, $Y$, $B$, the function $h\mapsto\operatorname{tr}(B\,\Gamma_h(F)(Y))$ is $\mathfrak X$-measurable.
+
+\begin{lemma}[one step]\label{lem:m-comp}
+Let $\Lambda$ be a positive operator measure on $X$ with values in $\mathcal T(L)$, let $\sigma,\tau$ be as in Lemma~\ref{lem:m-dens}, and let $\Gamma$ be a measurable CP kernel from $X$ to $\Omega$ on $L$.
+\begin{enumerate}
+\item[(i)] For $G\in\mathfrak X\otimes\mathfrak F$, $Y\in\mathcal T(L)$ and $B\in\mathcal B(L)$, the function $h\mapsto\operatorname{tr}(B\,\Gamma_h(G_h)(Y))$ is measurable, and so is $h\mapsto\operatorname{tr}(B\,\Gamma_h(G_h)(\sigma(h)))$.
+\item[(ii)] The formula $\Lambda'(G)=\int\Gamma_h(G_h)(\sigma(h))\,\tau(dh)$ defines a positive operator measure $\Lambda'$ on $(X\times\Omega,\mathfrak X\otimes\mathfrak F)$ with values in $\mathcal T(L)$. We write $\Lambda'=\Gamma\circ\Lambda$.
+\item[(iii)] If $\nu$ is a finite measure and $\xi:X\to\mathcal T(L)_+$ has measurable matrix elements, $\int\operatorname{tr}\xi\,d\nu<\infty$ and $\Lambda(E)=\int\mathbf 1_E\xi\,d\nu$ for all $E$, then $\Lambda'(G)=\int\Gamma_h(G_h)(\xi(h))\,\nu(dh)$. In particular $\Lambda'$ does not depend on the choice of $\sigma$.
+\item[(iv)] For $E\in\mathfrak X$, $\Lambda'(E\times\Omega)=\int\mathbf 1_E(h)\Gamma_h(\Omega)(\sigma(h))\,\tau(dh)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) Let $\mathcal G$ be the class of $G\in\mathfrak X\otimes\mathfrak F$ for which the first function is measurable for all $Y$ and $B$. A rectangle $E\times F$ is in $\mathcal G$, since the function is $\mathbf 1_E(h)\operatorname{tr}(B\,\Gamma_h(F)(Y))$. If $G\in\mathcal G$ then its complement is in $\mathcal G$, since $\Gamma_h(\Omega\setminus G_h)=\Gamma_h(\Omega)-\Gamma_h(G_h)$. If $G_1,G_2,\dots\in\mathcal G$ are disjoint then their union is in $\mathcal G$, since by countable additivity the function is the pointwise sum of the series for the $G_k$. Rectangles form a $\pi$-system that generates $\mathfrak X\otimes\mathfrak F$, so Dynkin's $\pi$--$\lambda$ theorem gives $\mathcal G=\mathfrak X\otimes\mathfrak F$. For the second function, $\Gamma_h(G_h)$ is completely positive with $\operatorname{tr}\Gamma_h(G_h)(Y)\le\operatorname{tr}\Gamma_h(\Omega)(Y)\le\operatorname{tr}Y$ for $Y\ge0$ (since $\Gamma_h(\Omega\setminus G_h)(Y)\ge0$), so $\lvert\operatorname{tr}(B\,\Gamma_h(G_h)(\sigma(h)-P_n\sigma(h)P_n))\rvert\le\norm B\,\norm{\sigma(h)-P_n\sigma(h)P_n}_1\to0$. Hence $\operatorname{tr}(B\,\Gamma_h(G_h)(\sigma(h)))$ is the pointwise limit of $\sum_{i,j\le n}\ip{e_i}{\sigma(h)e_j}\operatorname{tr}\bigl(B\,\Gamma_h(G_h)(\ket{e_i}\bra{e_j})\bigr)$, which is measurable by the first part.
+
+(ii) By (i) with $B=\ket b\bra a$, the map $h\mapsto Y_h=\Gamma_h(G_h)(\sigma(h))\ge0$ has measurable matrix elements, and $\operatorname{tr}Y_h\le1$; $\tau$ is finite, so Lemma~\ref{lem:m-int}(ii) defines $\Lambda'(G)\in\mathcal T(L)_+$. If $G$ is the disjoint union of $G_1,G_2,\dots$, then for each $h$ the sections $(G_k)_h$ are disjoint with union $G_h$, so $\ip a{Y^{G}_hb}=\sum_k\ip a{Y^{G_k}_hb}$, and the partial sums are matrix elements of $Y_h^{G_1\cup\dots\cup G_K}$, bounded by $\norm a\norm b$. Dominated convergence gives $\ip a{\Lambda'(G)b}=\sum_k\ip a{\Lambda'(G_k)b}$.
+
+(iii) Let $\nu'=\nu+\tau$, a finite measure, and let $g=d\nu/d\nu'$ and $g'=d\tau/d\nu'$, with values in $[0,1]$. Then $\Lambda(E)=\int\mathbf 1_Eg\xi\,d\nu'=\int\mathbf 1_Eg'\sigma\,d\nu'$ for all $E$ (compare matrix elements), so $g\xi=g'\sigma$ $\nu'$-almost everywhere by the uniqueness part of Lemma~\ref{lem:m-dens}. Since each $\Gamma_h(G_h)$ is linear, the integrands $\Gamma_h(G_h)(\xi(h))g(h)$ and $\Gamma_h(G_h)(\sigma(h))g'(h)$ agree $\nu'$-almost everywhere, and therefore $\int\Gamma_h(G_h)(\xi)\,d\nu=\int\Gamma_h(G_h)(\xi)g\,d\nu'=\int\Gamma_h(G_h)(\sigma)g'\,d\nu'=\int\Gamma_h(G_h)(\sigma)\,d\tau$, each equality checked on $\operatorname{tr}(B\,\cdot\,)$ with Lemma~\ref{lem:m-int}(ii). (The measurability of the integrand with $\xi$ in place of $\sigma$ is (i) with the same proof.)
+
+(iv) $(E\times\Omega)_h$ is $\Omega$ for $h\in E$ and empty otherwise.
+\end{proof}
+
+\paragraph{Remarks on Definition~\ref{def:s-meas}.} The outcome space $\Omega_{M+1}$ is the same for all histories of depth $M$. An instrument with a single outcome is read as one concentrated at a fixed point $\omega_0\in\Omega_{M+1}$, $\mathcal I(F)(Y)=[\omega_0\in F]\,\Gamma(Y)$ with $\Gamma$ trace preserving. Outcome spaces that depend on the history are covered when they can be placed in one common space $\Omega_{M+1}$ so that items 3 and 4 of the definition hold. A countable family of spaces $\Omega^{(i)}$, the $i$-th used on the histories of a measurable set $P_i$ of a partition of $X_M$, is such a case: take $\Omega_{M+1}$ to be the disjoint union and the instrument at $h\in P_i$ to be the $i$-th one, concentrated on $\Omega^{(i)}$. (An arbitrary family indexed by the history need not be: one singleton per point of $[0,1]$, placed in their disjoint union with the disjoint-union $\sigma$-algebra, fails item 4. That particular algorithm is still covered, by one common singleton, since the history already records the point.) Measurability is with respect to the product $\sigma$-algebras $\mathfrak X_M$, not their completions.
+
+For a rectangle, $\rho_x^{(M+1)}(E\times F)$ is obtained by applying, on each history $h\in E$, the step $\Xi^x_{M,h}(F)$ to the state at $h$, which is Lemma~\ref{lem:m-comp}(ii) with $G=E\times F$. Halted histories contribute nothing to later steps, because $\Xi^x_{M,h}=0$ when $k_M(h)\in[N]$, and histories that halted earlier carry no weight (Lemma~\ref{lem:m-front}(ii)). So the run halts at depth $M$ with output $y$ with probability $p^{(M)}_x(k_M^{-1}(y))$ and queries at depth $M$ with probability $p^{(M)}_x(k_M^{-1}(\mathrm q))$.
+
+\begin{lemma}[frontier]\label{lem:m-front}
+For every $x$ and $M\ge0$:
+\begin{enumerate}
+\item[(i)] $p^{(M+1)}_x(X_{M+1})=p^{(M)}_x(k_M^{-1}(\{\mathrm o,\mathrm q\}))$; hence $\sum_{m<M}p_x^{(m)}(k_m^{-1}([N]))+p_x^{(M)}(X_M)=1$.
+\item[(ii)] Let $A_M=\{h\in X_M:k_m(h|_m)\in[N]\text{ for some }m<M\}$. Then $\rho^{(M)}_x(A_M)=0$.
+\item[(iii)] $\sum_{M}\sum_{y\in[N]}p^{(M)}_x(k_M^{-1}(y))\le1$. If the algorithm is zero-error, then $p^{(M)}_x(k_M^{-1}(y))=0$ for all $M$ and all $y\ne x$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) By Lemma~\ref{lem:m-comp}(iv) with $E=X_M$ and Lemma~\ref{lem:m-int}(ii) with $B=I$, $p^{(M+1)}_x(X_{M+1})=\int\operatorname{tr}\Xi^x_{M,h}(\Omega_{M+1})(\sigma(h))\,\tau(dh)$, where $\sigma,\tau$ belong to $\rho_x^{(M)}$. The integrand is $1$ where $k_M(h)\in\{\mathrm o,\mathrm q\}$ ($\mathcal I_{M,h}(\Omega_{M+1})$ preserves the trace, $O_x$ is unitary, $\operatorname{tr}\sigma(h)=1$) and $0$ elsewhere, so the integral is $\tau(k_M^{-1}(\{\mathrm o,\mathrm q\}))$. The second claim follows by induction from $p^{(0)}_x(X_0)=\operatorname{tr}\rho_0=1$. (ii) $A_0=\varnothing$. The set $A_{M+1}$ is contained in $(A_M\cup k_M^{-1}([N]))\times\Omega_{M+1}$, whose measure under $\rho^{(M+1)}_x$ has trace $\int\mathbf 1_{A_M\cup k_M^{-1}([N])}\operatorname{tr}\Xi^x_{M,h}(\Omega_{M+1})(\sigma(h))\,d\tau\le\tau(A_M)+0=0$ by induction. A positive operator with trace $0$ is $0$, and $\rho^{(M+1)}_x(A_{M+1})$ is below it. ($A_M$ is measurable since $h\mapsto h|_m$ and $k_m$ are.) (iii) The partial sums are at most $1$ by (i). Under zero error the terms with $y=x$ already sum to $1$.
+\end{proof}
+
+\paragraph{The reference register.} Let $R=\C^N$ with basis $(\ket x)_{x\in[N]}$, $u=N^{-1/2}\sum_x\ket x$, $H'=R\otimes H$, and $U=\sum_x\ket x\bra x\otimes O_x$, a unitary on $H'$ that does not depend on $x$. For $Y\in\mathcal T(H')$ write $Y_{xx'}=(\bra x\otimes I)Y(\ket{x'}\otimes I)\in\mathcal T(H)$, so that $Y=\sum_{x,x'}\ket x\bra{x'}\otimes Y_{xx'}$, and put $\beta_x(Y)=NY_{xx}$. For a bounded linear map $\Gamma$ on $\mathcal T(H)$, $(\mathrm{id}_R\otimes\Gamma)(Y)=\sum_{x,x'}\ket x\bra{x'}\otimes\Gamma(Y_{xx'})$. Then
+\[ \beta_x\circ(\mathrm{id}_R\otimes\Gamma)=\Gamma\circ\beta_x,\qquad \beta_x(UYU^*)=O_x\beta_x(Y)O_x^*. \tag{M2}\]
+The \emph{joint step kernel} on $H'$ is $\Psi_{M,h}(F)(Y)=(\mathrm{id}_R\otimes\mathcal I_{M,h}(F))(Y)$ if $k_M(h)=\mathrm o$, $(\mathrm{id}_R\otimes\mathcal I_{M,h}(F))(UYU^*)$ if $k_M(h)=\mathrm q$, and $0$ if $k_M(h)\in[N]$. It is a measurable CP kernel on $H'$: its matrix elements are finite linear combinations of matrix elements of $\mathcal I_{M,h}(F)$ applied to the blocks of $Y$ or of $UYU^*$, and $\mathrm{id}_R\otimes\mathcal I_{M,h}(F)$ is completely positive because $\mathcal I_{M,h}(F)$ is. The \emph{joint measures} are $\Lambda_0(\{\varnothing\})=\ket u\bra u\otimes\rho_0$ and $\Lambda_{M+1}=\Psi_M\circ\Lambda_M$. For $Y\in\mathcal T(H')_+$ put
+\[ W(Y)=\operatorname{tr}Y,\qquad C(Y)=\operatorname{tr}\bigl((\ket u\bra u\otimes I)Y\bigr),\qquad\text{so }0\le C(Y)\le W(Y). \]
+
+\begin{lemma}[joint measures]\label{lem:m-joint}
+For every $M$, $E\in\mathfrak X_M$ and $x$:
+\begin{enumerate}
+\item[(i)] $\beta_x(\Lambda_M(E))=\rho^{(M)}_x(E)$, and $W(\Lambda_M(E))=\frac1N\sum_xp^{(M)}_x(E)$.
+\item[(ii)] If $E\subseteq k_M^{-1}(\mathrm o)$, then $C$ and $W$ take the same values at $\Lambda_{M+1}(E\times\Omega_{M+1})$ as at $\Lambda_M(E)$. If $E\subseteq k_M^{-1}(\mathrm q)$, they take the same values at $\Lambda_{M+1}(E\times\Omega_{M+1})$ as at $U\Lambda_M(E)U^*$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) For $M=0$, $\beta_x(\ket u\bra u\otimes\rho_0)=N\lvert\ip xu\rvert^2\rho_0=\rho_0$. Suppose the claim holds at $M$, and let $\sigma,\tau$ belong to $\Lambda_M$. By (M2), $\beta_x\circ\Psi_{M,h}(F)=\Xi^x_{M,h}(F)\circ\beta_x$. Lemma~\ref{lem:m-int}(iii) with $\Theta=\beta_x$ gives $\beta_x(\Lambda_{M+1}(G))=\int\Xi^x_{M,h}(G_h)(\beta_x(\sigma(h)))\,\tau(dh)$, and also $\rho^{(M)}_x(E)=\beta_x(\Lambda_M(E))=\int\mathbf 1_E\beta_x(\sigma)\,d\tau$ for all $E$. So $\xi=\beta_x\circ\sigma$ represents $\rho^{(M)}_x$ with respect to $\tau$ ($\operatorname{tr}\xi\le N$), and Lemma~\ref{lem:m-comp}(iii) gives $\beta_x(\Lambda_{M+1}(G))=(\Xi^x_M\circ\rho_x^{(M)})(G)=\rho^{(M+1)}_x(G)$. The second claim is $\operatorname{tr}Y=\sum_x\operatorname{tr}Y_{xx}=\frac1N\sum_x\operatorname{tr}\beta_x(Y)$.
+
+(ii) If $\Gamma$ preserves the trace on $\mathcal T(H)$ (on positive operators, hence by linearity on all of $\mathcal T(H)$) and $A\in\mathcal B(R)$, then $\operatorname{tr}((A\otimes I)(\mathrm{id}_R\otimes\Gamma)(Y))=\sum_{x,x'}\bra{x'}A\ket x\operatorname{tr}\Gamma(Y_{xx'})=\operatorname{tr}((A\otimes I)Y)$. By Lemma~\ref{lem:m-comp}(iv) and Lemma~\ref{lem:m-int}(ii), $\operatorname{tr}((A\otimes I)\Lambda_{M+1}(E\times\Omega_{M+1}))=\int\mathbf 1_E\operatorname{tr}((A\otimes I)\Psi_{M,h}(\Omega_{M+1})(\sigma(h)))\,d\tau$. For $E\subseteq k_M^{-1}(\mathrm o)$ the integrand is $\mathbf 1_E\operatorname{tr}((A\otimes I)\sigma(h))$ and the integral is $\operatorname{tr}((A\otimes I)\Lambda_M(E))$. For $E\subseteq k_M^{-1}(\mathrm q)$ it is $\mathbf 1_E\operatorname{tr}((A\otimes I)U\sigma(h)U^*)$, and the integral is $\operatorname{tr}((A\otimes I)U\Lambda_M(E)U^*)$ by Lemma~\ref{lem:m-int}(iii) with $\Theta(Y)=UYU^*$. Take $A=\ket u\bra u$ and $A=I$.
+\end{proof}
+
+\begin{lemma}[one joint state]\label{lem:m-cell}
+Let $Y\in\mathcal T(H')_+$, $C=C(Y)$, $W=W(Y)$, and $p_x=\operatorname{tr}\beta_x(Y)$.
+\begin{enumerate}
+\item[(i)] $W(UYU^*)=W$ and $(1-\frac2N)\sqrt C-\frac2{\sqrt N}\sqrt{W-C}\le\sqrt{C(UYU^*)}$.
+\item[(ii)] For every $T\subseteq[N]$ with $\lvert T\rvert\le1$, $C\le\frac2{N^2}\sum_{x\in T}p_x+\frac2N\sum_{x\notin T}p_x$.
+\item[(iii)] If $p_x=0$ for every $x\ne y$, then $C=W/N$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Write $Y=\sum_{c\in J}\ket{\zeta_c}\bra{\zeta_c}$ with a countable family of vectors $\zeta_c\in H'$, the sum converging in trace norm (for instance the spectral decomposition, with $\zeta_c$ the eigenvectors scaled by the square roots of the eigenvalues). Put $\varphi_{x,c}=\sqrt N(\bra x\otimes I)\zeta_c\in H$. Then $\sum_c\norm{\varphi_{x,c}}^2=N\sum_c\ip{\zeta_c}{(\ket x\bra x\otimes I)\zeta_c}=p_x<\infty$, so $\varphi_x=(\varphi_{x,c})_{c\in J}$ is a vector of the Hilbert space $\hat H=\ell^2(J;H)$ with $\norm{\varphi_x}^2=p_x$. On $\hat H$ let $\hat\Pi_x$ act as $\Pi_x$ in each coordinate; these are orthogonal projectors with mutually orthogonal ranges, and $\hat O_x=I-2\hat\Pi_x$ acts as $O_x$ in each coordinate. Let $\mu=\frac1N\sum_x\varphi_x$. Its coordinate $c$ is $\frac1{\sqrt N}\sum_x(\bra x\otimes I)\zeta_c=(\bra u\otimes I)\zeta_c$, so
+\[ \norm\mu^2=\sum_c\ip{\zeta_c}{(\ket u\bra u\otimes I)\zeta_c}=C,\qquad\frac1N\sum_x\norm{\varphi_x}^2=\frac1N\sum_xp_x=W, \]
+the second by the identity $\operatorname{tr}Y=\frac1N\sum_x\operatorname{tr}\beta_x(Y)$ of Lemma~\ref{lem:m-joint}(i). Thus $C$ and $W$ are the quantities $\norm{\mu}^2$ and $\frac1N\sum_x\norm{\varphi_x}^2$ of Lemma~\ref{lem:s-mean} for the $N$ vectors $\varphi_x\in\hat H$.
+
+(i) $UYU^*=\sum_c\ket{U\zeta_c}\bra{U\zeta_c}$ in trace norm, and $\sqrt N(\bra x\otimes I)U\zeta_c=O_x\varphi_{x,c}$, so the vectors that belong to $UYU^*$ are $\hat O_x\varphi_x$. $W$ is unchanged because $U$ is unitary. The proof of Lemma~\ref{lem:s-query}, with the identity of Lemma~\ref{lem:s-mean}(i), uses only that the $\varphi_x$ lie in a Hilbert space and that $\hat O_x=I-2\hat\Pi_x$ with orthogonal projectors $\hat\Pi_x$ with mutually orthogonal ranges; applied to the $\varphi_x$ it gives the inequality.
+
+(ii) $N^2C=\norm{\sum_x\varphi_x}^2\le2\norm{\sum_{x\in T}\varphi_x}^2+2\norm{\sum_{x\notin T}\varphi_x}^2\le2\sum_{x\in T}p_x+2N\sum_{x\notin T}p_x$, by the inequalities used in the proof of Lemma~\ref{lem:s-end}.
+
+(iii) Then $\varphi_x=0$ for $x\ne y$, so $\mu=\varphi_y/N$ and $C=p_y/N^2$, while $W=p_y/N$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:S-meas}]
+\emph{Cells.} A cell of depth $M$ is a pair $c=(w,k)$ with $w=(w_0,\dots,w_{M-1})\in\{\mathrm o,\mathrm q\}^M$ and $k\in\mathcal K$; its set is
+\[ X_c=\{h\in X_M:\ k_m(h|_m)=w_m\text{ for }m<M,\ k_M(h)=k\}\in\mathfrak X_M. \]
+There are $2^M(N+2)$ cells of depth $M$; their sets are disjoint with union $X_M\setminus A_M$. Since $W(\Lambda_M(A_M))=\frac1N\sum_xp^{(M)}_x(A_M)=0$ (Lemmas~\ref{lem:m-joint}(i) and~\ref{lem:m-front}(ii)), $\Lambda_M(A_M)=0$. Put $Y_c=\Lambda_M(X_c)$, $C_c=C(Y_c)$, $W_c=W(Y_c)$ and $p_x(c)=\operatorname{tr}\beta_x(Y_c)=p^{(M)}_x(X_c)$ (Lemma~\ref{lem:m-joint}(i)). The cell is a \emph{halt cell} with output $k$ if $k\in[N]$, a \emph{query cell} if $k=\mathrm q$, and an \emph{operation cell} if $k=\mathrm o$. For a cell $c=(w,k)$ of depth $M$ with $k\in\{\mathrm o,\mathrm q\}$, its \emph{children} are the $N+2$ cells $(wk,k')$ of depth $M+1$, $k'\in\mathcal K$, where $wk$ is $w$ followed by $k$. Their sets are $(X_c\times\Omega_{M+1})\cap k_{M+1}^{-1}(k')$, a partition of $X_c\times\Omega_{M+1}$, so $\sum_{k'}Y_{(wk,k')}=\Lambda_{M+1}(X_c\times\Omega_{M+1})$. Since $C$ and $W$ are linear, Lemma~\ref{lem:m-joint}(ii) gives
+\[ \sum_{\text{children }c'}(C_{c'},W_{c'})=\begin{cases}(C_c,W_c)&c\text{ an operation cell},\\ (C(UY_cU^*),W_c)&c\text{ a query cell}.\end{cases} \tag{M3}\]
+
+\emph{The potential.} Let $F_M$ be the set of cells of depth $M$ together with the halt cells of depth less than $M$, and $Q_M$ the set of query cells of depth less than $M$. Both are finite. Put
+\[ \Phi_M=\kappa\sum_{c\in F_M}V(C_c,W_c)+\sum_{c\in Q_M}W_c, \]
+with $V$ as in Appendix~\ref{app:A-proof}. For each $x$, the sets of the cells in $F_M$ cover, up to the null sets $A_m$, the events $k_m^{-1}([N])$ for $m<M$ and $X_M$, so Lemma~\ref{lem:m-front}(i) gives $\sum_{c\in F_M}p_x(c)=1$. Also $\sum_{c\in Q_M}W_c=\frac1N\sum_x\sum_{m<M}p^{(m)}_x(k_m^{-1}(\mathrm q))\le T_{\mathrm{avg}}$.
+
+At depth $0$ the only cell with $Y_c\ne0$ is $(\varnothing,k_0(\varnothing))$, with $Y_c=\ket u\bra u\otimes\rho_0$, $C_c=\operatorname{tr}\rho_0=1=W_c$; so $\Phi_0=\kappa V(1,1)=\kappa\gam$ (Lemma~\ref{lem:s-V}(i)), the other cells contributing $V(0,0)=0$. Passing from $M$ to $M+1$ keeps the halt cells of $F_M$, replaces each non-halt cell $c$ of depth $M$ by its children, and adds to $Q_M$ the query cells of depth $M$. So $\Phi_{M+1}-\Phi_M=\sum_c\Delta_c$ over the non-halt cells $c$ of depth $M$, with
+\[ \Delta_c=\kappa\sum_{\text{children }c'}V(C_{c'},W_{c'})+[c\text{ a query cell}]\,W_c-\kappa V(C_c,W_c). \]
+By Lemma~\ref{lem:s-V}(ii) for the finite family of children and (M3), $\sum_{c'}V(C_{c'},W_{c'})\ge V(C_c,W_c)$ for an operation cell, and $\sum_{c'}V(C_{c'},W_{c'})\ge V(C(UY_cU^*),W_c)$ for a query cell. In the second case Lemma~\ref{lem:m-cell}(i) is the hypothesis of Lemma~\ref{lem:s-step} with $C=C_c$, $C'=C(UY_cU^*)$ and $W=W_c$, which gives $\kappa V(C(UY_cU^*),W_c)\ge\kappa V(C_c,W_c)-W_c$. So $\Delta_c\ge0$, and $\Phi_M\ge\kappa\gam$ for every $M$.
+
+\emph{The end.} Let $s^{(M)}_x=\sum_{m\le M}p_x^{(m)}(k_m^{-1}(x))$, the sum of $p_x(c)$ over the halt cells $c\in F_M$ with output $x$; it increases to $s_x$ as $M\to\infty$, by the definition of $s_x$. Apply Lemma~\ref{lem:m-cell}(ii) to each $c\in F_M$ with $T=\{k\}$ for a halt cell with output $k$ and $T=\varnothing$ otherwise, and sum, using $\sum_{c\in F_M}p_x(c)=1$:
+\[ \sum_{c\in F_M}C_c\le\frac2{N^2}\sum_x1+\frac2N\sum_x\bigl(1-s^{(M)}_x\bigr). \]
+With $V(C,W)\le\gam C$ (Lemma~\ref{lem:s-V}(i)),
+\[ \kappa\gam\le\Phi_M\le\kappa\gam\Bigl(\frac2N+\frac2N\sum_x\bigl(1-s^{(M)}_x\bigr)\Bigr)+T_{\mathrm{avg}}. \]
+This does not use zero error; letting $M\to\infty$ gives $T_{\mathrm{avg}}\ge\kappa\gam(2\bar s-1-2/N)$, and $T_{\mathrm{avg}}\ge\kappa\gam(1-2/N)$ under zero error. For the sharper form assume zero error. A halt cell $c$ of depth $m$ with output $y$ has $p_x(c)\le p^{(m)}_x(k_m^{-1}(y))=0$ for $x\ne y$ (Lemma~\ref{lem:m-front}(iii)), so $C_c=W_c/N$ by Lemma~\ref{lem:m-cell}(iii). The halt cells of $F_M$ have total weight $\sum W_c\le\frac1N\sum_x\sum_{c\in F_M}p_x(c)=1$, and the non-halt cells of $F_M$ (those of depth $M$ with $k\in\{\mathrm o,\mathrm q\}$) have total weight $\frac1N\sum_xp^{(M)}_x(k_M^{-1}(\{\mathrm o,\mathrm q\}))$, which by Lemma~\ref{lem:m-front}(i) equals $\frac1N\sum_x\bigl(1-\sum_{m\le M}\sum_yp^{(m)}_x(k_m^{-1}(y))\bigr)\le\frac1N\sum_x(1-s_x^{(M)})$. With $C_c\le W_c$ for these cells, $\sum_{c\in F_M}C_c\le\frac1N+\frac1N\sum_x(1-s^{(M)}_x)$, and the same limit gives $T_{\mathrm{avg}}\ge\kappa\gam(1-1/N)$. The last inequality of the theorem is Lemma~\ref{lem:s-kappa} with $t=\sqrt N$.
+\end{proof}
+
+\begin{remark}[what Definition~\ref{def:s-meas} contains]\label{rem:m-cover}
+(a) \emph{Definition~\ref{def:s-alg}.} Given an adaptive query algorithm, enumerate each set $J_v$ as a subset of $\N_0=\{0,1,2,\dots\}$ and take $\Omega_m=\N_0$ with all subsets measurable. A history $h\in\N_0^M$ names at most one node $v(h)$ of depth $M$: follow the child indices from the root, taking index $0$ after a query node. Let $k_M(h)$ be the kind of $v(h)$ (with $\mathrm q$ for a query node and the output for a halt node), let $\mathcal I_{M,h}(F)(Y)=\sum_{j\in F\cap J_v}A_{v,j}YA_{v,j}^*$ at an operation node and $\mathcal I_{M,h}(F)(Y)=[0\in F]\,Y$ otherwise, and let $k_M(h)=\mathrm o$ if $h$ names no node. Measurability is automatic on a countable discrete space. There Lemma~\ref{lem:m-comp}(ii) reads $\Lambda'(\{(h,\omega)\})=\Gamma_h(\{\omega\})(\Lambda(\{h\}))$ (by Lemma~\ref{lem:m-dens} with $E=\{h\}$, $\sigma(h)\tau(\{h\})=\Lambda(\{h\})$, and both sides vanish when $\tau(\{h\})=0$), so by induction $\rho^{(M)}_x(\{h\})=\ket{\psi_x(v(h))}\bra{\psi_x(v(h))}$ when $h$ names a node and $0$ otherwise. Hence $s_x$ and $T_x$ are those of Definition~\ref{def:s-alg}, and Theorem~\ref{thm:S-meas} contains Theorem~\ref{thm:S}.
+
+(b) \emph{A continuous random seed.} $\Omega_1=[0,1]$ with the Borel sets, $\mathcal I_{0,\varnothing}(F)(Y)=P(F)\,Y$ for a probability measure $P$, and later instruments and kinds that depend measurably on the seed $h_1$.
+
+(c) \emph{A real outcome used as a gate angle.} Let $K=L^2[0,1]\otimes K'$, and let the instrument measure the position on $L^2[0,1]$ and prepare a fixed unit vector $\chi$ there: $\mathcal I(F)(Y)=\operatorname{tr}_{L^2}\bigl((M_F\otimes I)Y\bigr)\otimes\ket\chi\bra\chi$ (factors reordered), with $M_F$ multiplication by the indicator of $F$. The next step may apply $Y\mapsto U(r)YU(r)^*$ with the outcome $r$ as a parameter (an instrument with one outcome); item 4 of Definition~\ref{def:s-meas} holds whenever $r\mapsto\ip a{U(r)b}$ is measurable for all $a,b$, because for $Y=\ket a\bra b$, $\operatorname{tr}(BU(r)YU(r)^*)=\sum_n\ip{U(r)b}{e_n}\ip{e_n}{BU(r)a}$ is a convergent series of measurable functions, and general $Y$ are trace-norm limits of finite combinations of such.
+
+(d) \emph{Instruments given abstractly.} The definition takes the instruments themselves, with no Kraus operators and no reference measure on the outcome space.
+
+(e) \emph{Registers and oracles.} The space $H$ is fixed and separable, but this costs little. A finite-dimensional $K$ can be replaced by $K\otimes\ell^2$: fix a unit vector $e\in\ell^2$, start in $\rho_0\otimes\ket e\bra e$, and replace each $\mathcal I_{M,h}(F)$ by $Y\mapsto\mathcal I_{M,h}(F)(\operatorname{tr}_{\ell^2}Y)\otimes\ket e\bra e$, which is an instrument on the enlarged space and satisfies item 4 because $\operatorname{tr}\bigl(B\,(Z\otimes\ket e\bra e)\bigr)=\operatorname{tr}(B_{ee}Z)$ with $B_{ee}=(I\otimes\bra e)B(I\otimes\ket e)$. By induction (a density of the new measure is $\sigma\otimes\ket e\bra e$ with the same $\tau$), the new history measures are $\rho^{(M)}_x(E)\otimes\ket e\bra e$, so no $s_x$ and no $T_x$ changes. When $K$ is infinite dimensional, adjoining an ancilla $A$ in a fixed unit vector and then identifying $K\otimes A$ with $K$ by a fixed unitary is an isometry $V$ of $K$, and $Y\mapsto(I\otimes V)Y(I\otimes V)^*$ is an instrument with one outcome; an ancilla in a fixed density operator $\eta$ gives the one-outcome instrument $Y\mapsto(I\otimes U)(Y\otimes\eta)(I\otimes U)^*$ with the identifying unitary $U$. Discarding a factor $K_2$ of the workspace and refreshing it, $Y\mapsto\operatorname{tr}_{K_2}Y\otimes\ket\chi\bra\chi$, is a trace-preserving completely positive map on $H$, hence also an instrument with one outcome. Of the oracle, the proof uses only that $O_x$ is unitary (Lemmas~\ref{lem:m-front} and~\ref{lem:m-joint}) and that $O_x=I-2\Pi_x$ with orthogonal projectors $\Pi_x$ with mutually orthogonal ranges (Lemma~\ref{lem:m-cell}); so it applies unchanged to the phase oracle and to a controlled query, as in Remark~\ref{rem:s-reduce}(e) and~(f). We do not write out a measurable version of Lemma~\ref{lem:s-ext} for workspaces that change with the history in other ways.
+
+(f) \emph{What is not included.} Coherent query skipping, fractional or continuous-time access to the oracle, and non-uniform priors are outside, as in Remark~\ref{rem:s-reduce}.
+\end{remark}

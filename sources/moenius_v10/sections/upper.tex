@@ -1,0 +1,88 @@
+\section{A matching algorithm and the exact least cost}\label{sec:upper}
+
+This section gives zero-error adaptive query algorithms in the exact sense of Definition~\ref{def:s-alg}. A weakly measured Grover loop $\mathcal L_{m^*}$ costs at most $\gam\sqrt N+\frac12+\frac5{2\sqrt N}$ for every marked item and every $N\ge16$, where $\gam=\pi/8+1/4$; with Theorem~\ref{thm:S} this determines the leading constant. A reset loop $\mathcal R_{j^*}$ (Section~\ref{sec:reset}) costs at most $\gam\sqrt N+\frac1{10\sqrt N}$, and Section~\ref{sec:exact} determines the least expected cost exactly. Proofs are in Appendix~\ref{app:B-upper}.
+
+Fix $N\ge5$ and let $\theta=\arcsin(1/\sqrt N)\in(0,\pi/6)$, as in Section~\ref{sec:standard}. Let $\ket s=N^{-1/2}\sum_{y\in[N]}\ket y$ and $D=2\ket s\bra s-I$ on $\C^N$; $D$ is unitary and does not depend on the marked item. For $x\in[N]$ let $\ket{r_x}=(N-1)^{-1/2}\sum_{y\ne x}\ket y$ and, for a real angle $\varphi$,
+\[ \ket{w_x(\varphi)}=\sin\varphi\,\ket x+\cos\varphi\,\ket{r_x}. \]
+Then $\ket s=\ket{w_x(\theta)}$, because $\ip x s=1/\sqrt N=\sin\theta$ and $\ip{r_x}s=\sqrt{(N-1)/N}=\cos\theta$. On the marker $\C^2$ write $\ket\pm=(\ket0\pm\ket1)/\sqrt2$. A Grover iteration (a query followed by $D$) maps $\ket{w_x(\varphi)}\otimes\ket-$ to $\ket{w_x(\varphi+2\theta)}\otimes\ket-$ (Lemma~\ref{lem:ub-plane}).
+
+\paragraph{The loop $\mathcal L_m$.} Call an integer $m\ge1$ admissible if the loop angle $\alpha=(2m+1)\theta$ is below $\pi/2$. The algorithm $\mathcal L_m$ (Appendix~\ref{app:B-loop}) makes $m$ Grover iterations, which rotate the state to the angle $\alpha$, and rotates the marker to a vector $\ket\eta$. Each later round makes one query and measures the marker in a basis $\ket\eta,\ket{\eta^\perp}$; on $\eta^\perp$ it measures the address and halts, and otherwise it applies $D$, which returns the state to the angle $\alpha$. The angle $\eta$ is chosen so that this return is exact. By Lemmas~\ref{prop:ub-cost} and~\ref{prop:ub-bound}, $\mathcal L_m$ is zero-error with $T_x=m+\cos^2((2m-1)\theta)/(\sin2\theta\,\sin(4m\theta))$ for every $x$, and for $N\ge16$ and $m^*=\lfloor\pi/(8\theta)+\frac12\rfloor$ this is at most $\gam\sqrt N+\frac12+\frac5{2\sqrt N}\le\gam\sqrt N+\frac98$.
+
+The following table lists the exact cost of Lemma~\ref{prop:ub-cost} at $m=m^*$, the first form $\kappa\gam(1-2/N)$ of the lower bound of Theorem~\ref{thm:S}, their difference (the gap), and the upper bound of Lemma~\ref{prop:ub-bound}. At each of these $N$, $m^*$ also minimises $T_x$ over all admissible $m$ (computed).
+\begin{center}
+\begin{tabular}{rrrrrr}
+$N$ & $m^*$ & $T_x$ of $\mathcal L_{m^*}$ & Theorem~\ref{thm:S} & gap & $\gam\sqrt N+\frac12+\frac5{2\sqrt N}$\\\hline
+$16$ & $2$ & $3.2101$ & $2.1481$ & $1.0620$ & $3.6958$\\
+$64$ & $3$ & $5.6511$ & $4.9281$ & $0.7230$ & $5.9541$\\
+$1024$ & $13$ & $21.0803$ & $20.5128$ & $0.5674$ & $21.1445$\\
+$4096$ & $25$ & $41.6342$ & $41.1060$ & $0.5282$ & $41.6718$\\
+$10^6$ & $393$ & $643.1993$ & $642.6974$ & $0.5020$ & $643.2016$
+\end{tabular}
+\end{center}
+
+\begin{corollary}[the leading constant]\label{prop:ub-exact}
+Let $T^*_{\mathrm{avg}}(N)$ and $T^*_{\max}(N)$ be the infima, over all zero-error adaptive query algorithms of Definition~\ref{def:s-alg}, of $T_{\mathrm{avg}}$ and of $\max_xT_x$. For every $N\ge16$,
+\[ \gam\sqrt N-\frac4{\sqrt N}\ \le\ \frac{2\gam}{\arcsin(2/\sqrt N)}\Bigl(1-\frac2N\Bigr)\ \le\ T^*_{\mathrm{avg}}(N)\ \le\ T^*_{\max}(N)\ \le\ \gam\sqrt N+\frac12+\frac5{2\sqrt N}. \]
+Hence $T^*_{\mathrm{avg}}(N)=(\gam+o(1))\sqrt N$ and $T^*_{\max}(N)=(\gam+o(1))\sqrt N$, with $\gam=\pi/8+1/4$.
+\end{corollary}
+\begin{proof}
+The lower bounds are Theorem~\ref{thm:S}, and $T^*_{\mathrm{avg}}\le T^*_{\max}$ because $T_{\mathrm{avg}}\le\max_xT_x$ for every algorithm. The upper bound is Lemma~\ref{prop:ub-bound}, since $\mathcal L_{m^*}$ is an algorithm of Definition~\ref{def:s-alg}.
+\end{proof}
+
+The loop does not determine the lower-order term: Corollary~\ref{prop:ub-exact} places $T^*_{\mathrm{avg}}(N)-\gam\sqrt N$ in $[-4/\sqrt N,\ \frac12+\frac5{2\sqrt N}]$. The gap of the table is $1.062$ at $N=16$, $0.723$ at $N=64$, $0.567$ at $N=1024$ and $0.502$ at $N=10^6$; against the sharper zero-error form $\kappa\gam(1-1/N)$ of Corollary~\ref{cor:s-sharp} it is $0.909$, $0.644$, $0.547$ and $0.501$. These gaps tend to $\frac12$ (Remark~\ref{rem:ub-gap}). At $N=16$ the gap is a third of the cost. The $\frac12$ is a property of the loop, not of the problem, as the reset loop below shows.
+
+Fang and Heunen \cite{fh} count, for amplitude amplification with known target probability $p$ and a weakly measured loop, $(\pi/4+1/2)/\sqrt p$ calls to the state preparation and its inverse to leading order (Theorem~1.1, p.~4 of \cite{fh}). The two conditions under which this count agrees with ours are stated, and left unchecked, in Section~\ref{sec:quarter} and Remark~\ref{app:C-fh}. The loop $\mathcal L_{m^*}$ is a weakly measured loop of the same kind, written out directly in Definition~\ref{def:s-alg}, where each round is one query to $O_x$ and the weak measurement is a measurement of the marker. Its leading constant agrees with theirs at $p=1/N$. We do not claim that the algorithm is new.
+
+\subsection{A reset loop with cost $\gam\sqrt N+O(1/\sqrt N)$}\label{sec:reset}
+
+The reset loop runs $j+1$ Grover iterations and then repeats one round: an $x$-independent unitary writes a flag into a qubit of workspace, a measurement of the flag either finds the marked item or returns the state to the state after $j$ iterations, and one further Grover iteration (one query) restores the state after $j+1$ iterations. The unitary exists because the Gram matrix of the states after $j+1$ iterations is a convex combination of the identity and the Gram matrix of the states after $j$ iterations (Lemmas~\ref{lem:rs-iso}--\ref{lem:rs-p}).
+
+Here $N\ge4$. Put $\varphi_j=(2j+1)\theta$, call $j\ge0$ \emph{admissible} if $(2j+3)\theta\le\pi/2$, and put
+\[ p_j=\frac{2\sin2\theta\,\sin\varphi_j}{\cos(\varphi_j-2\theta)}=\frac{2\sin2\theta\,\sin((2j+1)\theta)}{\cos((2j-1)\theta)}. \]
+Admissible $j$ exist if and only if $3\theta\le\pi/2$, that is $\sin\theta\le\frac12$, that is $N\ge4$. The algorithm $\mathcal R_j$ is defined in Appendix~\ref{app:B-reset}; its flag measurement succeeds with probability $p_j$ in every round.
+
+\begin{theorem}[zero error and exact cost]\label{thm:rs-cost}
+Let $N\ge4$ and $j$ admissible. The algorithm $\mathcal R_j$ is zero-error, and for every $x\in[N]$
+\[ T_x=j+\frac1{p_j}=j+\frac{\cos((2j-1)\theta)}{2\sin2\theta\,\sin((2j+1)\theta)}=j+\frac12+\frac12\cot2\theta\,\cot((2j+1)\theta). \]
+In particular $T_x$ does not depend on $x$, and $\max_xT_x=T_{\mathrm{avg}}=T_x$. We write $T(\mathcal R_j)$ for this number.
+\end{theorem}
+
+The branch vectors of $\mathcal R_j$ are explicit (Lemma~\ref{lem:rs-run}): only the address $x$ can be output, and the number of loop queries is geometric with parameter $p_j$. The full proof is in Appendix~\ref{app:B-reset}. In the angle $\varphi=\varphi_j$ we have $j+\frac12=\varphi/(2\theta)$, so Theorem~\ref{thm:rs-cost} reads
+\begin{equation}\label{eq:rs-angle}
+T(\mathcal R_j)=\frac{\varphi+\theta\cot2\theta\,\cot\varphi}{2\theta}=\frac{f(\varphi)-\frac{1-a}2\cot\varphi}{2\theta},\qquad f(\varphi)=\varphi+\tfrac12\cot\varphi,\quad a=2\theta\cot2\theta.
+\end{equation}
+Here $f$ is the function of the proof of Lemma~\ref{prop:ub-bound}: $f(\pi/4)=2\gam$, $f'(\pi/4)=0$, and $f''(t)=\cos t/\sin^3t$ is positive and decreasing on $(0,\pi/2)$. Compared with the loop $\mathcal L_m$, the cost has no term $E\approx\frac12$, and the factor $a<1$ lowers it further.
+
+\begin{theorem}[upper bound with explicit constant]\label{thm:rs-main}
+For every $N\ge16$, with $j^*=\lfloor\pi/(8\theta)\rfloor$,
+\[ T(\mathcal R_{j^*})\ \le\ \gam\sqrt N+\frac3{2\sqrt N}\qquad\text{and}\qquad T(\mathcal R_{j^*})\ \le\ \gam\sqrt N+\frac1{10\sqrt N}. \]
+The first bound is proved by hand. The second is proved by hand for $N\ge10^4$ and by an interval-arithmetic computation for $16\le N<10^4$.
+\end{theorem}
+
+The choice $j^*$ puts $\varphi_{j^*}$ within $\theta$ of $\pi/4$. Taylor's formula for $f$ around its minimum $\pi/4$ and the bound $1-a\ge\frac43\theta^2$ turn \eqref{eq:rs-angle} into $T(\mathcal R_{j^*})\le\gam\sqrt N+\Psi(N)/\sqrt N$ with an explicit nonincreasing $\Psi$, $\Psi(16)<1.446$ and $\Psi(10^4)<0.0867$ (Lemma~\ref{lem:rs-bound}). For $16\le N<10^4$ the script \texttt{anc/reset\_check.py} certifies the second bound at each of the $9984$ values of $N$ in interval arithmetic. The full proof is in Appendix~\ref{app:B-reset}.
+
+\begin{corollary}[the least expected cost]\label{cor:rs-exact}
+Let $T^*_{\mathrm{avg}}(N)$ and $T^*_{\max}(N)$ be as in Corollary~\ref{prop:ub-exact}. For every $N\ge16$,
+\[ \gam\sqrt N-\frac4{\sqrt N}\ \le\ \frac{2\gam}{\arcsin(2/\sqrt N)}\Bigl(1-\frac2N\Bigr)\ \le\ T^*_{\mathrm{avg}}(N)\ \le\ T^*_{\max}(N)\ \le\ \gam\sqrt N+\frac1{10\sqrt N}. \]
+Hence $\lvert T^*_{\mathrm{avg}}(N)-\gam\sqrt N\rvert\le4/\sqrt N$ and $\lvert T^*_{\max}(N)-\gam\sqrt N\rvert\le4/\sqrt N$ for $N\ge16$; in particular both differences are $O(1/\sqrt N)$. These two consequences need only the first bound of Theorem~\ref{thm:rs-main}, which does not rely on the computation.
+\end{corollary}
+\begin{proof}
+The two lower bounds are Theorem~\ref{thm:S} (with Lemma~\ref{lem:s-kappa}), and $T^*_{\mathrm{avg}}\le T^*_{\max}$ because $T_{\mathrm{avg}}\le\max_xT_x$ for every algorithm. The upper bound is the second bound of Theorem~\ref{thm:rs-main}, since $\mathcal R_j$ is a zero-error algorithm of Definition~\ref{def:s-alg} with $\max_xT_x=T(\mathcal R_j)$ (Theorem~\ref{thm:rs-cost}).
+\end{proof}
+
+Section~\ref{sec:exact} supersedes this interval: $T^*_{\mathrm{avg}}(N)=T^*_{\max}(N)=L(N)$ for $N\ge7$ (Theorem~\ref{thm:ex-main}), so $T^*_{\mathrm{avg}}(N)-\gam\sqrt N=-(\pi/48+3/8)/\sqrt N+O(1/N)$ (Corollary~\ref{cor:ex-exp}).
+
+The following table lists, for each $N$, the admissible $j$ that minimises $T(\mathcal R_j)$ (computed; it is $j^*$ at every $N$ from $16$ to $2000$), $p_j$, $T(\mathcal R_j)$, the first form $\kappa\gam(1-2/N)$ of Theorem~\ref{thm:S}, their difference (the gap), $\gam\sqrt N$, the bound of Theorem~\ref{thm:rs-main}, and the cost of $\mathcal L_{m^*}$ (with $m^*$ in brackets). The values were computed from the closed forms with $60$-digit arithmetic (part (D) of the script).
+\begin{center}
+\begin{tabular}{rrrrrrrrr}
+$N$ & $j$ & $p_j$ & $T(\mathcal R_j)$ & Theorem~\ref{thm:S} & gap & $\gam\sqrt N$ & $\gam\sqrt N+\frac1{10\sqrt N}$ & $T$ of $\mathcal L_{m^*}$\\\hline
+$16$ & $1$ & $0.6875$ & $2.4545$ & $2.1481$ & $0.3065$ & $2.5708$ & $2.5958$ & $3.2101$ $(2)$\\
+$64$ & $3$ & $0.4710$ & $5.1233$ & $4.9281$ & $0.1952$ & $5.1416$ & $5.1541$ & $5.6511$ $(3)$\\
+$256$ & $6$ & $0.2346$ & $10.2626$ & $10.1762$ & $0.0865$ & $10.2832$ & $10.2894$ & $10.7957$ $(6)$\\
+$1024$ & $12$ & $0.1169$ & $20.5528$ & $20.5128$ & $0.0400$ & $20.5664$ & $20.5695$ & $21.0803$ $(13)$\\
+$4096$ & $25$ & $0.0620$ & $41.1302$ & $41.1060$ & $0.0242$ & $41.1327$ & $41.1343$ & $41.6342$ $(25)$\\
+$2^{20}$ & $402$ & $0.003904$ & $658.1237$ & $658.1222$ & $0.0015$ & $658.1239$ & $658.1240$ & $658.6240$ $(402)$
+\end{tabular}
+\end{center}
+In every row except $N=16$, where the difference is $0.76$, $\mathcal R_j$ costs about $\frac12$ less than $\mathcal L_{m^*}$, in line with Remark~\ref{rem:ub-gap}: the loop pays the term $E\approx\frac12$ of the proof of Lemma~\ref{prop:ub-bound}, and $\mathcal R_j$ does not. At $N=16$ the gap of $\mathcal R_j$ is $0.1530$ against the sharper form $\kappa\gam(1-1/N)$. Further computations, and the cases $N\le15$, are in Appendix~\ref{app:B-reset}.
+

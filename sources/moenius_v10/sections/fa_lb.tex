@@ -1,0 +1,49 @@
+% v9 (writer D): condensed from v8/sections/fa_lb.tex; lemmas, proof, certificate checks and provenance in app_D.tex (app:D-falb).
+% v8 source history: from drafts/v5/D2/lower.tex (route D), reviews/V5_D2.md, reviews/V5_D2_ANSWERS.md; part (a) used
+% quadratic_refit.csv (drafts/v5/D2/refit/, brief v5d2_refit), then quadratic_t2000.csv at tau = 1/2000 (drafts/v5/D3), review reviews/V6_FALB.md.
+
+\subsection{A lower bound on the find-all constant at $(1,2)$}\label{sec:fa-lb}
+
+Here $m=1$, $k=2$ and $N\ge4$: the run index is one of the $B=N(N-1)/2$ pairs, $H=H_1=\C^N\otimes\C^2\otimes K$ with $K$ any separable Hilbert space, and $G_S=O_S^{(1)}=O_S$. Theorem~\ref{thm:fa}(a) gives $\liminf_N\mathrm{opt}(1,2,N)/\sqrt N\ge(1+1/\sqrt2)/2=0.8535\ldots$ with a potential that does not change in time. A potential that depends on the number of queries already made on the path, with a computer-checked certificate, raises the constant to $1.0180788$.
+
+\begin{definition}[certificate]\label{def:lb-cert}
+A \emph{certificate} is a triple $W=(W_0,W_1,W_2)$ of continuous functions on $[0,\infty)$ with knots $0=\sigma_0<\sigma_1<\dots<\sigma_n$, each $W_i$ a polynomial of degree at most $2$ on every $[\sigma_j,\sigma_{j+1}]$ and constant on $[\sigma_n,\infty)$, such that, with $g_0=W_0-W_1$, $g_1=W_1-W_2$ and $\alpha_i=1+W_i'$ (defined off the knots),
+\begin{enumerate}
+\item[(C1)] $\alpha_0,\alpha_1,\alpha_2\ge0$ off the knots;
+\item[(C2)] $\alpha_0\alpha_1\ge8g_0^2$ and $\alpha_1\alpha_2\ge4g_1^2$ on $[0,\sigma_n)$ off the knots;
+\item[(C3)] $8g_0(\sigma_n)^2\le1$ and $4g_1(\sigma_n)^2\le1$;
+\item[(C4)] $W_2\le0$ on $[0,\infty)$;
+\item[(C5)] $W_0(0)\ge W_1(0)\ge W_2(0)$.
+\end{enumerate}
+Its constants are $M=\sup_{s\ge0}\max(W_0(s),W_1(s))$ and $V=\frac18\bigl(3\,\mathrm{TV}(g_0')+2\,\mathrm{TV}(g_1')\bigr)$, where $\mathrm{TV}$ is the total variation on $(0,\infty)$ of the derivative, counting its jumps at the knots, including the jump to $0$ at $\sigma_n$. For $\tau\ge0$ put
+\[ c(W,\tau)=W_0(0)+\tau-\tfrac85\tau^5-8\bigl(W_0(0)-W_1(0)\bigr)\tau^2-8\bigl(W_1(0)-W_2(0)\bigr)\tau^4. \]
+\end{definition}
+
+On $[\sigma_n,\infty)$ one has $\alpha_i=1$, so (C3) is (C2) there. The constant triple $W=(\frac12+\frac1{2\sqrt2},\frac12,0)$ is a certificate with $c(W,0)=(1+1/\sqrt2)/2$, the limit of the floor of Theorem~\ref{thm:fa}(a).
+
+\begin{theorem}[a lower bound on the find-all cost at $(1,2)$]\label{thm:fa-lb}
+Let $N\ge4$ and consider a zero-error algorithm in the setting of this subsection. Let $W$ be a certificate with constants $M$, $V$, let $\tau\ge0$ and $0<R\le\sqrt{N-2}$. Then
+\begin{equation}\label{eq:lb-main}
+T_{\mathrm{avg}}\ \ge\ R\Bigl[c(W,\tau)-\frac{2M}{N-1}-\frac{16\tau^5}{5(N-3)}\Bigr]-[\tau>0]-\frac VR .
+\end{equation}
+If $W$ is piecewise linear and every knot is an integer multiple of $1/R$, the term $V/R$ may be omitted. For the four certificates $W_{2000}$, $W_{\mathrm{ref}}$, $W_{\mathrm{quad}}$ and $W_{\mathrm{lin}}$ of the ancillary files \texttt{fa\_lb/quadratic\_t2000.csv}, \texttt{fa\_lb/quadratic\_refit.csv}, \texttt{fa\_lb/quadratic.csv} and \texttt{fa\_lb/profile.csv} this gives the following.
+\begin{enumerate}
+\item[(a)] $\displaystyle\liminf_{N\to\infty}\frac{\mathrm{opt}(1,2,N)}{\sqrt N}\ \ge\ c\bigl(W_{2000},\tfrac1{2000}\bigr)=\frac{89551161266180340721693139521}{87960930222080000000000000000}=1.0180788338650\ldots^{(*)}$. The certificate $W_{\mathrm{ref}}$ gives the weaker bound $c\bigl(W_{\mathrm{ref}},\tfrac3{1000}\bigr)=1.0180470971943\ldots^{(*)}$, the rational $2798386552471861325044972353/2748779069440000000000000000$.
+\item[(b)] For every $N\ge4$, $\mathrm{opt}(1,2,N)\ge f(N)\sqrt N$, where, with $c_h=c(W_{\mathrm{quad}},\frac3{1000})$, $M=\frac{2032950139}{2000000000}$ and $V\le17098$,
+\[ f(N)=\Bigl(1-\frac2N\Bigr)\Bigl[c_h-\frac{2M}{N-1}-\frac{16(3/1000)^5}{5(N-3)}\Bigr]-\frac1{\sqrt N}-\frac{17098}{N-2}. \]
+The function $f$ is increasing, $f(2^{32})\ge1.01795$ and $f(2^{36})\ge1.01797$${}^{(*)}$. Hence $\mathrm{opt}(1,2,N)\ge1.01795\sqrt N$ for all $N\ge2^{32}$ and $\mathrm{opt}(1,2,N)\ge1.01797\sqrt N$ for all $N\ge2^{36}$. With $W_{\mathrm{ref}}$ in place of $W_{\mathrm{quad}}$, that is $c_h=c(W_{\mathrm{ref}},\frac3{1000})$, $M=W_{\mathrm{ref},0}(0)$ and $34243$ in place of $17098$, the function $f$ is again increasing, with $f(2^{32})\ge1.01802$ and $f(2^{36})\ge1.01804$${}^{(*)}$.
+\item[(c)] The piecewise linear certificate alone gives
+\[ \liminf_{N\to\infty}\frac{\mathrm{opt}(1,2,N)}{\sqrt N}\ \ge\ W_{\mathrm{lin},0}(0)=\frac{5069566777}{5000000000}=1.0139133554^{(*)}, \]
+without the prefix and without the term $V/R$.
+\end{enumerate}
+\end{theorem}
+
+The starred statements are exact rational computations from the ancillary files (scripts \texttt{fa\_lb/\allowbreak verify\_lb.py} and, for \texttt{quadratic\_\allowbreak refit.csv}, \texttt{fa\_lb/\allowbreak check\_refit.py} and \texttt{fa\_lb/\allowbreak refit\_exact.py}, and for \texttt{quadratic\_\allowbreak t2000.csv} \texttt{fa\_lb/\allowbreak check\_t2000.py}; exact rational arithmetic in Python, except that \texttt{check\_t2000.py} sums $V$ in floating point).
+
+For the proof, let $P_0,P_1,P_2$ be the eigenprojections of $J$, with eigenvalues $2(N-2)$, $N-4$ and $-2$, and use the potential $Y(z)=\sum_iz_iP_i$ with $z=RW(s)$, where $s$ advances by $1/R$ with each query on the path. On the invariant planes of Remark~\ref{rem:j-planes} the oracle acts by a $2\times2$ reflection, so one query lowers the potential by at most an explicit largest eigenvalue $\Lambda(z,z')$ times the mass. Conditions (C1) to (C3) give $\Lambda\le1+\varepsilon$, where the errors sum to at most $V/R$. Condition (C4) and a shift by $2RM/(N-1)$ make the diagonal of the potential nonpositive, so a halt node, which carries a single run vector, contributes nothing positive. During the first $\lfloor\tau R\rfloor$ queries the potential is held at $RW(0)$, and the mass that leaves the range of $P_0$, or halts, is bounded directly; this gives the terms in $\tau$ of $c(W,\tau)$. The full proof and the certificate checks are in Appendix~\ref{app:D-falb}.
+
+\begin{remark}[comparison with Corollary~\ref{cor:fa-ub}]\label{rem:fa-lb-ub}
+Together with Corollary~\ref{cor:fa-ub},
+\[ 1.0180788338^{(*)}\ \le\ \liminf_{N\to\infty}\frac{\mathrm{opt}(1,2,N)}{\sqrt N}\ \le\ \limsup_{N\to\infty}\frac{\mathrm{opt}(1,2,N)}{\sqrt N}\ \le\ 1.0180795585^{(*)}. \]
+The two ends differ by $7.25\times10^{-7}$, about $7\times10^{-5}$ percent. This leaves open whether $c(1,2)$ exists and whether it equals $\inf_PF(P)$. The constants of Theorem~\ref{thm:fa-lb}(a) lie above the range $1.0179\pm0.0001$ of the fits of Section~\ref{sec:limits}, so those fits underestimate the $\liminf$. Remark~\ref{app:D-fa-lb-gap} in the appendix accounts for the remaining gap.
+\end{remark}
