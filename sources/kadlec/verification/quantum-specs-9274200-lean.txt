@@ -1,0 +1,15 @@
+Repository: github.com/doubleMcyber/quantum-specs
+Pinned commit: 92742002279b2049e5bb8077467ad80bb5843693 (9274200)
+Toolchain: leanprover/lean4:v4.35.0
+Checker: lean (Lean 4.35.0 C++ kernel, single-threaded -j 1)
+Modules compiled cleanly: 55/55 (total 886.47s)
+Static scan (sorry/admit/native_decide/axiom/unsafe/ofReduceBool/trustCompiler): clean=True, hits={}
+All export groups passed 5 checkers: True
+UTC completed: 2026-12-02T06:38:09.259374+00:00
+
+Verified export groups:
+  - Grover_Cell11_Full (LowerBounds.Grover.RelCostFull): targets=['GroverThreeFifths.findAny_lower_bound_full', 'GroverThreeFifths.relCost_floor_11_full'] | export_bytes=347,421,115 | export_sha256=2fb1e0b9a071ccfe65993ae8c6c233e8e079f6741c85635e9a728dcc2d693ef9
+  - Grover_Parallel_EveryCell (LowerBounds.Grover.ParallelRelCost): targets=['GroverParallel.fullTargetAny', 'GroverParallel.fullTargetAll', 'GroverParallel.relCost_floor_any', 'GroverParallel.relCost_floor_all'] | export_bytes=349,810,589 | export_sha256=f247bfde52dbc9327f732ebc31bef69e7e60b483e979abc04e8eefddbbae39e2
+  - Grover_FindAll_OneSlot_allB (LowerBounds.Grover.FindAllOneSlot): targets=['GroverParallel.findAll_floor_FL', 'GroverParallel.relCost_floor_allB'] | export_bytes=349,792,590 | export_sha256=72fa8a6a6ba888fdce706eacb7920a3ab7623fd99260fce605889e98eb836264
+  - Grover_FindAll_Slots_allC (LowerBounds.Grover.FindAllSlots): targets=['GroverParallel.findAll_floor_FL_m', 'GroverParallel.relCost_floor_allC'] | export_bytes=273,155,796 | export_sha256=f5d978315642113309ea55359767e1abc074fdfc28b7431fa28e90b0e2bfda6c
+  - Grover_FindAll_Reveal_allD (LowerBounds.Grover.FindAllReveal): targets=['GroverParallel.findAll_floor_reveal', 'GroverParallel.relCost_floor_allD'] | export_bytes=304,120,002 | export_sha256=0d7dff1e667116224708a0395f606b35014bf25f518d437e351e306877462c4b

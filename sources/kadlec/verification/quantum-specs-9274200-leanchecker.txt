@@ -1,0 +1,18 @@
+Repository: github.com/doubleMcyber/quantum-specs @ 92742002279b2049e5bb8077467ad80bb5843693
+Checker: leanchecker (Lean 4.35.0 independent C++ kernel verifier)
+
+=== Grover_Cell11_Full (module: LowerBounds.Grover.RelCostFull) ===
+exit=0 | elapsed=28.716s | targets=['GroverThreeFifths.findAny_lower_bound_full', 'GroverThreeFifths.relCost_floor_11_full']
+
+=== Grover_Parallel_EveryCell (module: LowerBounds.Grover.ParallelRelCost) ===
+exit=0 | elapsed=43.218s | targets=['GroverParallel.fullTargetAny', 'GroverParallel.fullTargetAll', 'GroverParallel.relCost_floor_any', 'GroverParallel.relCost_floor_all']
+
+=== Grover_FindAll_OneSlot_allB (module: LowerBounds.Grover.FindAllOneSlot) ===
+exit=0 | elapsed=43.146s | targets=['GroverParallel.findAll_floor_FL', 'GroverParallel.relCost_floor_allB']
+
+=== Grover_FindAll_Slots_allC (module: LowerBounds.Grover.FindAllSlots) ===
+exit=0 | elapsed=317.904s | targets=['GroverParallel.findAll_floor_FL_m', 'GroverParallel.relCost_floor_allC']
+
+=== Grover_FindAll_Reveal_allD (module: LowerBounds.Grover.FindAllReveal) ===
+exit=0 | elapsed=48.678s | targets=['GroverParallel.findAll_floor_reveal', 'GroverParallel.relCost_floor_allD']
+

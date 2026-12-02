@@ -1,0 +1,361 @@
+{
+  "all_passed": true,
+  "theorem_s_lean": {
+    "suite": "theorem_s_lean",
+    "toolchain": "leanprover/lean4:v4.35.0",
+    "git_rev": "c31d3895b6dbd2a0b163bf6100d77bf3ec42dbb2",
+    "modules_built": 20,
+    "total_build_sec": 729.3,
+    "static_scan": {
+      "files_scanned": 20,
+      "clean": true,
+      "hits": {}
+    },
+    "all_groups_passed": true,
+    "groups": [
+      {
+        "group": "TheoremS_Fin",
+        "module": "TheoremS.Bound",
+        "targets": [
+          "TheoremS.theoremSFin",
+          "TheoremS.theoremSFin'"
+        ],
+        "all_five_passed": true,
+        "leanchecker": {
+          "exit": 0,
+          "sec": 32.519
+        },
+        "export": {
+          "exit": 0,
+          "sec": 16.926,
+          "bytes": 220372100,
+          "sha256": "5366e0afd87296beb2145e0f6140213a53fed7fdc5c597bd9e957363fc235733"
+        },
+        "con_leche_verified": {
+          "exit": 0,
+          "sec": 19.196,
+          "accepted": 35519
+        },
+        "con_ron_verified": {
+          "exit": 0,
+          "sec": 11.512,
+          "accepted": 35519
+        },
+        "nanoda_bin": {
+          "exit": 0,
+          "sec": 14.921,
+          "checked": 37274,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "unpermitted": []
+        }
+      },
+      {
+        "group": "TheoremS_Inf",
+        "module": "TheoremS.Inf.Bound",
+        "targets": [
+          "TheoremS.Inf.theoremSInf",
+          "TheoremS.Inf.theoremSInf'"
+        ],
+        "all_five_passed": true,
+        "leanchecker": {
+          "exit": 0,
+          "sec": 28.76
+        },
+        "export": {
+          "exit": 0,
+          "sec": 13.64,
+          "bytes": 181757626,
+          "sha256": "35144b52afd30debc2189f4bc7493bb7cb0dc02fb6baa674818999ef312e1b27"
+        },
+        "con_leche_verified": {
+          "exit": 0,
+          "sec": 15.974,
+          "accepted": 30270
+        },
+        "con_ron_verified": {
+          "exit": 0,
+          "sec": 8.476,
+          "accepted": 30270
+        },
+        "nanoda_bin": {
+          "exit": 0,
+          "sec": 10.839,
+          "checked": 31881,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "unpermitted": []
+        }
+      },
+      {
+        "group": "TheoremS_Meas",
+        "module": "TheoremS.Meas.Bound",
+        "targets": [
+          "TheoremS.Meas.theoremSMeasGen",
+          "TheoremS.Meas.theoremSMeasGen'",
+          "TheoremS.Meas.theoremSMeas",
+          "TheoremS.Meas.theoremSMeas'",
+          "TheoremS.Meas.historyExists",
+          "TheoremS.Meas.historyUnique"
+        ],
+        "all_five_passed": true,
+        "leanchecker": {
+          "exit": 0,
+          "sec": 29.154
+        },
+        "export": {
+          "exit": 0,
+          "sec": 22.044,
+          "bytes": 375403083,
+          "sha256": "8a4cdfc3d7c3901e47c482e70eeec377aebff92ec3d67f2ef7e1eba0d24c3fb9"
+        },
+        "con_leche_verified": {
+          "exit": 0,
+          "sec": 36.48,
+          "accepted": 53770
+        },
+        "con_ron_verified": {
+          "exit": 0,
+          "sec": 20.74,
+          "accepted": 53770
+        },
+        "nanoda_bin": {
+          "exit": 0,
+          "sec": 34.871,
+          "checked": 55897,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "unpermitted": []
+        }
+      }
+    ],
+    "utc_completed": "2026-12-02T06:06:55.725947+00:00"
+  },
+  "quantum_specs_grover": {
+    "suite": "quantum_specs_grover",
+    "toolchain": "leanprover/lean4:v4.35.0",
+    "git_rev": "92742002279b2049e5bb8077467ad80bb5843693",
+    "modules_built": 55,
+    "total_build_sec": 886.47,
+    "static_scan": {
+      "files_scanned": 55,
+      "clean": true,
+      "hits": {}
+    },
+    "all_groups_passed": true,
+    "groups": [
+      {
+        "group": "Grover_Cell11_Full",
+        "module": "LowerBounds.Grover.RelCostFull",
+        "targets": [
+          "GroverThreeFifths.findAny_lower_bound_full",
+          "GroverThreeFifths.relCost_floor_11_full"
+        ],
+        "all_five_passed": true,
+        "leanchecker": {
+          "exit": 0,
+          "sec": 28.716
+        },
+        "export": {
+          "exit": 0,
+          "sec": 23.649,
+          "bytes": 347421115,
+          "sha256": "2fb1e0b9a071ccfe65993ae8c6c233e8e079f6741c85635e9a728dcc2d693ef9"
+        },
+        "con_leche_verified": {
+          "exit": 0,
+          "sec": 33.675,
+          "accepted": 51151
+        },
+        "con_ron_verified": {
+          "exit": 0,
+          "sec": 20.451,
+          "accepted": 51151
+        },
+        "nanoda_bin": {
+          "exit": 0,
+          "sec": 30.406,
+          "checked": 53255,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "unpermitted": []
+        }
+      },
+      {
+        "group": "Grover_Parallel_EveryCell",
+        "module": "LowerBounds.Grover.ParallelRelCost",
+        "targets": [
+          "GroverParallel.fullTargetAny",
+          "GroverParallel.fullTargetAll",
+          "GroverParallel.relCost_floor_any",
+          "GroverParallel.relCost_floor_all"
+        ],
+        "all_five_passed": true,
+        "leanchecker": {
+          "exit": 0,
+          "sec": 43.218
+        },
+        "export": {
+          "exit": 0,
+          "sec": 22.493,
+          "bytes": 349810589,
+          "sha256": "f247bfde52dbc9327f732ebc31bef69e7e60b483e979abc04e8eefddbbae39e2"
+        },
+        "con_leche_verified": {
+          "exit": 0,
+          "sec": 33.68,
+          "accepted": 51338
+        },
+        "con_ron_verified": {
+          "exit": 0,
+          "sec": 19.59,
+          "accepted": 51338
+        },
+        "nanoda_bin": {
+          "exit": 0,
+          "sec": 26.095,
+          "checked": 53446,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "unpermitted": []
+        }
+      },
+      {
+        "group": "Grover_FindAll_OneSlot_allB",
+        "module": "LowerBounds.Grover.FindAllOneSlot",
+        "targets": [
+          "GroverParallel.findAll_floor_FL",
+          "GroverParallel.relCost_floor_allB"
+        ],
+        "all_five_passed": true,
+        "leanchecker": {
+          "exit": 0,
+          "sec": 43.146
+        },
+        "export": {
+          "exit": 0,
+          "sec": 21.061,
+          "bytes": 349792590,
+          "sha256": "72fa8a6a6ba888fdce706eacb7920a3ab7623fd99260fce605889e98eb836264"
+        },
+        "con_leche_verified": {
+          "exit": 0,
+          "sec": 33.261,
+          "accepted": 51238
+        },
+        "con_ron_verified": {
+          "exit": 0,
+          "sec": 24.874,
+          "accepted": 51238
+        },
+        "nanoda_bin": {
+          "exit": 0,
+          "sec": 36.467,
+          "checked": 53346,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "unpermitted": []
+        }
+      },
+      {
+        "group": "Grover_FindAll_Slots_allC",
+        "module": "LowerBounds.Grover.FindAllSlots",
+        "targets": [
+          "GroverParallel.findAll_floor_FL_m",
+          "GroverParallel.relCost_floor_allC"
+        ],
+        "all_five_passed": true,
+        "leanchecker": {
+          "exit": 0,
+          "sec": 317.904
+        },
+        "export": {
+          "exit": 0,
+          "sec": 21.119,
+          "bytes": 273155796,
+          "sha256": "f5d978315642113309ea55359767e1abc074fdfc28b7431fa28e90b0e2bfda6c"
+        },
+        "con_leche_verified": {
+          "exit": 0,
+          "sec": 26.51,
+          "accepted": 41670
+        },
+        "con_ron_verified": {
+          "exit": 0,
+          "sec": 15.104,
+          "accepted": 41670
+        },
+        "nanoda_bin": {
+          "exit": 0,
+          "sec": 23.204,
+          "checked": 43594,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "unpermitted": []
+        }
+      },
+      {
+        "group": "Grover_FindAll_Reveal_allD",
+        "module": "LowerBounds.Grover.FindAllReveal",
+        "targets": [
+          "GroverParallel.findAll_floor_reveal",
+          "GroverParallel.relCost_floor_allD"
+        ],
+        "all_five_passed": true,
+        "leanchecker": {
+          "exit": 0,
+          "sec": 48.678
+        },
+        "export": {
+          "exit": 0,
+          "sec": 21.497,
+          "bytes": 304120002,
+          "sha256": "0d7dff1e667116224708a0395f606b35014bf25f518d437e351e306877462c4b"
+        },
+        "con_leche_verified": {
+          "exit": 0,
+          "sec": 29.041,
+          "accepted": 44884
+        },
+        "con_ron_verified": {
+          "exit": 0,
+          "sec": 17.294,
+          "accepted": 44884
+        },
+        "nanoda_bin": {
+          "exit": 0,
+          "sec": 24.405,
+          "checked": 46838,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "unpermitted": []
+        }
+      }
+    ],
+    "utc_completed": "2026-12-02T06:38:09.259374+00:00"
+  }
+}

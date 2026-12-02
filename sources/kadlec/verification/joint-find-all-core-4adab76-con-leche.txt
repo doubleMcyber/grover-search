@@ -1,0 +1,5 @@
+Module: JointFindAllCore (source_sha256=4adab766f879f917cdc94b2035a1f1641b78456da91fe560743229c3c184816c)
+Checker: con-leche --verified --jobs=1 (verified Lean-kernel lineage)
+export_sha256=8db103397e2e796d02af351fb8f4e930c1cf5b9aa0bb5a410534de62c0a02581 | export_bytes=75,684,639
+exit=0 | elapsed=7.541s | accepted=16116 records
+con-leche: accepted 16116 declarations (--verified)

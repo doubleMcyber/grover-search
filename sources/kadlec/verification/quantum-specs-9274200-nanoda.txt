@@ -1,0 +1,55 @@
+Repository: github.com/doubleMcyber/quantum-specs @ 92742002279b2049e5bb8077467ad80bb5843693
+Checker: nanoda_bin (independent Rust kernel lineage, strict permitted_axioms=[propext, Classical.choice, Quot.sound])
+
+=== Grover_Cell11_Full (module: LowerBounds.Grover.RelCostFull) ===
+export_sha256=2fb1e0b9a071ccfe65993ae8c6c233e8e079f6741c85635e9a728dcc2d693ef9 | export_bytes=347,421,115
+exit=0 | elapsed=30.406s | checked=53255 declarations | axioms=['Classical.choice', 'Quot.sound', 'propext'] | unpermitted=[]
+theorem GroverThreeFifths.findAny_lower_bound_full : GroverThreeFifths.FullConstantTarget := _
+theorem GroverThreeFifths.relCost_floor_11_full : GroverThreeFifths.RelCostFloor11Full := _
+axiom propext {a b : Prop} : Iff a b → Eq a b
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+Checked 53255 declarations with no errors
+
+=== Grover_Parallel_EveryCell (module: LowerBounds.Grover.ParallelRelCost) ===
+export_sha256=f247bfde52dbc9327f732ebc31bef69e7e60b483e979abc04e8eefddbbae39e2 | export_bytes=349,810,589
+exit=0 | elapsed=26.095s | checked=53446 declarations | axioms=['Classical.choice', 'Quot.sound', 'propext'] | unpermitted=[]
+theorem GroverParallel.fullTargetAny (m k : Nat) (hm : LE.le (OfNat.ofNat 1) m) (hk : LE.le (OfNat.ofNat 1) k) :
+theorem GroverParallel.fullTargetAll (m k : Nat) (hm : LE.le (OfNat.ofNat 1) m) (hk : LE.le (OfNat.ofNat 1) k) :
+theorem GroverParallel.relCost_floor_any : GroverParallel.RelCostFloorAny := _
+theorem GroverParallel.relCost_floor_all : GroverParallel.RelCostFloorAll := _
+axiom propext {a b : Prop} : Iff a b → Eq a b
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+Checked 53446 declarations with no errors
+
+=== Grover_FindAll_OneSlot_allB (module: LowerBounds.Grover.FindAllOneSlot) ===
+export_sha256=72fa8a6a6ba888fdce706eacb7920a3ab7623fd99260fce605889e98eb836264 | export_bytes=349,792,590
+exit=0 | elapsed=36.467s | checked=53346 declarations | axioms=['Classical.choice', 'Quot.sound', 'propext'] | unpermitted=[]
+theorem GroverParallel.findAll_floor_FL :
+theorem GroverParallel.relCost_floor_allB : GroverParallel.RelCostFloorAllB := _
+axiom propext {a b : Prop} : Iff a b → Eq a b
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+Checked 53346 declarations with no errors
+
+=== Grover_FindAll_Slots_allC (module: LowerBounds.Grover.FindAllSlots) ===
+export_sha256=f5d978315642113309ea55359767e1abc074fdfc28b7431fa28e90b0e2bfda6c | export_bytes=273,155,796
+exit=0 | elapsed=23.204s | checked=43594 declarations | axioms=['Classical.choice', 'Quot.sound', 'propext'] | unpermitted=[]
+theorem GroverParallel.findAll_floor_FL_m :
+theorem GroverParallel.relCost_floor_allC : GroverParallel.RelCostFloorAllC := _
+axiom propext {a b : Prop} : Iff a b → Eq a b
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+Checked 43594 declarations with no errors
+
+=== Grover_FindAll_Reveal_allD (module: LowerBounds.Grover.FindAllReveal) ===
+export_sha256=0d7dff1e667116224708a0395f606b35014bf25f518d437e351e306877462c4b | export_bytes=304,120,002
+exit=0 | elapsed=24.405s | checked=46838 declarations | axioms=['Classical.choice', 'Quot.sound', 'propext'] | unpermitted=[]
+theorem GroverParallel.findAll_floor_reveal :
+theorem GroverParallel.relCost_floor_allD : GroverParallel.RelCostFloorAllD := _
+axiom propext {a b : Prop} : Iff a b → Eq a b
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+Checked 46838 declarations with no errors
+

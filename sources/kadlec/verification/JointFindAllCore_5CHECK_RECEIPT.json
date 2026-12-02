@@ -1,0 +1,60 @@
+{
+  "module": "JointFindAllCore",
+  "source_sha256": "4adab766f879f917cdc94b2035a1f1641b78456da91fe560743229c3c184816c",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "targets": [
+    "JointFindAllCore.signGauge_tridiag_apply",
+    "JointFindAllCore.signGauge_tridiag_sqNorm",
+    "JointFindAllCore.tridiag_entrywise_norm_le",
+    "JointFindAllCore.all_mk_block_dominance",
+    "JointFindAllCore.schur_test_tridiag_quad",
+    "JointFindAllCore.schur_test_tridiag_l2",
+    "JointFindAllCore.dimer_tridiag_l2_le_one",
+    "JointFindAllCore.rational_schur_tridiag_l2",
+    "JointFindAllCore.cell_4_4_all_blocks_norm_le_one",
+    "JointFindAllCore.cell_4_4_strict_beats_allC",
+    "JointFindAllCore.cell_2_2_johnson_opt_le",
+    "JointFindAllCore.cell_2_2_johnson_opt_attained",
+    "JointFindAllCore.cell_2_2_strict_separation",
+    "JointFindAllCore.uniform_finite_N_transfer",
+    "JointFindAllCore.asymptotic_relCost_le_of_eps"
+  ],
+  "warnings": "",
+  "all_five_passed": true,
+  "lean": {
+    "exit": 0,
+    "sec": 19.761
+  },
+  "leanchecker": {
+    "exit": 0,
+    "sec": 33.356
+  },
+  "export": {
+    "exit": 0,
+    "sec": 7.442,
+    "bytes": 75684639,
+    "sha256": "8db103397e2e796d02af351fb8f4e930c1cf5b9aa0bb5a410534de62c0a02581"
+  },
+  "con_leche_verified": {
+    "exit": 0,
+    "sec": 7.541,
+    "accepted": 16116
+  },
+  "con_ron_verified": {
+    "exit": 0,
+    "sec": 3.9,
+    "accepted": 16116
+  },
+  "nanoda_bin": {
+    "exit": 0,
+    "sec": 4.99,
+    "checked": 17326,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "unpermitted": []
+  },
+  "utc_completed": "2026-12-02T07:59:27.524704+00:00"
+}

@@ -1,0 +1,12 @@
+Repository: github.com/doubleMcyber/theorem-s-lean @ c31d3895b6dbd2a0b163bf6100d77bf3ec42dbb2
+Checker: leanchecker (Lean 4.35.0 independent C++ kernel verifier)
+
+=== TheoremS_Fin (module: TheoremS.Bound) ===
+exit=0 | elapsed=32.519s | targets=['TheoremS.theoremSFin', "TheoremS.theoremSFin'"]
+
+=== TheoremS_Inf (module: TheoremS.Inf.Bound) ===
+exit=0 | elapsed=28.76s | targets=['TheoremS.Inf.theoremSInf', "TheoremS.Inf.theoremSInf'"]
+
+=== TheoremS_Meas (module: TheoremS.Meas.Bound) ===
+exit=0 | elapsed=29.154s | targets=['TheoremS.Meas.theoremSMeasGen', "TheoremS.Meas.theoremSMeasGen'", 'TheoremS.Meas.theoremSMeas', "TheoremS.Meas.theoremSMeas'", 'TheoremS.Meas.historyExists', 'TheoremS.Meas.historyUnique']
+

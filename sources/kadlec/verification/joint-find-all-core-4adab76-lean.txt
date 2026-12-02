@@ -1,0 +1,5 @@
+Module: JointFindAllCore (lean/JointFindAllCore.lean, source_sha256=4adab766f879f917cdc94b2035a1f1641b78456da91fe560743229c3c184816c)
+Toolchain: leanprover/lean4:v4.35.0 (x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc)
+Checker: lean -j 1 -DautoImplicit=false
+Static scan: clean (0 sorry/admit/native_decide/unsafe/axiom hits)
+exit=0 | elapsed=19.761s | warnings=0

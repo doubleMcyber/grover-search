@@ -1,0 +1,195 @@
+Module: JointFindAllCore (source_sha256=4adab766f879f917cdc94b2035a1f1641b78456da91fe560743229c3c184816c)
+Checker: nanoda_bin (independent Rust kernel lineage, strict permitted_axioms=[propext, Classical.choice, Quot.sound])
+export_sha256=8db103397e2e796d02af351fb8f4e930c1cf5b9aa0bb5a410534de62c0a02581 | export_bytes=75,684,639
+exit=0 | elapsed=4.99s | checked=17326 constants | axioms=['Classical.choice', 'Quot.sound', 'propext'] | unpermitted=[]
+theorem JointFindAllCore.signGauge_tridiag_apply (c sw : Nat → Real)
+  (_hsw : (forall (t : Nat), LE.le (OfNat.ofNat 0) (sw t))) (d L : Nat) (x : Fin (HAdd.hAdd L (OfNat.ofNat 1)) → Real)
+  (i : Fin (HAdd.hAdd L (OfNat.ofNat 1))) :
+  Eq
+    (HMul.hMul (JointFindAllCore.gauge c (HAdd.hAdd d (Fin.val i)))
+      (JointFindAllCore.tridiagApply L (fun (t : Nat) => HMul.hMul (c (HAdd.hAdd d t)) (sw t))
+        (JointFindAllCore.gaugeVec c d L x) i))
+    (JointFindAllCore.tridiagApply L (fun (t : Nat) => HMul.hMul (abs (c (HAdd.hAdd d t))) (sw t)) x i) :=
+  _
+
+theorem JointFindAllCore.signGauge_tridiag_sqNorm (c sw : Nat → Real)
+  (hsw : (forall (t : Nat), LE.le (OfNat.ofNat 0) (sw t))) (d L : Nat)
+  (x : Fin (HAdd.hAdd L (OfNat.ofNat 1)) → Real) :
+  Eq
+    (JointFindAllCore.sqNorm
+      (JointFindAllCore.tridiagApply L (fun (t : Nat) => HMul.hMul (c (HAdd.hAdd d t)) (sw t))
+        (JointFindAllCore.gaugeVec c d L x)))
+    (JointFindAllCore.sqNorm
+      (JointFindAllCore.tridiagApply L (fun (t : Nat) => HMul.hMul (abs (c (HAdd.hAdd d t))) (sw t)) x)) :=
+  _
+
+theorem JointFindAllCore.tridiag_entrywise_norm_le :
+  forall {L₁ L₂ : Nat} (hL : LE.le L₁ L₂) (y₁ y₂ : Nat → Real),
+  (forall (t : Nat), LT.lt t L₁ → LE.le (abs (y₁ t)) (y₂ t)) → (forall (t : Nat),
+    LT.lt t L₂ → LE.le (OfNat.ofNat 0) (y₂ t)) →
+  (forall (x : Fin (HAdd.hAdd L₁ (OfNat.ofNat 1)) → Real),
+  LE.le (JointFindAllCore.sqNorm (JointFindAllCore.tridiagApply L₁ y₁ x))
+    (JointFindAllCore.sqNorm (JointFindAllCore.tridiagApply L₂ y₂ (JointFindAllCore.padAbs _ x)))) :=
+  _
+
+theorem JointFindAllCore.all_mk_block_dominance :
+  forall {m k s a b : Nat} (hs : LE.le s m) (h2a : LE.le (HMul.hMul (OfNat.ofNat 2) a) s) (c : Nat → Real)
+    (x :
+      Fin
+          (HAdd.hAdd (Min.min (HSub.hSub s (HMul.hMul (OfNat.ofNat 2) a)) (HSub.hSub k (HAdd.hAdd a b)))
+            (OfNat.ofNat 1)) →
+      Real),
+  let L₁ : Nat := Min.min (HSub.hSub s (HMul.hMul (OfNat.ofNat 2) a)) (HSub.hSub k (HAdd.hAdd a b));
+  let L₂ : Nat := Min.min m (HSub.hSub k (HAdd.hAdd a b));
+  let hL : LE.le L₁ L₂ := _;
+  LE.le
+    (JointFindAllCore.sqNorm
+      (JointFindAllCore.tridiagApply L₁
+        (fun (t : Nat) =>
+        HMul.hMul (c (HAdd.hAdd (HAdd.hAdd a b) t))
+          (JointFindAllCore.spinWeight (HSub.hSub s (HMul.hMul (OfNat.ofNat 2) a)) t)) x))
+    (JointFindAllCore.sqNorm
+      (JointFindAllCore.tridiagApply L₂
+        (fun (t : Nat) => HMul.hMul (abs (c (HAdd.hAdd (HAdd.hAdd a b) t))) (JointFindAllCore.spinWeight m t))
+        (JointFindAllCore.padAbs _ x))) :=
+  _
+
+theorem JointFindAllCore.schur_test_tridiag_quad (n : Nat) (y : Nat → Real)
+  (w : Fin (HAdd.hAdd n (OfNat.ofNat 1)) → Real) (L : Real)
+  (hw : (forall (i : Fin (HAdd.hAdd n (OfNat.ofNat 1))), LT.lt (OfNat.ofNat 0) (w i)))
+  (hrow :
+    (forall (i : Fin (HAdd.hAdd n (OfNat.ofNat 1))),
+    LE.le (JointFindAllCore.tridiagApply n (fun (t : Nat) => abs (y t)) w i) (HMul.hMul L (w i))))
+  (x : Fin (HAdd.hAdd n (OfNat.ofNat 1)) → Real) :
+  LE.le (abs (JointFindAllCore.tridiagQuad n y x)) (HMul.hMul L (JointFindAllCore.sqNorm x)) :=
+  _
+
+theorem JointFindAllCore.schur_test_tridiag_l2 (n : Nat) (y : Nat → Real)
+  (w : Fin (HAdd.hAdd n (OfNat.ofNat 1)) → Real) (L : Real) (hL0 : LE.le (OfNat.ofNat 0) L)
+  (hw : (forall (i : Fin (HAdd.hAdd n (OfNat.ofNat 1))), LT.lt (OfNat.ofNat 0) (w i)))
+  (hrow :
+    (forall (i : Fin (HAdd.hAdd n (OfNat.ofNat 1))),
+    LE.le (JointFindAllCore.tridiagApply n (fun (t : Nat) => abs (y t)) w i) (HMul.hMul L (w i))))
+  (x : Fin (HAdd.hAdd n (OfNat.ofNat 1)) → Real) :
+  LE.le (JointFindAllCore.sqNorm (JointFindAllCore.tridiagApply n y x))
+    (HMul.hMul (HPow.hPow L (OfNat.ofNat 2)) (JointFindAllCore.sqNorm x)) :=
+  _
+
+theorem JointFindAllCore.dimer_tridiag_l2_le_one (n : Nat) (y : Nat → Real)
+  (hdisj : (forall (t : Nat), Eq (HMul.hMul (y t) (y (HAdd.hAdd t (OfNat.ofNat 1)))) (OfNat.ofNat 0)))
+  (hle : (forall (t : Nat), LE.le (abs (y t)) (OfNat.ofNat 1))) (x : Fin (HAdd.hAdd n (OfNat.ofNat 1)) → Real) :
+  LE.le (JointFindAllCore.sqNorm (JointFindAllCore.tridiagApply n y x)) (JointFindAllCore.sqNorm x) :=
+  _
+
+theorem JointFindAllCore.rational_schur_tridiag_l2 :
+  forall {m L : Nat},
+  LE.le L m → (forall (d : Nat) (c μ : Nat → Real) (M : Real),
+  LE.le (OfNat.ofNat 0) M → (forall (t : Nat), LT.lt t L → LT.lt (OfNat.ofNat 0) (μ t)) → (forall (i :
+        Fin (HAdd.hAdd L (OfNat.ofNat 1))),
+    LE.le
+      (HAdd.hAdd
+        (ite (LT.lt (OfNat.ofNat 0) (Fin.val i))
+          (HDiv.hDiv (HMul.hMul (abs (c (HAdd.hAdd d (HSub.hSub (Fin.val i) (OfNat.ofNat 1))))) (Nat.cast (Fin.val i)))
+            (μ (HSub.hSub (Fin.val i) (OfNat.ofNat 1)))) (OfNat.ofNat 0))
+        (ite (LT.lt (Fin.val i) L)
+          (HMul.hMul (HMul.hMul (abs (c (HAdd.hAdd d (Fin.val i)))) (Nat.cast (HSub.hSub m (Fin.val i))))
+            (μ (Fin.val i))) (OfNat.ofNat 0))) M) →
+  (forall (x : Fin (HAdd.hAdd L (OfNat.ofNat 1)) → Real),
+  LE.le
+    (JointFindAllCore.sqNorm
+      (JointFindAllCore.tridiagApply L
+        (fun (t : Nat) => HMul.hMul (c (HAdd.hAdd d t)) (JointFindAllCore.spinWeight m t)) x))
+    (HMul.hMul (HPow.hPow M (OfNat.ofNat 2)) (JointFindAllCore.sqNorm x)))) :=
+  _
+
+theorem JointFindAllCore.cell_4_4_all_blocks_norm_le_one :
+  forall {s a b : Nat},
+  LE.le s (OfNat.ofNat 4) → LE.le (HMul.hMul (OfNat.ofNat 2) a) s → (forall (x :
+      Fin
+          (HAdd.hAdd (Min.min (HSub.hSub s (HMul.hMul (OfNat.ofNat 2) a)) (HSub.hSub (OfNat.ofNat 4) (HAdd.hAdd a b)))
+            (OfNat.ofNat 1)) →
+      Real),
+  LE.le
+    (JointFindAllCore.sqNorm
+      (JointFindAllCore.tridiagApply
+        (Min.min (HSub.hSub s (HMul.hMul (OfNat.ofNat 2) a)) (HSub.hSub (OfNat.ofNat 4) (HAdd.hAdd a b)))
+        (fun (t : Nat) =>
+        HMul.hMul (JointFindAllCore.c44 (HAdd.hAdd (HAdd.hAdd a b) t))
+          (JointFindAllCore.spinWeight (HSub.hSub s (HMul.hMul (OfNat.ofNat 2) a)) t)) x))
+    (JointFindAllCore.sqNorm x)) :=
+  _
+
+theorem JointFindAllCore.cell_4_4_strict_beats_allC :
+  let H4 : Real :=
+    HAdd.hAdd
+      (HAdd.hAdd (HAdd.hAdd (OfNat.ofNat 1) (HDiv.hDiv (OfNat.ofNat 1) (Real.sqrt (OfNat.ofNat 2))))
+        (HDiv.hDiv (OfNat.ofNat 1) (Real.sqrt (OfNat.ofNat 3)))) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2));
+  let F44 : Real :=
+    HMul.hMul (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2))
+      (HAdd.hAdd
+        (HAdd.hAdd
+          (HAdd.hAdd (HDiv.hDiv (JointFindAllCore.c44 (OfNat.ofNat 0)) (OfNat.ofNat 2))
+            (HDiv.hDiv (JointFindAllCore.c44 (OfNat.ofNat 1)) (Real.sqrt (OfNat.ofNat 3))))
+          (HDiv.hDiv (JointFindAllCore.c44 (OfNat.ofNat 2)) (Real.sqrt (OfNat.ofNat 2))))
+        (JointFindAllCore.c44 (OfNat.ofNat 3)));
+  LT.lt (HMul.hMul (HDiv.hDiv (OfNat.ofNat 11454) (OfNat.ofNat 10000)) (HDiv.hDiv (OfNat.ofNat 1) Real.pi))
+    (HDiv.hDiv F44 (HDiv.hDiv (HMul.hMul (HDiv.hDiv Real.pi (OfNat.ofNat 4)) H4) (OfNat.ofNat 2))) :=
+  _
+
+theorem JointFindAllCore.cell_2_2_johnson_opt_le (c₀ c₁ : Real)
+  (hnorm :
+    LE.le (HMul.hMul (OfNat.ofNat 2) (HAdd.hAdd (HPow.hPow c₀ (OfNat.ofNat 2)) (HPow.hPow c₁ (OfNat.ofNat 2))))
+      (OfNat.ofNat 1)) :
+  LE.le
+    (HMul.hMul (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2))
+      (HAdd.hAdd (HDiv.hDiv c₀ (Real.sqrt (OfNat.ofNat 2))) c₁))
+    (HDiv.hDiv (Real.sqrt (OfNat.ofNat 3)) (OfNat.ofNat 4)) :=
+  _
+
+theorem JointFindAllCore.cell_2_2_johnson_opt_attained :
+  let c₀ : Real := HDiv.hDiv (OfNat.ofNat 1) (Real.sqrt (OfNat.ofNat 6));
+  let c₁ : Real := HDiv.hDiv (OfNat.ofNat 1) (Real.sqrt (OfNat.ofNat 3));
+  And
+    (Eq (HMul.hMul (OfNat.ofNat 2) (HAdd.hAdd (HPow.hPow c₀ (OfNat.ofNat 2)) (HPow.hPow c₁ (OfNat.ofNat 2))))
+      (OfNat.ofNat 1))
+    (Eq
+      (HMul.hMul (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2))
+        (HAdd.hAdd (HDiv.hDiv c₀ (Real.sqrt (OfNat.ofNat 2))) c₁))
+      (HDiv.hDiv (Real.sqrt (OfNat.ofNat 3)) (OfNat.ofNat 4))) :=
+  _
+
+theorem JointFindAllCore.cell_2_2_strict_separation :
+  LT.lt
+    (HDiv.hDiv (HDiv.hDiv (Real.sqrt (OfNat.ofNat 3)) (OfNat.ofNat 4))
+      (HDiv.hDiv
+        (HMul.hMul (HDiv.hDiv Real.pi (OfNat.ofNat 4))
+          (HAdd.hAdd (OfNat.ofNat 1) (HDiv.hDiv (OfNat.ofNat 1) (Real.sqrt (OfNat.ofNat 2)))))
+        (Real.sqrt (OfNat.ofNat 2))))
+    (HDiv.hDiv (HAdd.hAdd (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) (HDiv.hDiv (OfNat.ofNat 1) Real.pi))
+      (HAdd.hAdd (OfNat.ofNat 1) (HDiv.hDiv (OfNat.ofNat 1) (Real.sqrt (OfNat.ofNat 2))))) :=
+  _
+
+theorem JointFindAllCore.uniform_finite_N_transfer :
+  forall {m_sqrt c_max h_N h_inf F_N F_inf J_inf eps zeta : Real},
+  LT.lt (OfNat.ofNat 0) m_sqrt → LE.le (OfNat.ofNat 0) c_max → LE.le (OfNat.ofNat 0) J_inf → LE.le (OfNat.ofNat 0)
+      eps →
+  LE.le (OfNat.ofNat 0) zeta → LE.le (HMul.hMul m_sqrt c_max) h_inf → LE.le (HSub.hSub h_inf (HMul.hMul eps c_max))
+      h_N →
+  LE.le F_N (HAdd.hAdd F_inf (HMul.hMul zeta c_max)) → LE.le F_inf (HMul.hMul J_inf h_inf) → LE.le h_N
+      (OfNat.ofNat 1) →
+  LT.lt (HDiv.hDiv eps m_sqrt) (OfNat.ofNat 1) → LE.le F_N
+    (HDiv.hDiv (HAdd.hAdd J_inf (HDiv.hDiv zeta m_sqrt)) (HSub.hSub (OfNat.ofNat 1) (HDiv.hDiv eps m_sqrt))) :=
+  _
+
+theorem JointFindAllCore.asymptotic_relCost_le_of_eps (L r : Real)
+  (h : (forall (ε : Real), GT.gt ε (OfNat.ofNat 0) → LE.le (HSub.hSub L ε) r)) :
+  LE.le L r :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 17326 declarations with no errors

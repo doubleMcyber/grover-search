@@ -1,0 +1,3 @@
+Module: JointFindAllCore (source_sha256=4adab766f879f917cdc94b2035a1f1641b78456da91fe560743229c3c184816c)
+Checker: leanchecker (leanprover/lean4:v4.35.0)
+exit=0 | elapsed=33.356s | PASS

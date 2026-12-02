@@ -1,0 +1,13 @@
+Repository: github.com/doubleMcyber/theorem-s-lean
+Pinned commit: c31d3895b6dbd2a0b163bf6100d77bf3ec42dbb2 (c31d389)
+Toolchain: leanprover/lean4:v4.35.0
+Checker: lean (Lean 4.35.0 C++ kernel, single-threaded -j 1)
+Modules compiled cleanly: 20/20 (total 729.3s)
+Static scan (sorry/admit/native_decide/axiom/unsafe/ofReduceBool/trustCompiler): clean=True, hits={}
+All export groups passed 5 checkers: True
+UTC completed: 2026-12-02T06:06:55.725947+00:00
+
+Verified export groups:
+  - TheoremS_Fin (TheoremS.Bound): targets=['TheoremS.theoremSFin', "TheoremS.theoremSFin'"] | export_bytes=220,372,100 | export_sha256=5366e0afd87296beb2145e0f6140213a53fed7fdc5c597bd9e957363fc235733
+  - TheoremS_Inf (TheoremS.Inf.Bound): targets=['TheoremS.Inf.theoremSInf', "TheoremS.Inf.theoremSInf'"] | export_bytes=181,757,626 | export_sha256=35144b52afd30debc2189f4bc7493bb7cb0dc02fb6baa674818999ef312e1b27
+  - TheoremS_Meas (TheoremS.Meas.Bound): targets=['TheoremS.Meas.theoremSMeasGen', "TheoremS.Meas.theoremSMeasGen'", 'TheoremS.Meas.theoremSMeas', "TheoremS.Meas.theoremSMeas'", 'TheoremS.Meas.historyExists', 'TheoremS.Meas.historyUnique'] | export_bytes=375,403,083 | export_sha256=8a4cdfc3d7c3901e47c482e70eeec377aebff92ec3d67f2ef7e1eba0d24c3fb9

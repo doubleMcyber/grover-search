@@ -1,0 +1,37 @@
+Repository: github.com/doubleMcyber/theorem-s-lean @ c31d3895b6dbd2a0b163bf6100d77bf3ec42dbb2
+Checker: nanoda_bin (independent Rust kernel lineage, strict permitted_axioms=[propext, Classical.choice, Quot.sound])
+
+=== TheoremS_Fin (module: TheoremS.Bound) ===
+export_sha256=5366e0afd87296beb2145e0f6140213a53fed7fdc5c597bd9e957363fc235733 | export_bytes=220,372,100
+exit=0 | elapsed=14.921s | checked=37274 declarations | axioms=['Classical.choice', 'Quot.sound', 'propext'] | unpermitted=[]
+theorem TheoremS.theoremSFin : TheoremS.TheoremSFin := _
+theorem TheoremS.theoremSFin' : TheoremS.TheoremSFin' := _
+axiom propext {a b : Prop} : Iff a b → Eq a b
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+Checked 37274 declarations with no errors
+
+=== TheoremS_Inf (module: TheoremS.Inf.Bound) ===
+export_sha256=35144b52afd30debc2189f4bc7493bb7cb0dc02fb6baa674818999ef312e1b27 | export_bytes=181,757,626
+exit=0 | elapsed=10.839s | checked=31881 declarations | axioms=['Classical.choice', 'Quot.sound', 'propext'] | unpermitted=[]
+theorem TheoremS.Inf.theoremSInf : TheoremS.Inf.TheoremSInf := _
+theorem TheoremS.Inf.theoremSInf' : TheoremS.Inf.TheoremSInf' := _
+axiom propext {a b : Prop} : Iff a b → Eq a b
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+Checked 31881 declarations with no errors
+
+=== TheoremS_Meas (module: TheoremS.Meas.Bound) ===
+export_sha256=8a4cdfc3d7c3901e47c482e70eeec377aebff92ec3d67f2ef7e1eba0d24c3fb9 | export_bytes=375,403,083
+exit=0 | elapsed=34.871s | checked=55897 declarations | axioms=['Classical.choice', 'Quot.sound', 'propext'] | unpermitted=[]
+theorem TheoremS.Meas.theoremSMeasGen : TheoremS.Meas.TheoremSMeasGen := _
+theorem TheoremS.Meas.theoremSMeasGen' : TheoremS.Meas.TheoremSMeasGen' := _
+theorem TheoremS.Meas.theoremSMeas : TheoremS.Meas.TheoremSMeas := _
+theorem TheoremS.Meas.theoremSMeas' : TheoremS.Meas.TheoremSMeas' := _
+theorem TheoremS.Meas.historyExists : TheoremS.Meas.HistoryExists := _
+theorem TheoremS.Meas.historyUnique : TheoremS.Meas.HistoryUnique := _
+axiom propext {a b : Prop} : Iff a b → Eq a b
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+Checked 55897 declarations with no errors
+
