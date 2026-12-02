@@ -1,34 +1,25 @@
-# Robert Kadlec's Contribution (`sources/kadlec/`)
+# Robert Kadlec's Sources (`sources/kadlec/`)
 
-Everything added here is self-contained inside `sources/kadlec/` so none of Marlon's top-level
-files (`README.md`, `lean/README.md`, `verification/README.md`, `sources/moenius_v10/`) were
-modified. Feel free to move or link the receipts/Lean files into top-level `verification/` and
-`lean/` whenever you prepare the Friday outline.
+Everything added here is self-contained inside `sources/kadlec/` so none of the top-level files
+(`README.md`, `OUTLINE.md`, `lean/moenius_findall/`, `sources/moenius_v10/`) were modified.
+Feel free to move, link, or reorganize anything as the joint manuscript comes together.
 
 ## Contents
 
-- **`verification/`** — Independent five-checker verification (`lean 4.35.0`, `leanchecker`,
-  `con-leche --verified`, `con-ron --verified`, `nanoda_bin`) of:
-  - `doubleMcyber/theorem-s-lean@c31d389` (20 modules, 3 export groups, 10 targets: **PASS**),
-  - `doubleMcyber/quantum-specs@9274200` `LowerBounds/Grover/*` (55 modules, 5 export groups, 12 targets: **PASS**),
-  - `sources/kadlec/lean/JointFindAllCore.lean` (`4adab76`, 15 targets, `0` warnings: **PASS**).
-  - Includes SHA-256 export hashes, all `<repo>-<commit>-<checker>.txt` receipts, machine-readable JSON summaries,
-    and confirmation that all 64 `QuantumComputation/` + `QuantumComputationSpecs/` files at `a88de8ff` match
-    upstream `main@489edc70` byte-for-byte. See [`verification/README.md`](verification/README.md).
-- **`findall_110_cells/`** — Complete 110-cell open `GroverFindAll` ($k \ge 2$) comparison and Lean integration plan:
-  - [`FINDALL_110_CELLS_COMPARISON.md`](findall_110_cells/FINDALL_110_CELLS_COMPARISON.md) &
-    [`findall_110_cells_johnson_comparison.json`](findall_110_cells/findall_110_cells_johnson_comparison.json):
-    256-bit FLINT Arb certified primal (zero-`sqrt` $\varepsilon$-slack Sturm/Cholesky) and dual bounds for the
-    limiting non-decomposed Johnson Bose–Mesner program across all `45 + 55 + 10 = 110` cells (`80/110` beating
-    applicable `max(allB, allC, allD)`, `62/110` by `> +1%`, `20/110` strictly certified `U_J_hi < allD_lo`).
-  - [`LEAN_UPGRADE_PLAN_FINDALL.md`](findall_110_cells/LEAN_UPGRADE_PLAN_FINDALL.md): modular plan for the two
-    remaining Lean tasks connecting `JointFindAllCore.lean` to `FindAllOracleSlots.lean` (`HY Y σ_B` parity signs)
-    and finite-$N$ generalized Johnson blocks.
-- **`lean/`** — Five-checker-verified Lean 4.35.0 core lemmas for the limiting tridiagonal Johnson program
-  ([`JointFindAllCore.lean`](lean/JointFindAllCore.lean), 15 theorems including simultaneous sign-gauge,
-  non-spectral all-`(m, k)` block dominance, square-root-free rational Schur certificate + concrete `(4, 4)`
-  witness `> +14.54%` over `allC`, closed-form `(2, 2)` separation from `allD`, and abstract $\varepsilon$-transfer;
-  does not yet touch Google's `SolvesFindAll` spec) and [`lean/README.md`](lean/README.md).
-- **`paper/`** — Robert's solo v3 LaTeX/PDF source (`main.tex`, `main.pdf`) and the non-decomposed parallel
-  adversary report and analysis script (`PARALLEL_ADVERSARY_REPORT.md`, `parallel_adversary_analysis.py`,
-  `parallel_adversary_results.json`).
+- **`lean/findall_bridge/`** — **General finite-$N$ Find-All bridge unconditionally against Google's `SolvesFindAll`** (4 standalone Lean 4.35.0 modules importing `doubleMcyber/quantum-specs@9274200` `LowerBounds/Grover/*` and `JointFindAllCore.lean`, **all 39 exported targets verified across all 5 checking paths / 3 kernel lineages**, `0` warnings, standard axioms `[Classical.choice, Quot.sound, propext]` only):
+  - [`FindAllLapR.lean`](lean/findall_bridge/FindAllLapR.lean) (`c9922d06`): split operators `upB`/`upR`, grade projectors `gradeG`, level-independent $R$-Laplacian `LapR` with exact annihilating polynomial `annih_LapR`, Lagrange projectors `lagrangeProj`, and Schur row-sum bounds.
+  - [`FindAllGeneralHY.lean`](lean/findall_bridge/FindAllGeneralHY.lean) (`8b189870`): generalized Johnson potential `YpotC`, exact sum `YpotC_sum`, uniform `FLC_lower`, orthogonal-idempotent perturbation lemma `proj_ip_approx`, explicit threshold `YpotC_N0`, and general finite-$N$ parity-sign block theorem `YpotC_HY_general_explicit` / `YpotC_HY_general` for all `(m, k)` and all `B.card ≤ m`.
+  - [`FindAllGeneralFloor.lean`](lean/findall_bridge/FindAllGeneralFloor.lean) (`5bb14af5`): lightweight non-decomposed $m$-slot oracle drop `hH_multi_nondecomp` (built on `hH_of_split` and `reflProj`, offered alongside `lean/moenius_findall/FindAllParity.lean`), master unconditional theorem `relCost_floor_general_johnson` for all `m ≥ 1, k ≥ 1`, rational Schur (`relCost_floor_rational_schur`), division-free zero-sqrt rational pivot (`relCost_floor_rational_pivot`), direct derivation of `RelCostFloorAllC` (`relCost_floor_allC_from_general`), strict unconditional `(4, 4)` (`> +14.54%` over `allC`), and unconditional dimerization (`relCost_floor_dimer_unconditional` for all `2 * k ≤ m + 2`).
+  - [`FindAllConcreteCells.lean`](lean/findall_bridge/FindAllConcreteCells.lean) (`fd0cc0f3`): midpoint telescoping bound `harmonicSqrtSum_le_midpoint_tail`, unconditional `(16, 16)` floor strictly beating `RelCostFloorAllC` by `> +17.74%` (`k ≥ m` non-dimer regime), and unconditional `(1024, 512)` floor `26229 / 1000000 < F.relCost 1024 512` (`> 97.98%` of our Lean-verified `0.026769` upper-bound coefficient and `> +31.8%` over `RelCostFloorAllC`).
+- **`lean/findany/`** — Complete transitive Find-Any Lean 4.35.0 closure cited in `OUTLINE.md` (35 files total):
+  - `P1Upgrade/` (4 modules, 38 exported targets: `AllPositiveInfimum.lean`, `FindAnyAllPos.lean`, `FiniteSharpLower.lean`, `SubmissionBridge.lean`), matching the SHA-256 digests in `OUTLINE.md` byte-for-byte.
+  - `Track2Grover/` (31 modules: `FindAnyLowerBound.lean`, `TighterFindAny.lean`, `UniversalFindAny.lean`, `DenseFindAny.lean`, `Any/*`, and all supporting `Lower*`/`Coupled*` modules).
+- **`lean/JointFindAllCore.lean`** (`4adab76`) — Five-checker-verified limiting-program algebraic core lemmas (15 theorems).
+- **`verification/`** — Five-checking-path verification receipts (`lean 4.35.0`, `leanchecker`, `con-leche --verified`, `con-ron --verified`, `nanoda_bin`) across three kernel lineages for:
+  - `doubleMcyber/theorem-s-lean@c31d389` & `doubleMcyber/quantum-specs@9274200`,
+  - `JointFindAllCore.lean` (`4adab76`),
+  - `verification/findall_bridge/` (all 4 unconditional Find-All bridge modules, 39 targets),
+  - `verification/findany/` (`P1_ALL_5CHECKER_SUMMARY.json`, all 4 `P1Upgrade_*_VERIFICATION.json` receipts, `external_findany_lowerbound.json`, `external_findany_tighter.json`, and Linux comparator / `leanchecker` logs).
+  - See [`verification/README.md`](verification/README.md).
+- **`findall_110_cells/`** — Complete 256-bit FLINT Arb certified 110-cell open `GroverFindAll` ($k \ge 2$) comparison (`FINDALL_110_CELLS_COMPARISON.md`, JSON) and original integration plan (`LEAN_UPGRADE_PLAN_FINDALL.md`).
+- **`paper/`** — Solo v3 LaTeX/PDF source (`main.tex`, `main.pdf`) and non-decomposed parallel adversary report (`PARALLEL_ADVERSARY_REPORT.md`, `parallel_adversary_analysis.py`, `parallel_adversary_results.json`).

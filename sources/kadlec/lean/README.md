@@ -1,25 +1,51 @@
-# Lean developments
+# Lean Developments (`sources/kadlec/lean/`)
 
-| What | Repo / Path | Commit / SHA | Toolchain |
+All Lean developments below target `leanprover/lean4:v4.35.0` against the frozen upstream
+`google-deepmind/formal-quantum-computation` contract (`a88de8ff` / `main@489edc70`).
+
+| What | Path / Repo | Pinned Commit / Source SHA | Verification Status |
 |---|---|---|---|
-| Find-any lower bound (countable outcomes, separable workspace; measurable model) | github.com/doubleMcyber/theorem-s-lean | `c31d389` | `leanprover/lean4:v4.35.0` |
-| Google-spec lower bounds incl. find-all floors (`FindAllJohnson*.lean`) | github.com/doubleMcyber/quantum-specs | `9274200` | `leanprover/lean4:v4.35.0` |
-| `IsGLB` for every `(m, k) > 0`, `FiniteSharpLower.lean`, `SubmissionBridge.lean`, 14-filter `GroverFindAll` UB | github.com/Ikaro2023/quantum-lean-deepmind-benchmarks | `5c72e53` | `leanprover/lean4:v4.35.0` |
-| Non-decomposed Johnson Bose–Mesner optimum + `FindAllRelCostBridge.lean` | github.com/Ikaro2023/grover-findall-parallel-adversary | `ff3fa0c` | `leanprover/lean4:v4.35.0` |
-| Joint `Find-All` limiting-program core lemmas (sign-gauge, all-`(m, k)` block dominance, rational Schur + `(4, 4)` & `(2, 2)` theorems, abstract $\varepsilon$-transfer; does not yet touch Google's `SolvesFindAll` spec) | `JointFindAllCore.lean` (5/5 checkers PASS, `0` warnings) | `4adab76` | `leanprover/lean4:v4.35.0` |
+| Find-Any lower bound (countable/measurable models) | `github.com/doubleMcyber/theorem-s-lean` | `c31d389` | 5 checking paths PASS (`../verification/`) |
+| Google-spec lower bounds incl. `FindAllJohnson*.lean` | `github.com/doubleMcyber/quantum-specs` | `9274200` | 5 checking paths PASS (`../verification/`) |
+| Find-Any all-positive `IsGLB`, finite sharpenings, and submission bridge (35 files: 4 `P1Upgrade/*` + 31 `Track2Grover/*`) | [`findany/`](findany/) | `a1dfd295` / `a51c5ddb` / `8db17431` / `14b8441d` | 5 checking paths PASS (`../verification/findany/`) |
+| Joint `Find-All` limiting-program algebraic core (15 theorems) | [`JointFindAllCore.lean`](JointFindAllCore.lean) | `4adab766` | 5 checking paths PASS (`../verification/`) |
+| **General unconditional finite-$N$ `Find-All` bridge** (`FindAllLapR`, `FindAllGeneralHY`, `FindAllGeneralFloor`, `FindAllConcreteCells` — 39 exported targets directly against `SolvesFindAll`) | [`findall_bridge/`](findall_bridge/) (imports `quantum-specs@9274200` + `JointFindAllCore.lean`) | `c9922d06` / `8b189870` / `5bb14af5` / `fd0cc0f3` | **5 checking paths PASS**, `0` warnings (`../verification/findall_bridge/`) |
 
-## Joint `Find-All` Plan
+## Unconditional General Find-All Bridge (`findall_bridge/`)
 
-Pair `FindAllJohnson*.lean` + `FindAllOracleSlots.lean` with the non-decomposed parallel Johnson Bose–Mesner bounds
-using the already-verified limiting-program operator-norm / rational-Schur layer in `JointFindAllCore.lean`:
+The 4 modules in `findall_bridge/` close the general finite-$N$ bridge for ALL `(m, k)` directly against
+`GroverParallel.SolvesFindAll` (imported from `doubleMcyber/quantum-specs@9274200`):
 
-- Across all **110 open `k >= 2` cells** (`45` with $2 \le k \le m/2$, `55` with $m \ge 2, k \ge m$, `10` with $m = 1$),
-  256-bit FLINT Arb certifies both primal (uniform zero-`sqrt` $\varepsilon$-slack Sturm/Cholesky across all `100` multi-slot cells)
-  and dual bounds for the limiting Johnson program on all `110 / 110` cells (median $k \ge m$ certification gap `0.044%`, max `3.59%`).
-- Conditional on the link to Google's finite-$N$ cost model, the limiting non-decomposed Johnson bounds strictly exceed
-  the maximum of the applicable `allB`/`allC`/`allD` floors on **`80 / 110`** cells (`62 / 110` by `> +1%`, `43 / 110` by `> +5%`;
-  `26/45` in $2 \le k \le m/2$, `54/55` in $m \ge 2, k \ge m$, `0/10` improvements / `10/10` ties at $m = 1$),
-  lifting cells within `10%` of the best known algorithmic upper bound from `33` to **`64`** (within `5%` from `6` to **`12`**).
-- Two substantive Lean tasks remain to connect these bounds end-to-end to `SolvesFindAll`: an $m$-slot replacement
-  for `hH_tel` under `HY Y σ_B`, and `HY` for the generalized parity-sign Johnson potential at finite $N$.
-- See `../findall_110_cells/FINDALL_110_CELLS_COMPARISON.md` and `../findall_110_cells/LEAN_UPGRADE_PLAN_FINDALL.md` for full details.
+1. **`FindAllLapR.lean`** — Split incidence operators `upB`/`upR`, `B`-grade projector `gradeG`,
+   level-independent $R$-Laplacian `LapR` with exact annihilating polynomial `annih_LapR`,
+   generic Lagrange orthogonal idempotents `lagrangeProj`, and Schur row-sum bounds.
+2. **`FindAllGeneralHY.lean`** — Generalized potential `YpotC`, exact entry sum `YpotC_sum`, uniform
+   `FLC_lower`, orthogonal-idempotent perturbation lemma `proj_ip_approx`, explicit (unoptimized)
+   threshold `YpotC_N0`, and master finite-$N$ block theorem `YpotC_HY_general_explicit` /
+   `YpotC_HY_general` for all `(m, k)` and all `B.card ≤ m`.
+3. **`FindAllGeneralFloor.lean`** — Lightweight non-decomposed $m$-slot oracle drop `hH_multi_nondecomp`
+   (150 lines over `hH_of_split` and `reflProj`, provided for standalone end-to-end compilation against
+   `quantum-specs@9274200`; interchangeable with `lean/moenius_findall/FindAllParity.lean`), master
+   unconditional theorem `relCost_floor_general_johnson`, rational Schur (`relCost_floor_rational_schur`),
+   zero-sqrt division-free rational pivot (`relCost_floor_rational_pivot`), direct derivation of
+   `RelCostFloorAllC` (`relCost_floor_allC_from_general`), strict unconditional `(4, 4)`
+   (`> +14.54%` over `allC`), and unconditional dimerization `relCost_floor_dimer_unconditional`
+   for all `2 * k ≤ m + 2`.
+4. **`FindAllConcreteCells.lean`** — Two headline unconditional cell theorems spanning both regimes:
+   - `(16, 16)` (`k ≥ m` non-dimer regime): `(11774 / 10000) * ((2 / π) / √16) < F.relCost 16 16`
+     (`> +17.74%` over `RelCostFloorAllC`, via 136 exact `ℕ` pivot inequalities).
+   - `(1024, 512)` (tightest cell of the 110-cell grid): `26229 / 1000000 < F.relCost 1024 512`
+     (`> 97.98%` of our Lean-verified `0.026769` upper-bound coefficient and `> +31.8%` over
+     `RelCostFloorAllC`, via the mixed-parity dimer witness `ind1024_512` and midpoint telescoping
+     `harmonicSqrtSum_le_midpoint_tail`).
+
+## Verification Tiers
+
+1. **Tier 1 (Lean 4.35.0, 5 checking paths):** General unconditional theorem `relCost_floor_general_johnson`,
+   `relCost_floor_rational_schur`, `relCost_floor_rational_pivot`, `relCost_floor_allC_from_general`,
+   and `relCost_floor_dimer_unconditional` (plus all Find-Any theorems in `findany/`).
+2. **Tier 2 (Lean 4.35.0, 5 checking paths):** Concrete unconditional numeric floors at `(4, 4)`,
+   `(16, 16)`, and `(1024, 512)` directly against `SolvesFindAll`.
+3. **Tier 3 (256-bit FLINT Arb):** Full 110-cell limiting-program primal/dual table in
+   `../findall_110_cells/`. With Tier 1 proved unconditionally, the gap between Tiers 1 and 3 is
+   certificate instantiation rather than missing mathematics.

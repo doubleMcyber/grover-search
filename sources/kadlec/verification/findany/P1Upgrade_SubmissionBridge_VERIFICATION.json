@@ -1,0 +1,183 @@
+{
+  "module": "P1Upgrade.SubmissionBridge",
+  "source_path": "lean/p1_upgrade/P1Upgrade/SubmissionBridge.lean",
+  "olean_path": "lean/p1_upgrade/P1Upgrade/SubmissionBridge.olean",
+  "exported_targets": [
+    "P1Upgrade.SubmissionBridge.submission_program_eq_lower",
+    "P1Upgrade.SubmissionBridge.submission_correct_eq_lower",
+    "P1Upgrade.SubmissionBridge.submission_avgBound_eq_lower",
+    "P1Upgrade.SubmissionBridge.submission_feasible",
+    "P1Upgrade.SubmissionBridge.submission_relCost_ge",
+    "P1Upgrade.SubmissionBridge.irrational_half_add_inv_pi",
+    "P1Upgrade.SubmissionBridge.submission_relCost_gt",
+    "P1Upgrade.SubmissionBridge.tighterFindAnySubmission",
+    "P1Upgrade.SubmissionBridge.tighterFindAnySubmission_relCost_eq",
+    "P1Upgrade.SubmissionBridge.tighterFindAnySubmission_relCost_gt"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "utc_start": "2026-11-27T18:18:46.464082+00:00",
+  "lean_num_threads": 1,
+  "tools": {
+    "lean": {
+      "path": "<local_build_path>",
+      "sha256": "ec7a472d1c12a09b0c0c718f7427c2be527b3f5f07810fdbe076c2507c7a91ea"
+    },
+    "leanchecker": {
+      "path": "<local_build_path>",
+      "sha256": "9ef6baeb28d5e28897d5ed6dddd60ff81e511d97374013ece435dff38e9e0137"
+    },
+    "leanexport": {
+      "path": "<local_build_path>",
+      "sha256": "bda24bb3fafaf299ba472f944942d6293294b76559fafc9f166badd7c0f981b3"
+    },
+    "con-leche": {
+      "path": "<local_build_path>",
+      "sha256": "4b7ba57f7e4f50afb21374a4f8f980fe0c8d347fde91a1f70e0462749014baa0"
+    },
+    "con-ron": {
+      "path": "<local_build_path>",
+      "sha256": "4e351dd1d556da22efb44c17be30e3ff3900780730ce642ee007d1416d332d40"
+    },
+    "nanoda_bin": {
+      "path": "<local_build_path>",
+      "sha256": "de57d9dd7f647eb57398bc3dab4dcaa1d64f961f3f49964d5455fbddc73b35a8"
+    }
+  },
+  "static_audit": {
+    "source_lines": 173,
+    "source_bytes": 9021,
+    "source_sha256": "8db174312f075f49c5d3e00bcc70c67d9a7387333868d50e144a0261221e58a4",
+    "forbidden_hits": {},
+    "clean": true
+  },
+  "lean": {
+    "exit": 0,
+    "sec": 96.928,
+    "stdout": "'P1Upgrade.SubmissionBridge.submission_program_eq_lower' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P1Upgrade.SubmissionBridge.submission_correct_eq_lower' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P1Upgrade.SubmissionBridge.submission_avgBound_eq_lower' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P1Upgrade.SubmissionBridge.submission_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P1Upgrade.SubmissionBridge.submission_relCost_ge' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P1Upgrade.SubmissionBridge.irrational_half_add_inv_pi' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P1Upgrade.SubmissionBridge.submission_relCost_gt' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P1Upgrade.SubmissionBridge.tighterFindAnySubmission' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P1Upgrade.SubmissionBridge.tighterFindAnySubmission_relCost_eq' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'P1Upgrade.SubmissionBridge.tighterFindAnySubmission_relCost_gt' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+    "stderr": "",
+    "axiom_audit": {
+      "axioms_by_decl": {
+        "P1Upgrade.SubmissionBridge.submission_program_eq_lower": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "P1Upgrade.SubmissionBridge.submission_correct_eq_lower": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "P1Upgrade.SubmissionBridge.submission_avgBound_eq_lower": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "P1Upgrade.SubmissionBridge.submission_feasible": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "P1Upgrade.SubmissionBridge.submission_relCost_ge": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "P1Upgrade.SubmissionBridge.irrational_half_add_inv_pi": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "P1Upgrade.SubmissionBridge.submission_relCost_gt": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "P1Upgrade.SubmissionBridge.tighterFindAnySubmission": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "P1Upgrade.SubmissionBridge.tighterFindAnySubmission_relCost_eq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "P1Upgrade.SubmissionBridge.tighterFindAnySubmission_relCost_gt": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "unpermitted_axioms": [],
+      "clean": true
+    },
+    "olean_sha256": "d0eb0c189aa1d6041ce630b7d3c8cebe6be967bce51c2b8b4db2f06f05a9d33f",
+    "olean_bytes": 310984
+  },
+  "leanchecker": {
+    "exit": 0,
+    "sec": 169.304,
+    "stdout_lines": 1,
+    "stdout_tail": "replaying P1Upgrade.SubmissionBridge\n",
+    "stderr": "",
+    "stdout_sha256": "b83520a4640e6a78457492c08f14eef26cb17b6998d4d10b645e1cb0d14da400"
+  },
+  "export": {
+    "exit": 0,
+    "sec": 28.129,
+    "path": "<local_build_path>",
+    "bytes": 383121607,
+    "stderr": "",
+    "sha256": "2554af85c82e6da71be13593c91649329b363a3ab6c0108413ed575aea674d9b",
+    "header": {
+      "meta": {
+        "exporter": {
+          "name": "lean4export",
+          "version": "3.1.0"
+        },
+        "format": {
+          "version": "3.1.0"
+        },
+        "lean": {
+          "githash": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+          "version": "4.35.0"
+        }
+      }
+    },
+    "lines": 7134438
+  },
+  "con_leche_verified": {
+    "exit": 0,
+    "sec": 42.575,
+    "accepted_declarations": 53585,
+    "stdout": "con-leche: accepted 53585 declarations (--verified)\n",
+    "stderr": "con-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul\n"
+  },
+  "con_ron_verified": {
+    "exit": 0,
+    "sec": 29.075,
+    "accepted_declarations": 53585,
+    "stdout": "con-ron: accepted 53585 declarations (--verified)\n",
+    "stderr": "con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul\n"
+  },
+  "nanoda_bin": {
+    "exit": 0,
+    "sec": 41.174,
+    "checked_declarations": 55718,
+    "success_line": "Checked 55718 declarations with no errors",
+    "axioms_printed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "unpermitted_axioms": [],
+    "stdout_sha256": "f937df4ae0eb74120250e1c8db2be7039168a169c790fbde44b07fa30eaf47c0",
+    "stderr": ""
+  },
+  "all_five_passed": true,
+  "utc_end": "2026-11-27T18:25:34.672033+00:00"
+}

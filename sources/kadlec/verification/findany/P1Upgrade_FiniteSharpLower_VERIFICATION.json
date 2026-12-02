@@ -1,0 +1,249 @@
+{
+  "module": "P1Upgrade.FiniteSharpLower",
+  "source_path": "lean/p1_upgrade/P1Upgrade/FiniteSharpLower.lean",
+  "olean_path": "lean/p1_upgrade/P1Upgrade/FiniteSharpLower.olean",
+  "exported_targets": [
+    "P1Upgrade.FiniteSharpLower.profile_antitone",
+    "P1Upgrade.FiniteSharpLower.profile_arccos_sqrt_eq_self",
+    "P1Upgrade.FiniteSharpLower.profile_le_c_mul_cos_sq",
+    "P1Upgrade.FiniteSharpLower.potential_le_profile_arccos_sqrt",
+    "P1Upgrade.FiniteSharpLower.tree_accounting_sharp",
+    "P1Upgrade.FiniteSharpLower.completion_le_queries_sharp",
+    "P1Upgrade.FiniteSharpLower.finiteBound_le_sharpBound",
+    "P1Upgrade.FiniteSharpLower.sharpBound_eq_half",
+    "P1Upgrade.FiniteSharpLower.actual_expected_rounds_sharp",
+    "P1Upgrade.FiniteSharpLower.actual_expected_rounds_half",
+    "P1Upgrade.FiniteSharpLower.finite_sharp",
+    "P1Upgrade.FiniteSharpLower.finite_half",
+    "P1Upgrade.FiniteSharpLower.cut_below",
+    "P1Upgrade.FiniteSharpLower.exists_target_not_good",
+    "P1Upgrade.FiniteSharpLower.cut_trace_eq_zero",
+    "P1Upgrade.FiniteSharpLower.trace_le_expected_rounds_pointwise",
+    "P1Upgrade.FiniteSharpLower.one_le_expected_rounds_pointwise",
+    "P1Upgrade.FiniteSharpLower.one_le_mean_expected_rounds",
+    "P1Upgrade.FiniteSharpLower.one_le_finite_avg_bound",
+    "P1Upgrade.FiniteSharpLower.actual_expected_rounds_max",
+    "P1Upgrade.FiniteSharpLower.finite_max"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "utc_start": "2026-11-27T18:25:34.681164+00:00",
+  "lean_num_threads": 1,
+  "tools": {
+    "lean": {
+      "path": "<local_build_path>",
+      "sha256": "ec7a472d1c12a09b0c0c718f7427c2be527b3f5f07810fdbe076c2507c7a91ea"
+    },
+    "leanchecker": {
+      "path": "<local_build_path>",
+      "sha256": "9ef6baeb28d5e28897d5ed6dddd60ff81e511d97374013ece435dff38e9e0137"
+    },
+    "leanexport": {
+      "path": "<local_build_path>",
+      "sha256": "bda24bb3fafaf299ba472f944942d6293294b76559fafc9f166badd7c0f981b3"
+    },
+    "con-leche": {
+      "path": "<local_build_path>",
+      "sha256": "4b7ba57f7e4f50afb21374a4f8f980fe0c8d347fde91a1f70e0462749014baa0"
+    },
+    "con-ron": {
+      "path": "<local_build_path>",
+      "sha256": "4e351dd1d556da22efb44c17be30e3ff3900780730ce642ee007d1416d332d40"
+    },
+    "nanoda_bin": {
+      "path": "<local_build_path>",
+      "sha256": "de57d9dd7f647eb57398bc3dab4dcaa1d64f961f3f49964d5455fbddc73b35a8"
+    }
+  },
+  "static_audit": {
+    "source_lines": 713,
+    "source_bytes": 38643,
+    "source_sha256": "14b8441d00f6d4545af821434eca389e436fb3456b0fd8632c800bce5b65befe",
+    "forbidden_hits": {},
+    "clean": true
+  },
+  "lean": {
+    "exit": 0,
+    "sec": 148.801,
+    "stdout": "'P1Upgrade.FiniteSharpLower.profile_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P1Upgrade.FiniteSharpLower.profile_arccos_sqrt_eq_self' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P1Upgrade.FiniteSharpLower.profile_le_c_mul_cos_sq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P1Upgrade.FiniteSharpLower.potential_le_profile_arccos_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P1Upgrade.FiniteSharpLower.tree_accounting_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P1Upgrade.FiniteSharpLower.completion_le_queries_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P1Upgrade.FiniteSharpLower.finiteBound_le_sharpBound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P1Upgrade.FiniteSharpLower.sharpBound_eq_half' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P1Upgrade.FiniteSharpLower.actual_expected_rounds_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P1Upgrade.FiniteSharpLower.actual_expected_rounds_half' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P1Upgrade.FiniteSharpLower.finite_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P1Upgrade.FiniteSharpLower.finite_half' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P1Upgrade.FiniteSharpLower.cut_below' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P1Upgrade.FiniteSharpLower.exists_target_not_good' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P1Upgrade.FiniteSharpLower.cut_trace_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P1Upgrade.FiniteSharpLower.trace_le_expected_rounds_pointwise' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'P1Upgrade.FiniteSharpLower.one_le_expected_rounds_pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P1Upgrade.FiniteSharpLower.one_le_mean_expected_rounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P1Upgrade.FiniteSharpLower.one_le_finite_avg_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P1Upgrade.FiniteSharpLower.actual_expected_rounds_max' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P1Upgrade.FiniteSharpLower.finite_max' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "stderr": "",
+    "axiom_audit": {
+      "axioms_by_decl": {
+        "P1Upgrade.FiniteSharpLower.profile_antitone": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "P1Upgrade.FiniteSharpLower.profile_arccos_sqrt_eq_self": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "P1Upgrade.FiniteSharpLower.profile_le_c_mul_cos_sq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "P1Upgrade.FiniteSharpLower.potential_le_profile_arccos_sqrt": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "P1Upgrade.FiniteSharpLower.tree_accounting_sharp": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "P1Upgrade.FiniteSharpLower.completion_le_queries_sharp": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "P1Upgrade.FiniteSharpLower.finiteBound_le_sharpBound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "P1Upgrade.FiniteSharpLower.sharpBound_eq_half": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "P1Upgrade.FiniteSharpLower.actual_expected_rounds_sharp": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "P1Upgrade.FiniteSharpLower.actual_expected_rounds_half": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "P1Upgrade.FiniteSharpLower.finite_sharp": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "P1Upgrade.FiniteSharpLower.finite_half": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "P1Upgrade.FiniteSharpLower.cut_below": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "P1Upgrade.FiniteSharpLower.exists_target_not_good": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "P1Upgrade.FiniteSharpLower.cut_trace_eq_zero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "P1Upgrade.FiniteSharpLower.trace_le_expected_rounds_pointwise": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "P1Upgrade.FiniteSharpLower.one_le_expected_rounds_pointwise": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "P1Upgrade.FiniteSharpLower.one_le_mean_expected_rounds": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "P1Upgrade.FiniteSharpLower.one_le_finite_avg_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "P1Upgrade.FiniteSharpLower.actual_expected_rounds_max": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "P1Upgrade.FiniteSharpLower.finite_max": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "unpermitted_axioms": [],
+      "clean": true
+    },
+    "olean_sha256": "5db04d81b14db50c0e2dd5fc15c0a359c0b37e4ae742c44e7b0f106188fd03cc",
+    "olean_bytes": 1433088
+  },
+  "leanchecker": {
+    "exit": 0,
+    "sec": 168.416,
+    "stdout_lines": 1,
+    "stdout_tail": "replaying P1Upgrade.FiniteSharpLower\n",
+    "stderr": "",
+    "stdout_sha256": "620039c0057251f1657a29cb336b334d4a21ffbbee45d63d192c91369a4815fd"
+  },
+  "export": {
+    "exit": 0,
+    "sec": 24.62,
+    "path": "<local_build_path>",
+    "bytes": 301518888,
+    "stderr": "",
+    "sha256": "3344730cd2573cf00770010533734555cfd6ed2fa69802159d4908853211dc0a",
+    "header": {
+      "meta": {
+        "exporter": {
+          "name": "lean4export",
+          "version": "3.1.0"
+        },
+        "format": {
+          "version": "3.1.0"
+        },
+        "lean": {
+          "githash": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+          "version": "4.35.0"
+        }
+      }
+    },
+    "lines": 5604790
+  },
+  "con_leche_verified": {
+    "exit": 0,
+    "sec": 33.466,
+    "accepted_declarations": 44938,
+    "stdout": "con-leche: accepted 44938 declarations (--verified)\n",
+    "stderr": ""
+  },
+  "con_ron_verified": {
+    "exit": 0,
+    "sec": 22.051,
+    "accepted_declarations": 44938,
+    "stdout": "con-ron: accepted 44938 declarations (--verified)\n",
+    "stderr": ""
+  },
+  "nanoda_bin": {
+    "exit": 0,
+    "sec": 30.58,
+    "checked_declarations": 46903,
+    "success_line": "Checked 46903 declarations with no errors",
+    "axioms_printed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "unpermitted_axioms": [],
+    "stdout_sha256": "5184bd5ff87944131100c2f5649c5e0cffea4961f3072f063f295221d0938799",
+    "stderr": ""
+  },
+  "all_five_passed": true,
+  "utc_end": "2026-11-27T18:32:43.334500+00:00"
+}

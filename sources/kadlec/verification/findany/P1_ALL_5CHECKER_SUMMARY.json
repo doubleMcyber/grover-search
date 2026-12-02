@@ -1,0 +1,79 @@
+{
+  "utc_start": "2026-11-27T18:03:56.126701+00:00",
+  "modules": [
+    {
+      "module": "P1Upgrade.FindAnyAllPos",
+      "all_five_passed": true,
+      "source_sha256": "a1dfd295784cc1dd48c5a58ab596d257929e6c6f8ee5eb8bc736691f00270b76",
+      "olean_sha256": "10138c64eebac94af1cd96e48df32c1c1d28228cebecedc0db4f2e7a1124fb1d",
+      "export_sha256": "f62e046a8988d071da50e1d77901ed4bd037379cd0f96ce2f62a67c3e0b3a6e3",
+      "receipt_path": "<local_build_path>",
+      "lean_exit": 0,
+      "leanchecker_exit": 0,
+      "con_leche_accepted": 44278,
+      "con_ron_accepted": 44278,
+      "nanoda_checked": 46220,
+      "nanoda_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "P1Upgrade.AllPositiveInfimum",
+      "all_five_passed": true,
+      "source_sha256": "a51c5ddb7b139d6b14c601686b65d71b7be734969c1c06357420b54c0b0a53b2",
+      "olean_sha256": "d7fdfb088563ce01a606bd8321cad10dedbce28f0cb7710f96c177c8247e9c0c",
+      "export_sha256": "f4c2d89a6f8d18e2e5ab56e2cc1fe3a919c820d94b06cb5fd6075b538d1466c4",
+      "receipt_path": "<local_build_path>",
+      "lean_exit": 0,
+      "leanchecker_exit": 0,
+      "con_leche_accepted": 47224,
+      "con_ron_accepted": 47224,
+      "nanoda_checked": 49203,
+      "nanoda_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "P1Upgrade.SubmissionBridge",
+      "all_five_passed": true,
+      "source_sha256": "8db174312f075f49c5d3e00bcc70c67d9a7387333868d50e144a0261221e58a4",
+      "olean_sha256": "d0eb0c189aa1d6041ce630b7d3c8cebe6be967bce51c2b8b4db2f06f05a9d33f",
+      "export_sha256": "2554af85c82e6da71be13593c91649329b363a3ab6c0108413ed575aea674d9b",
+      "receipt_path": "<local_build_path>",
+      "lean_exit": 0,
+      "leanchecker_exit": 0,
+      "con_leche_accepted": 53585,
+      "con_ron_accepted": 53585,
+      "nanoda_checked": 55718,
+      "nanoda_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "P1Upgrade.FiniteSharpLower",
+      "all_five_passed": true,
+      "source_sha256": "14b8441d00f6d4545af821434eca389e436fb3456b0fd8632c800bce5b65befe",
+      "olean_sha256": "5db04d81b14db50c0e2dd5fc15c0a359c0b37e4ae742c44e7b0f106188fd03cc",
+      "export_sha256": "3344730cd2573cf00770010533734555cfd6ed2fa69802159d4908853211dc0a",
+      "receipt_path": "<local_build_path>",
+      "lean_exit": 0,
+      "leanchecker_exit": 0,
+      "con_leche_accepted": 44938,
+      "con_ron_accepted": 44938,
+      "nanoda_checked": 46903,
+      "nanoda_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ],
+  "all_modules_passed": true,
+  "utc_end": "2026-11-27T18:32:43.334953+00:00"
+}

@@ -1,0 +1,227 @@
+{
+  "suite": "GeneralFindAllBridge",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "all_five_passed": true,
+  "modules": [
+    {
+      "module": "FindAllLapR",
+      "source_sha256": "c9922d064f4430ef510ef04348f23428c2235edfde0b575262daf7001cbdc72b",
+      "toolchain": "leanprover/lean4:v4.35.0",
+      "targets": [
+        "GroverParallel.up_eq_upB_add_upR",
+        "GroverParallel.johnson_split_BR",
+        "GroverParallel.upRT_upR_comm",
+        "GroverParallel.upR_upB_comm",
+        "GroverParallel.upRT_upB_comm",
+        "GroverParallel.LapR_comm_johnson",
+        "GroverParallel.LapR_comm_gradeG",
+        "GroverParallel.annih_LapR",
+        "GroverParallel.annih_LapR_full",
+        "GroverParallel.betaR_injOn",
+        "GroverParallel.lagrangeProj_mul_self",
+        "GroverParallel.lagrangeProj_mul_ne",
+        "GroverParallel.lagrangeProj_sum",
+        "GroverParallel.lagrangeProj_mul_A",
+        "GroverParallel.upBT_mulVec_sq_le",
+        "GroverParallel.upB_mulVec_sq_le",
+        "GroverParallel.upB_upBT_mulVec_sq_le",
+        "GroverParallel.upRT_mulVec_sq_eq"
+      ],
+      "warnings": "",
+      "all_five_passed": true,
+      "lean": {
+        "exit": 0,
+        "sec": 28.7
+      },
+      "leanchecker": {
+        "exit": 0,
+        "sec": 30.349
+      },
+      "export": {
+        "exit": 0,
+        "sec": 11.055,
+        "bytes": 75119015,
+        "sha256": "d915717a635b95a38885370d660a5dadf62047706e8bf8c74b87cb6ecbe3e4fb"
+      },
+      "con_leche_verified": {
+        "exit": 0,
+        "sec": 6.18,
+        "accepted": 16080
+      },
+      "con_ron_verified": {
+        "exit": 0,
+        "sec": 3.254,
+        "accepted": 16080
+      },
+      "nanoda_bin": {
+        "exit": 0,
+        "sec": 3.431,
+        "checked": 17268,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "unpermitted": []
+      },
+      "utc_completed": "2026-12-02T19:46:22.260279+00:00"
+    },
+    {
+      "module": "FindAllGeneralHY",
+      "source_sha256": "8b18987021fe891227eb512ff19a1cacfe45fc124adb93775af040f30dd5b0fe",
+      "toolchain": "leanprover/lean4:v4.35.0",
+      "targets": [
+        "GroverParallel.YpotC_diag",
+        "GroverParallel.YpotC_sum",
+        "GroverParallel.FLC_lower",
+        "GroverParallel.proj_ip_approx",
+        "GroverParallel.HY_of_real_quad",
+        "GroverParallel.YpotC_N0",
+        "GroverParallel.YpotC_HY_general_explicit",
+        "GroverParallel.YpotC_HY_general"
+      ],
+      "warnings": "",
+      "all_five_passed": true,
+      "lean": {
+        "exit": 0,
+        "sec": 51.08
+      },
+      "leanchecker": {
+        "exit": 0,
+        "sec": 30.357
+      },
+      "export": {
+        "exit": 0,
+        "sec": 11.741,
+        "bytes": 95800843,
+        "sha256": "7532b8d1b6215763823646754feab912516ae993fba95a98963e0b64cf178505"
+      },
+      "con_leche_verified": {
+        "exit": 0,
+        "sec": 8.707,
+        "accepted": 17198
+      },
+      "con_ron_verified": {
+        "exit": 0,
+        "sec": 5.254,
+        "accepted": 17198
+      },
+      "nanoda_bin": {
+        "exit": 0,
+        "sec": 6.076,
+        "checked": 18408,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "unpermitted": []
+      },
+      "utc_completed": "2026-12-02T19:48:15.564695+00:00"
+    },
+    {
+      "module": "FindAllGeneralFloor",
+      "source_sha256": "5bb14af514f968d031eea50df17f496f2f04d094843ac31654e9f75058494be9",
+      "toolchain": "leanprover/lean4:v4.35.0",
+      "targets": [
+        "GroverParallel.hH_multi_nondecomp",
+        "GroverParallel.tridiagQuad_le_of_l2",
+        "GroverParallel.relCost_floor_general_johnson",
+        "GroverParallel.relCost_floor_rational_schur",
+        "GroverParallel.tridiagQuad_abs_le_of_pivot",
+        "GroverParallel.relCost_floor_rational_pivot",
+        "GroverParallel.relCost_floor_allC_from_general",
+        "GroverParallel.relCost_floor_4_4_unconditional",
+        "GroverParallel.relCost_floor_dimer_unconditional"
+      ],
+      "warnings": "",
+      "all_five_passed": true,
+      "lean": {
+        "exit": 0,
+        "sec": 29.296
+      },
+      "leanchecker": {
+        "exit": 0,
+        "sec": 29.968
+      },
+      "export": {
+        "exit": 0,
+        "sec": 23.732,
+        "bytes": 290255165,
+        "sha256": "fd5c5024e641a2f844e9304125527c855370c988bb4f93b540ce4cd3169362d6"
+      },
+      "con_leche_verified": {
+        "exit": 0,
+        "sec": 34.761,
+        "accepted": 42074
+      },
+      "con_ron_verified": {
+        "exit": 0,
+        "sec": 19.56,
+        "accepted": 42074
+      },
+      "nanoda_bin": {
+        "exit": 0,
+        "sec": 26.944,
+        "checked": 43998,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "unpermitted": []
+      },
+      "utc_completed": "2026-12-02T19:51:00.049664+00:00"
+    },
+    {
+      "module": "FindAllConcreteCells",
+      "source_sha256": "fd0cc0f36b54207554f7aa0a4ad410a65384babad6e1f21346f4a46624ef840a",
+      "toolchain": "leanprover/lean4:v4.35.0",
+      "targets": [
+        "GroverParallel.harmonicSqrtSum_le_midpoint_tail",
+        "GroverParallel.relCost_floor_16_16_unconditional",
+        "GroverParallel.ind1024_512_disjoint",
+        "GroverParallel.relCost_floor_1024_512_unconditional"
+      ],
+      "warnings": "",
+      "all_five_passed": true,
+      "lean": {
+        "exit": 0,
+        "sec": 35.102
+      },
+      "leanchecker": {
+        "exit": 0,
+        "sec": 49.762
+      },
+      "export": {
+        "exit": 0,
+        "sec": 22.614,
+        "bytes": 322923390,
+        "sha256": "7323a83f73a6cc11cb736c9610150ec4fb984f8e5620dd8e17024d77dd47098b"
+      },
+      "con_leche_verified": {
+        "exit": 0,
+        "sec": 39.644,
+        "accepted": 45360
+      },
+      "con_ron_verified": {
+        "exit": 0,
+        "sec": 24.254,
+        "accepted": 45360
+      },
+      "nanoda_bin": {
+        "exit": 0,
+        "sec": 32.086,
+        "checked": 47318,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "unpermitted": []
+      },
+      "utc_completed": "2026-12-02T19:54:23.743644+00:00"
+    }
+  ],
+  "utc_completed": "2026-12-02T19:54:23.744119+00:00"
+}

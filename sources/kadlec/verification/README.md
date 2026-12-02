@@ -1,28 +1,54 @@
-# Multi-kernel verification
+# Multi-Kernel Verification (`sources/kadlec/verification/`)
 
-Independent five-checker verification across three distinct Lean 4 kernel lineages
+Verification across five checking paths spanning three distinct Lean 4 kernel lineages
 (`lean 4.35.0`, `leanchecker 4.35.0`, `con-leche --verified`, `con-ron --verified`, and `nanoda_bin`)
-executed on 2 December 2026 against the exact pinned commits in `../lean/README.md` plus our new
-joint core lemma file `../lean/JointFindAllCore.lean`.
+with strictly standard axioms `[Classical.choice, Quot.sound, propext]` (`0` unpermitted axioms,
+`0` static source-scan hits for `sorry`/`admit`/`native_decide`/`unsafe`/`implemented_by`/`ofReduceBool`/custom `axiom`).
 
 ## Verification Scope & Summary
 
-- **Marlon Moenius's pinned source trees (75 modules rebuilt from source, 8 exported dependency closures covering 22 named flagship declarations):**
-  - `doubleMcyber/theorem-s-lean@c31d3895b6db` (20 modules built; 3 export groups covering 10 named declarations): **3 / 3 PASS** across all 5 checkers.
-  - `doubleMcyber/quantum-specs@92742002279b` (`LowerBounds/Grover/*`, 55 modules built; 5 export groups covering 12 named declarations): **5 / 5 PASS** across all 5 checkers.
-- **Joint `Find-All` core formalization (`../lean/JointFindAllCore.lean`, source SHA-256 `4adab766f879...`, 1 module built with `0` warnings; 1 export closure covering 15 named theorems):**
-  - **1 / 1 PASS** across all 5 checkers (covers simultaneous sign-gauge removal, non-spectral all-`(m, k)` block dominance, weighted Schur's test, dimerization, square-root-free rational Schur certification + concrete `(4, 4)` multi-block witness beating `allC` by `> +14.54%`, closed-form `(2, 2)` separation from `allD`, and uniform finite-`N` transfer).
-- **Static source scans & axioms:** `0` `sorry`/`admit`/`native_decide`/`unsafe`/`implemented_by`/`ofReduceBool`/`trustCompiler`/custom `axiom` hits across all 76 verified modules; strictly standard axioms `[Classical.choice, Quot.sound, propext]` only (`0` unpermitted axioms in `nanoda_bin` hard-error mode).
+1. **Marlon Moenius's pinned source trees (75 modules rebuilt from source, 8 export closures, 22 targets):**
+   - `doubleMcyber/theorem-s-lean@c31d3895b6db` (20 modules, 3 export groups, 10 targets): **PASS (5/5)**.
+   - `doubleMcyber/quantum-specs@92742002279b` (`LowerBounds/Grover/*`, 55 modules, 5 export groups, 12 targets): **PASS (5/5)**.
+2. **Joint `Find-All` algebraic core (`../lean/JointFindAllCore.lean`, SHA `4adab766f879`, 15 targets):**
+   - **PASS (5/5)**, `0` warnings.
+3. **General unconditional finite-$N$ `Find-All` bridge (`../lean/findall_bridge/`, 4 modules, 39 targets, against `quantum-specs@9274200`):**
+   - `FindAllLapR` (18 targets), `FindAllGeneralHY` (8 targets), `FindAllGeneralFloor` (9 targets), `FindAllConcreteCells` (4 targets): **4 / 4 PASS (5/5)**, `0` warnings.
+   - Receipts & sanitized checker logs in [`findall_bridge/`](findall_bridge/).
+4. **Kadlec's Find-Any development (`../lean/findany/`, 35 modules):**
+   - `P1Upgrade` (4 modules, 38 targets: `FindAnyAllPos`, `AllPositiveInfimum`, `SubmissionBridge`, `FiniteSharpLower`): **4 / 4 PASS (5/5)** (`P1_ALL_5CHECKER_SUMMARY.json` + per-module `*_VERIFICATION.json`).
+   - Baseline `Track2Grover.FindAnyLowerBound` and `Track2Grover.TighterFindAny`: external `nanoda_bin` + `con-ron --verified` JSON receipts (`external_findany_lowerbound.json`, `external_findany_tighter.json`) plus official Linux `lake comparator`, `leanchecker`, and `#print axioms` logs in [`findany/`](findany/).
 
 ## Environment & Upstream Specification Integrity
 
 - **Toolchain:** `Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)`.
-- **Checkers:** stock `lean`, `leanchecker`, `leanexport`, `con-leche --verified --jobs=1`, `con-ron --verified --jobs=1`, and `nanoda_bin` (`permitted_axioms = [propext, Classical.choice, Quot.sound]`, `unpermitted_axiom_hard_error = true`) from the `leanprover/lean4:v4.35.0` toolchain `bin/` directory.
-- **Execution settings:** Windows 11 x64, single-threaded deterministic execution (`LEAN_NUM_THREADS=1`, `RAYON_NUM_THREADS=1`, `OMP_NUM_THREADS=1`).
-- **Google DeepMind spec identity check:** `quantum-specs@9274200` pins `google-deepmind/formal-quantum-computation` at `a88de8ff65d78af564b2373088ca369dc95f6547` (`discoveries` branch); all `64 / 64` Lean files under `QuantumComputation/` and `QuantumComputationSpecs/` are SHA-256 byte-for-byte identical to upstream `main@489edc7039aa4cdded53724b39ea90e33d2c88b4` (`diffs = []`), and `LowerBounds/Grover/*` imports only `QuantumComputationSpecs.Algorithms.Grover`.
-- **Note on `con-leche`/`con-ron` vs. `nanoda_bin` declaration counts (~4% difference):** Per `con-ron --help`, `con-leche` and `con-ron` count accepted declaration *records* in the `.ndjson` export stream (one per `def`/`theorem`/`opaque`/`axiom`/`inductive`/`quot` record), whereas `nanoda_bin` counts individual *environment constants* (expanding each `inductive` block into its type former, constructors, and recursors, and `quot` into its four constants). Both check the exact same SHA-256-pinned `.ndjson` stream.
+- **Checkers:** stock `lean`, `leanchecker`, `leanexport`, `con-leche --verified --jobs=1`, `con-ron --verified --jobs=1`, and `nanoda_bin` (`permitted_axioms = [propext, Classical.choice, Quot.sound]`, `unpermitted_axiom_hard_error = true`).
+- **Google DeepMind spec identity check:** `quantum-specs@9274200` pins `google-deepmind/formal-quantum-computation` at `a88de8ff65d78af564b2373088ca369dc95f6547`; all `64 / 64` Lean files under `QuantumComputation/` and `QuantumComputationSpecs/` are SHA-256 byte-for-byte identical to upstream `main@489edc7039aa4cdded53724b39ea90e33d2c88b4` (`diffs = []`).
+- **Note on `con-leche`/`con-ron` vs. `nanoda_bin` counts:** `con-leche` and `con-ron` count accepted declaration *records* in the `.ndjson` export stream, whereas `nanoda_bin` counts individual *environment constants* (expanding `inductive` and `quot` blocks). Both check the exact same SHA-256-pinned `.ndjson` export.
 
 ## Export SHA-256 Hashes & Multi-Kernel Counts
+
+### A. Unconditional General Find-All Bridge (`findall_bridge/`)
+
+| Module & Source SHA-256 (prefix) | Targets | `.ndjson` Bytes | Export SHA-256 | `con-leche` / `con-ron` (records) | `nanoda_bin` (constants) | Axioms |
+|---|---:|---:|---|---:|---:|---|
+| `FindAllLapR` (`c9922d06`) | 18 | 75,119,015 | `d915717a635b95a38885370d660a5dadf62047706e8bf8c74b87cb6ecbe3e4fb` | 16,080 | 17,268 | `Classical.choice, Quot.sound, propext` |
+| `FindAllGeneralHY` (`8b189870`) | 8 | 95,800,843 | `7532b8d1b6215763823646754feab912516ae993fba95a98963e0b64cf178505` | 17,198 | 18,408 | `Classical.choice, Quot.sound, propext` |
+| `FindAllGeneralFloor` (`5bb14af5`) | 9 | 290,255,165 | `fd5c5024e641a2f844e9304125527c855370c988bb4f93b540ce4cd3169362d6` | 42,074 | 43,998 | `Classical.choice, Quot.sound, propext` |
+| `FindAllConcreteCells` (`fd0cc0f3`) | 4 | 322,923,390 | `7323a83f73a6cc11cb736c9610150ec4fb984f8e5620dd8e17024d77dd47098b` | 45,360 | 47,318 | `Classical.choice, Quot.sound, propext` |
+
+### B. Kadlec's Find-Any Modules (`findany/`)
+
+| Module & Source SHA-256 (prefix) | Export SHA-256 | `con-leche` / `con-ron` (records) | `nanoda_bin` (constants) | Axioms |
+|---|---|---:|---:|---|
+| `P1Upgrade.FindAnyAllPos` (`a1dfd295`) | `f62e046a8988d071da50e1d77901ed4bd037379cd0f96ce2f62a67c3e0b3a6e3` | 44,278 | 46,220 | `Classical.choice, Quot.sound, propext` |
+| `P1Upgrade.AllPositiveInfimum` (`a51c5ddb`) | `f4c2d89a6f8d18e2e5ab56e2cc1fe3a919c820d94b06cb5fd6075b538d1466c4` | 47,224 | 49,203 | `Classical.choice, Quot.sound, propext` |
+| `P1Upgrade.SubmissionBridge` (`8db17431`) | `2554af85c82e6da71be13593c91649329b363a3ab6c0108413ed575aea674d9b` | 53,585 | 55,718 | `Classical.choice, Quot.sound, propext` |
+| `P1Upgrade.FiniteSharpLower` (`14b8441d`) | `3344730cd2573cf00770010533734555cfd6ed2fa69802159d4908853211dc0a` | 44,938 | 46,903 | `Classical.choice, Quot.sound, propext` |
+| `Track2Grover.FindAnyLowerBound` (baseline) | `377bfd71790bdb728c4be0e9c004b7d19d8a61f26df8773ee0af4e665da712d5` | 47,256 (`con-ron`) | 49,235 | `Classical.choice, Quot.sound, propext` |
+| `Track2Grover.TighterFindAny` (baseline) | `b68f75f0c29070058867c9d90d3806969d771baf106b2611f2bf38737c61db4a` | 44,302 (`con-ron`) | 46,246 | `Classical.choice, Quot.sound, propext` |
+
+### C. Marlon Moenius's Pinned Repos & `JointFindAllCore.lean`
 
 | Source & Pinned Revision | Export Group | Root Module & Named Export Targets | `.ndjson` Bytes | Export SHA-256 | `con-leche` / `con-ron` (records) | `nanoda_bin` (constants) | Axioms |
 |---|---|---|---:|---|---:|---:|---|
@@ -34,26 +60,4 @@ joint core lemma file `../lean/JointFindAllCore.lean`.
 | `quantum-specs@9274200` | `Grover_FindAll_OneSlot_allB` | `LowerBounds.Grover.FindAllOneSlot` (`findAll_floor_FL`, `relCost_floor_allB`) | 349,792,590 | `72fa8a6a6ba888fdce706eacb7920a3ab7623fd99260fce605889e98eb836264` | 51,238 | 53,346 | `Classical.choice, Quot.sound, propext` |
 | `quantum-specs@9274200` | `Grover_FindAll_Slots_allC` | `LowerBounds.Grover.FindAllSlots` (`findAll_floor_FL_m`, `relCost_floor_allC`) | 273,155,796 | `f5d978315642113309ea55359767e1abc074fdfc28b7431fa28e90b0e2bfda6c` | 41,670 | 43,594 | `Classical.choice, Quot.sound, propext` |
 | `quantum-specs@9274200` | `Grover_FindAll_Reveal_allD` | `LowerBounds.Grover.FindAllReveal` (`findAll_floor_reveal`, `relCost_floor_allD`) | 304,120,002 | `0d7dff1e667116224708a0395f606b35014bf25f518d437e351e306877462c4b` | 44,884 | 46,838 | `Classical.choice, Quot.sound, propext` |
-| `../lean/JointFindAllCore.lean` (`4adab76`) | `JointFindAllCore` | `JointFindAllCore` (15 theorems: `signGauge_*`, `all_mk_block_dominance`, `schur_test_*`, `dimer_*`, `rational_schur_*`, `cell_4_4_*`, `cell_2_2_*`, `uniform_finite_N_transfer`, `asymptotic_relCost_le_of_eps`) | 75,684,639 | `8db103397e2e796d02af351fb8f4e930c1cf5b9aa0bb5a410534de62c0a02581` | 16,116 | 17,326 | `Classical.choice, Quot.sound, propext` |
-
-## Receipt Files (`<repo>-<commit>-<checker>.txt`)
-
-- **`theorem-s-lean` (`c31d3895b6db`):**
-  - `theorem-s-lean-c31d389-lean.txt`
-  - `theorem-s-lean-c31d389-leanchecker.txt`
-  - `theorem-s-lean-c31d389-con-leche.txt`
-  - `theorem-s-lean-c31d389-con-ron.txt`
-  - `theorem-s-lean-c31d389-nanoda.txt` (includes pretty-printed target signatures & axiom declarations)
-- **`quantum-specs` (`92742002279b`, `LowerBounds/Grover/*`):**
-  - `quantum-specs-9274200-lean.txt`
-  - `quantum-specs-9274200-leanchecker.txt`
-  - `quantum-specs-9274200-con-leche.txt`
-  - `quantum-specs-9274200-con-ron.txt`
-  - `quantum-specs-9274200-nanoda.txt` (includes pretty-printed target signatures & axiom declarations)
-- **`../lean/JointFindAllCore.lean` (source SHA-256 prefix `4adab76`):**
-  - `joint-find-all-core-4adab76-lean.txt`
-  - `joint-find-all-core-4adab76-leanchecker.txt`
-  - `joint-find-all-core-4adab76-con-leche.txt`
-  - `joint-find-all-core-4adab76-con-ron.txt`
-  - `joint-find-all-core-4adab76-nanoda.txt` (includes pretty-printed target signatures & axiom declarations)
-- **Machine-readable summaries:** `MARLON_5CHECK_MASTER_SUMMARY.json`, `JointFindAllCore_5CHECK_RECEIPT.json`
+| `../lean/JointFindAllCore.lean` (`4adab76`) | `JointFindAllCore` | `JointFindAllCore` (15 theorems) | 75,684,639 | `8db103397e2e796d02af351fb8f4e930c1cf5b9aa0bb5a410534de62c0a02581` | 16,116 | 17,326 | `Classical.choice, Quot.sound, propext` |

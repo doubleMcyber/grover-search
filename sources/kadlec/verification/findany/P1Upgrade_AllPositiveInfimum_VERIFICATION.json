@@ -1,0 +1,135 @@
+{
+  "module": "P1Upgrade.AllPositiveInfimum",
+  "source_path": "lean/p1_upgrade/P1Upgrade/AllPositiveInfimum.lean",
+  "olean_path": "lean/p1_upgrade/P1Upgrade/AllPositiveInfimum.olean",
+  "exported_targets": [
+    "P1Upgrade.AllPositiveInfimum.arbitrarily_close_all_pos",
+    "P1Upgrade.AllPositiveInfimum.exact_infimum_all_pos"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "utc_start": "2026-11-27T18:13:01.154203+00:00",
+  "lean_num_threads": 1,
+  "tools": {
+    "lean": {
+      "path": "<local_build_path>",
+      "sha256": "ec7a472d1c12a09b0c0c718f7427c2be527b3f5f07810fdbe076c2507c7a91ea"
+    },
+    "leanchecker": {
+      "path": "<local_build_path>",
+      "sha256": "9ef6baeb28d5e28897d5ed6dddd60ff81e511d97374013ece435dff38e9e0137"
+    },
+    "leanexport": {
+      "path": "<local_build_path>",
+      "sha256": "bda24bb3fafaf299ba472f944942d6293294b76559fafc9f166badd7c0f981b3"
+    },
+    "con-leche": {
+      "path": "<local_build_path>",
+      "sha256": "4b7ba57f7e4f50afb21374a4f8f980fe0c8d347fde91a1f70e0462749014baa0"
+    },
+    "con-ron": {
+      "path": "<local_build_path>",
+      "sha256": "4e351dd1d556da22efb44c17be30e3ff3900780730ce642ee007d1416d332d40"
+    },
+    "nanoda_bin": {
+      "path": "<local_build_path>",
+      "sha256": "de57d9dd7f647eb57398bc3dab4dcaa1d64f961f3f49964d5455fbddc73b35a8"
+    }
+  },
+  "static_audit": {
+    "source_lines": 49,
+    "source_bytes": 2309,
+    "source_sha256": "a51c5ddb7b139d6b14c601686b65d71b7be734969c1c06357420b54c0b0a53b2",
+    "forbidden_hits": {},
+    "clean": true
+  },
+  "lean": {
+    "exit": 0,
+    "sec": 117.068,
+    "stdout": "'P1Upgrade.AllPositiveInfimum.arbitrarily_close_all_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P1Upgrade.AllPositiveInfimum.exact_infimum_all_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "stderr": "",
+    "axiom_audit": {
+      "axioms_by_decl": {
+        "P1Upgrade.AllPositiveInfimum.arbitrarily_close_all_pos": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "P1Upgrade.AllPositiveInfimum.exact_infimum_all_pos": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "unpermitted_axioms": [],
+      "clean": true
+    },
+    "olean_sha256": "d7fdfb088563ce01a606bd8321cad10dedbce28f0cb7710f96c177c8247e9c0c",
+    "olean_bytes": 179768
+  },
+  "leanchecker": {
+    "exit": 0,
+    "sec": 41.4,
+    "stdout_lines": 1,
+    "stdout_tail": "replaying P1Upgrade.AllPositiveInfimum\n",
+    "stderr": "",
+    "stdout_sha256": "be235d229a69463c82b2164ae504922e7d59d16010989cca363dd004bb633e70"
+  },
+  "export": {
+    "exit": 0,
+    "sec": 23.168,
+    "path": "<local_build_path>",
+    "bytes": 337086958,
+    "stderr": "",
+    "sha256": "f4c2d89a6f8d18e2e5ab56e2cc1fe3a919c820d94b06cb5fd6075b538d1466c4",
+    "header": {
+      "meta": {
+        "exporter": {
+          "name": "lean4export",
+          "version": "3.1.0"
+        },
+        "format": {
+          "version": "3.1.0"
+        },
+        "lean": {
+          "githash": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+          "version": "4.35.0"
+        }
+      }
+    },
+    "lines": 6281838
+  },
+  "con_leche_verified": {
+    "exit": 0,
+    "sec": 39.217,
+    "accepted_declarations": 47224,
+    "stdout": "con-leche: accepted 47224 declarations (--verified)\n",
+    "stderr": ""
+  },
+  "con_ron_verified": {
+    "exit": 0,
+    "sec": 23.592,
+    "accepted_declarations": 47224,
+    "stdout": "con-ron: accepted 47224 declarations (--verified)\n",
+    "stderr": ""
+  },
+  "nanoda_bin": {
+    "exit": 0,
+    "sec": 33.567,
+    "checked_declarations": 49203,
+    "success_line": "Checked 49203 declarations with no errors",
+    "axioms_printed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "unpermitted_axioms": [],
+    "stdout_sha256": "9577ec7a454aaf65e64c9cd92948a2bba9e181d4949eb1f32cddf39488c59afb",
+    "stderr": ""
+  },
+  "all_five_passed": true,
+  "utc_end": "2026-11-27T18:18:46.453553+00:00"
+}

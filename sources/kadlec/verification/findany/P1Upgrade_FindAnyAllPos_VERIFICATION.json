@@ -1,0 +1,153 @@
+{
+  "module": "P1Upgrade.FindAnyAllPos",
+  "source_path": "lean/p1_upgrade/P1Upgrade/FindAnyAllPos.lean",
+  "olean_path": "lean/p1_upgrade/P1Upgrade/FindAnyAllPos.olean",
+  "exported_targets": [
+    "P1Upgrade.FindAnyAllPos.correctness_of_pos",
+    "P1Upgrade.FindAnyAllPos.rel_cost_of_margin_of_pos",
+    "P1Upgrade.FindAnyAllPos.correctness",
+    "P1Upgrade.FindAnyAllPos.rel_cost_of_margin",
+    "P1Upgrade.FindAnyAllPos.rel_cost"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "utc_start": "2026-11-27T18:03:56.127411+00:00",
+  "lean_num_threads": 1,
+  "tools": {
+    "lean": {
+      "path": "<local_build_path>",
+      "sha256": "ec7a472d1c12a09b0c0c718f7427c2be527b3f5f07810fdbe076c2507c7a91ea"
+    },
+    "leanchecker": {
+      "path": "<local_build_path>",
+      "sha256": "9ef6baeb28d5e28897d5ed6dddd60ff81e511d97374013ece435dff38e9e0137"
+    },
+    "leanexport": {
+      "path": "<local_build_path>",
+      "sha256": "bda24bb3fafaf299ba472f944942d6293294b76559fafc9f166badd7c0f981b3"
+    },
+    "con-leche": {
+      "path": "<local_build_path>",
+      "sha256": "4b7ba57f7e4f50afb21374a4f8f980fe0c8d347fde91a1f70e0462749014baa0"
+    },
+    "con-ron": {
+      "path": "<local_build_path>",
+      "sha256": "4e351dd1d556da22efb44c17be30e3ff3900780730ce642ee007d1416d332d40"
+    },
+    "nanoda_bin": {
+      "path": "<local_build_path>",
+      "sha256": "de57d9dd7f647eb57398bc3dab4dcaa1d64f961f3f49964d5455fbddc73b35a8"
+    }
+  },
+  "static_audit": {
+    "source_lines": 1543,
+    "source_bytes": 77185,
+    "source_sha256": "a1dfd295784cc1dd48c5a58ab596d257929e6c6f8ee5eb8bc736691f00270b76",
+    "forbidden_hits": {},
+    "clean": true
+  },
+  "lean": {
+    "exit": 0,
+    "sec": 67.343,
+    "stdout": "'P1Upgrade.FindAnyAllPos.correctness_of_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P1Upgrade.FindAnyAllPos.rel_cost_of_margin_of_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P1Upgrade.FindAnyAllPos.correctness' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P1Upgrade.FindAnyAllPos.rel_cost_of_margin' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P1Upgrade.FindAnyAllPos.rel_cost' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "stderr": "",
+    "axiom_audit": {
+      "axioms_by_decl": {
+        "P1Upgrade.FindAnyAllPos.correctness_of_pos": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "P1Upgrade.FindAnyAllPos.rel_cost_of_margin_of_pos": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "P1Upgrade.FindAnyAllPos.correctness": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "P1Upgrade.FindAnyAllPos.rel_cost_of_margin": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "P1Upgrade.FindAnyAllPos.rel_cost": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "unpermitted_axioms": [],
+      "clean": true
+    },
+    "olean_sha256": "10138c64eebac94af1cd96e48df32c1c1d28228cebecedc0db4f2e7a1124fb1d",
+    "olean_bytes": 167944
+  },
+  "leanchecker": {
+    "exit": 0,
+    "sec": 263.825,
+    "stdout_lines": 1,
+    "stdout_tail": "replaying P1Upgrade.FindAnyAllPos\n",
+    "stderr": "",
+    "stdout_sha256": "b8a3a29d80b3b85e5a47898b42c78a040f4cb27126667047af2cc8e0c8cc678f"
+  },
+  "export": {
+    "exit": 0,
+    "sec": 24.91,
+    "path": "<local_build_path>",
+    "bytes": 300576751,
+    "stderr": "",
+    "sha256": "f62e046a8988d071da50e1d77901ed4bd037379cd0f96ce2f62a67c3e0b3a6e3",
+    "header": {
+      "meta": {
+        "exporter": {
+          "name": "lean4export",
+          "version": "3.1.0"
+        },
+        "format": {
+          "version": "3.1.0"
+        },
+        "lean": {
+          "githash": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+          "version": "4.35.0"
+        }
+      }
+    },
+    "lines": 5590307
+  },
+  "con_leche_verified": {
+    "exit": 0,
+    "sec": 33.831,
+    "accepted_declarations": 44278,
+    "stdout": "con-leche: accepted 44278 declarations (--verified)\n",
+    "stderr": ""
+  },
+  "con_ron_verified": {
+    "exit": 0,
+    "sec": 19.253,
+    "accepted_declarations": 44278,
+    "stdout": "con-ron: accepted 44278 declarations (--verified)\n",
+    "stderr": ""
+  },
+  "nanoda_bin": {
+    "exit": 0,
+    "sec": 28.53,
+    "checked_declarations": 46220,
+    "success_line": "Checked 46220 declarations with no errors",
+    "axioms_printed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "unpermitted_axioms": [],
+    "stdout_sha256": "8df9c5804b9afed4cf3c2c80ffaeeef5ef883f50d4a8ca255204673b5e25bc06",
+    "stderr": ""
+  },
+  "all_five_passed": true,
+  "utc_end": "2026-11-27T18:13:01.141913+00:00"
+}
