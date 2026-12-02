@@ -1,0 +1,146 @@
+theorem GroverParallel.hH_multi_nondecomp :
+  forall {n m k Q : Nat} (Y : GroverParallel.KSet n k → GroverParallel.KSet n k → Real),
+  (forall (B : Finset (Fin (HPow.hPow (OfNat.ofNat 2) n))),
+    LE.le (Finset.card B) m → GroverParallel.HY Y
+      (fun (S : GroverParallel.KSet n k) =>
+      HPow.hPow (Neg.neg (OfNat.ofNat 1)) (Finset.card (Inter.inter (Subtype.val S) B)))) →
+  (forall (c : Nat) (r : QRegister (HMul.hMul (HAdd.hAdd n (OfNat.ofNat 1)) m) Q)
+    (v : GroverParallel.KSet n k → Fin (HPow.hPow (OfNat.ofNat 2) Q) → Complex),
+  LE.le
+    (HSub.hSub (GroverParallel.gramY Y v)
+      (GroverParallel.gramY Y
+        (fun (S : GroverParallel.KSet n k) => Matrix.mulVec (GroverParallel.GK n m k Q S c r) (v S))))
+    (Finset.sum Finset.univ (fun (S : GroverParallel.KSet n k) => GroverLowerBound.nsq (v S)))) :=
+  _
+
+theorem GroverParallel.tridiagQuad_le_of_l2 (L : Nat) (y : Nat → Real) (M : Real) (hM : LE.le (OfNat.ofNat 0) M)
+  (hl2 :
+    (forall (x : Fin (HAdd.hAdd L (OfNat.ofNat 1)) → Real),
+    LE.le (JointFindAllCore.sqNorm (JointFindAllCore.tridiagApply L y x))
+      (HMul.hMul (HPow.hPow M (OfNat.ofNat 2)) (JointFindAllCore.sqNorm x))))
+  (x : Fin (HAdd.hAdd L (OfNat.ofNat 1)) → Real) :
+  LE.le (abs (JointFindAllCore.tridiagQuad L y x)) (HMul.hMul M (JointFindAllCore.sqNorm x)) :=
+  _
+
+theorem GroverParallel.relCost_floor_general_johnson (F : GroverParallel.FindAllFiller)
+  (hF : GroverParallel.SolvesFindAll F) (m k : Nat) (hm : LE.le (OfNat.ofNat 1) m) (hk : LE.le (OfNat.ofNat 1) k)
+  (hcell : Eq (GroverParallel.FindAllFiller.cells F m k) Bool.true) (c : Nat → Real)
+  (hc : (forall (r : Nat), LT.lt r k → LE.le (OfNat.ofNat 0) (c r)))
+  (hnorm :
+    (forall (b : Nat),
+    LT.lt b k → (forall (z : Fin (HAdd.hAdd (Min.min m (HSub.hSub k b)) (OfNat.ofNat 1)) → Real),
+    LE.le
+      (abs
+        (JointFindAllCore.tridiagQuad (Min.min m (HSub.hSub k b))
+          (fun (t : Nat) => HMul.hMul (c (HAdd.hAdd b t)) (JointFindAllCore.spinWeight m t)) z))
+      (JointFindAllCore.sqNorm z)))) :
+  LE.le
+    (HDiv.hDiv
+      (Finset.sum (Finset.range k)
+        (fun (r : Nat) =>
+        HDiv.hDiv (c r) (HMul.hMul (OfNat.ofNat 2) (Real.sqrt (HSub.hSub (Nat.cast k) (Nat.cast r))))))
+      (HDiv.hDiv (HMul.hMul (HDiv.hDiv Real.pi (OfNat.ofNat 4)) (QuantumComputation.Specs.groverHarmonicSqrtSum k))
+        (Real.sqrt (Nat.cast m)))) (NNRat.cast (GroverParallel.FindAllFiller.relCost F m k)) :=
+  _
+
+theorem GroverParallel.relCost_floor_rational_schur (F : GroverParallel.FindAllFiller)
+  (hF : GroverParallel.SolvesFindAll F) (m k : Nat) (hm : LE.le (OfNat.ofNat 1) m) (hk : LE.le (OfNat.ofNat 1) k)
+  (hcell : Eq (GroverParallel.FindAllFiller.cells F m k) Bool.true) (c : Nat → Real)
+  (hc : (forall (r : Nat), LT.lt r k → LE.le (OfNat.ofNat 0) (c r))) (μ : Nat → Nat → Real)
+  (hμ :
+    (forall (b : Nat),
+    LT.lt b k → (forall (t : Nat),
+    LT.lt t (Min.min m (HSub.hSub k b)) → LT.lt (OfNat.ofNat 0) (μ b t))))
+  (hrow :
+    (forall (b : Nat),
+    LT.lt b k → (forall (i : Fin (HAdd.hAdd (Min.min m (HSub.hSub k b)) (OfNat.ofNat 1))),
+    LE.le
+      (HAdd.hAdd
+        (ite (LT.lt (OfNat.ofNat 0) (Fin.val i))
+          (HDiv.hDiv (HMul.hMul (abs (c (HAdd.hAdd b (HSub.hSub (Fin.val i) (OfNat.ofNat 1))))) (Nat.cast (Fin.val i)))
+            (μ b (HSub.hSub (Fin.val i) (OfNat.ofNat 1)))) (OfNat.ofNat 0))
+        (ite (LT.lt (Fin.val i) (Min.min m (HSub.hSub k b)))
+          (HMul.hMul (HMul.hMul (abs (c (HAdd.hAdd b (Fin.val i)))) (Nat.cast (HSub.hSub m (Fin.val i))))
+            (μ b (Fin.val i))) (OfNat.ofNat 0))) (OfNat.ofNat 1)))) :
+  LE.le
+    (HDiv.hDiv
+      (Finset.sum (Finset.range k)
+        (fun (r : Nat) =>
+        HDiv.hDiv (c r) (HMul.hMul (OfNat.ofNat 2) (Real.sqrt (HSub.hSub (Nat.cast k) (Nat.cast r))))))
+      (HDiv.hDiv (HMul.hMul (HDiv.hDiv Real.pi (OfNat.ofNat 4)) (QuantumComputation.Specs.groverHarmonicSqrtSum k))
+        (Real.sqrt (Nat.cast m)))) (NNRat.cast (GroverParallel.FindAllFiller.relCost F m k)) :=
+  _
+
+theorem GroverParallel.tridiagQuad_abs_le_of_pivot (L : Nat) (y p : Nat → Real) (M : Real)
+  (hp0 : LE.le (p (OfNat.ofNat 0)) M) (hp_pos : (forall (t : Nat), LT.lt t L → LT.lt (OfNat.ofNat 0) (p t)))
+  (hpL : LE.le (OfNat.ofNat 0) (p L))
+  (hstep :
+    (forall (t : Nat),
+    LT.lt t L → LE.le (HPow.hPow (y t) (OfNat.ofNat 2))
+      (HMul.hMul (p t) (HSub.hSub M (p (HAdd.hAdd t (OfNat.ofNat 1)))))))
+  (z : Fin (HAdd.hAdd L (OfNat.ofNat 1)) → Real) :
+  LE.le (abs (JointFindAllCore.tridiagQuad L y z)) (HMul.hMul M (JointFindAllCore.sqNorm z)) :=
+  _
+
+theorem GroverParallel.relCost_floor_rational_pivot (F : GroverParallel.FindAllFiller)
+  (hF : GroverParallel.SolvesFindAll F) (m k : Nat) (hm : LE.le (OfNat.ofNat 1) m) (hk : LE.le (OfNat.ofNat 1) k)
+  (hcell : Eq (GroverParallel.FindAllFiller.cells F m k) Bool.true) (c : Nat → Real)
+  (hc : (forall (r : Nat), LT.lt r k → LE.le (OfNat.ofNat 0) (c r))) (M : Real) (hM : LT.lt (OfNat.ofNat 0) M)
+  (p : Nat → Nat → Real) (hp0 : (forall (b : Nat), LT.lt b k → LE.le (p b (OfNat.ofNat 0)) M))
+  (hp_pos :
+    (forall (b : Nat),
+    LT.lt b k → (forall (t : Nat),
+    LT.lt t (Min.min m (HSub.hSub k b)) → LT.lt (OfNat.ofNat 0) (p b t))))
+  (hpL : (forall (b : Nat), LT.lt b k → LE.le (OfNat.ofNat 0) (p b (Min.min m (HSub.hSub k b)))))
+  (hstep :
+    (forall (b : Nat),
+    LT.lt b k → (forall (t : Nat),
+    LT.lt t (Min.min m (HSub.hSub k b)) → LE.le
+      (HMul.hMul (HPow.hPow (c (HAdd.hAdd b t)) (OfNat.ofNat 2))
+        (HMul.hMul (Nat.cast (HAdd.hAdd t (OfNat.ofNat 1))) (Nat.cast (HSub.hSub m t))))
+      (HMul.hMul (p b t) (HSub.hSub M (p b (HAdd.hAdd t (OfNat.ofNat 1)))))))) :
+  LE.le
+    (HDiv.hDiv
+      (Finset.sum (Finset.range k)
+        (fun (r : Nat) =>
+        HDiv.hDiv (c r) (HMul.hMul (OfNat.ofNat 2) (Real.sqrt (HSub.hSub (Nat.cast k) (Nat.cast r))))))
+      (HMul.hMul M
+        (HDiv.hDiv (HMul.hMul (HDiv.hDiv Real.pi (OfNat.ofNat 4)) (QuantumComputation.Specs.groverHarmonicSqrtSum k))
+          (Real.sqrt (Nat.cast m))))) (NNRat.cast (GroverParallel.FindAllFiller.relCost F m k)) :=
+  _
+
+theorem GroverParallel.relCost_floor_allC_from_general : GroverParallel.RelCostFloorAllC := _
+
+theorem GroverParallel.relCost_floor_4_4_unconditional (F : GroverParallel.FindAllFiller)
+  (hF : GroverParallel.SolvesFindAll F)
+  (hcell : Eq (GroverParallel.FindAllFiller.cells F (OfNat.ofNat 4) (OfNat.ofNat 4)) Bool.true) :
+  LT.lt (HMul.hMul (HDiv.hDiv (OfNat.ofNat 11454) (OfNat.ofNat 10000)) (HDiv.hDiv (OfNat.ofNat 1) Real.pi))
+    (NNRat.cast (GroverParallel.FindAllFiller.relCost F (OfNat.ofNat 4) (OfNat.ofNat 4))) :=
+  _
+
+theorem GroverParallel.relCost_floor_dimer_unconditional (F : GroverParallel.FindAllFiller)
+  (hF : GroverParallel.SolvesFindAll F) (m k : Nat) (hm : LE.le (OfNat.ofNat 1) m) (hk : LE.le (OfNat.ofNat 1) k)
+  (hkm : LE.le (HMul.hMul (OfNat.ofNat 2) k) (HAdd.hAdd m (OfNat.ofNat 2)))
+  (hcell : Eq (GroverParallel.FindAllFiller.cells F m k) Bool.true) (ind : Nat → Bool)
+  (hdisj : (forall (r : Nat), Eq (Bool.and (ind r) (ind (HAdd.hAdd r (OfNat.ofNat 1)))) Bool.false)) :
+  LE.le
+    (HDiv.hDiv
+      (Finset.sum (Finset.range k)
+        (fun (r : Nat) =>
+        ite (Eq (ind r) Bool.true)
+          (HDiv.hDiv (OfNat.ofNat 1)
+            (HMul.hMul (OfNat.ofNat 2)
+              (Real.sqrt
+                (HMul.hMul (HSub.hSub (Nat.cast k) (Nat.cast r))
+                  (HMul.hMul (Nat.cast (HAdd.hAdd r (OfNat.ofNat 1))) (Nat.cast (HSub.hSub m r))))))) (OfNat.ofNat 0)))
+      (HDiv.hDiv (HMul.hMul (HDiv.hDiv Real.pi (OfNat.ofNat 4)) (QuantumComputation.Specs.groverHarmonicSqrtSum k))
+        (Real.sqrt (Nat.cast m)))) (NNRat.cast (GroverParallel.FindAllFiller.relCost F m k)) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 43998 declarations with no errors

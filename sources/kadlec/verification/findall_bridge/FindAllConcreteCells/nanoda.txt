@@ -1,0 +1,35 @@
+theorem GroverParallel.harmonicSqrtSum_le_midpoint_tail (M k : Nat) (hMk : LE.le M k) :
+  LE.le (QuantumComputation.Specs.groverHarmonicSqrtSum k)
+    (HAdd.hAdd (QuantumComputation.Specs.groverHarmonicSqrtSum M)
+      (HMul.hMul (OfNat.ofNat 2)
+        (HSub.hSub (Real.sqrt (HAdd.hAdd (Nat.cast k) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2))))
+          (Real.sqrt (HAdd.hAdd (Nat.cast M) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2))))))) :=
+  _
+
+theorem GroverParallel.relCost_floor_16_16_unconditional (F : GroverParallel.FindAllFiller)
+  (hF : GroverParallel.SolvesFindAll F)
+  (hcell : Eq (GroverParallel.FindAllFiller.cells F (OfNat.ofNat 16) (OfNat.ofNat 16)) Bool.true) :
+  LT.lt
+    (HMul.hMul (HDiv.hDiv (OfNat.ofNat 11774) (OfNat.ofNat 10000))
+      (HDiv.hDiv (HDiv.hDiv (OfNat.ofNat 2) Real.pi) (Real.sqrt (OfNat.ofNat 16))))
+    (NNRat.cast (GroverParallel.FindAllFiller.relCost F (OfNat.ofNat 16) (OfNat.ofNat 16))) :=
+  _
+
+theorem GroverParallel.ind1024_512_disjoint (r : Nat) :
+  Eq (Bool.and (GroverParallel.ind1024_512 r) (GroverParallel.ind1024_512 (HAdd.hAdd r (OfNat.ofNat 1)))) Bool.false :=
+  _
+
+theorem GroverParallel.relCost_floor_1024_512_unconditional (F : GroverParallel.FindAllFiller)
+  (hF : GroverParallel.SolvesFindAll F)
+  (hcell : Eq (GroverParallel.FindAllFiller.cells F (OfNat.ofNat 1024) (OfNat.ofNat 512)) Bool.true) :
+  LT.lt (HDiv.hDiv (OfNat.ofNat 26229) (OfNat.ofNat 1000000))
+    (NNRat.cast (GroverParallel.FindAllFiller.relCost F (OfNat.ofNat 1024) (OfNat.ofNat 512))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 47318 declarations with no errors

@@ -1,0 +1,199 @@
+theorem GroverParallel.up_eq_upB_add_upR.{u_1} :
+  forall {α : Type u_1} [inst._@.FindAllLapR.1262021272._hygCtx._hyg.3 : DecidableEq α] (B : Finset α) (r : Nat),
+  Eq (GroverParallel.up α r) (HAdd.hAdd (GroverParallel.upB α B r) (GroverParallel.upR α B r)) :=
+  _
+
+theorem GroverParallel.johnson_split_BR.{u_1} :
+  forall {α : Type u_1} [inst._@.FindAllLapR.612261740._hygCtx._hyg.3 : DecidableEq α]
+    [inst._@.FindAllLapR.612261740._hygCtx._hyg.6 : Fintype α] (B : Finset α) (r : Nat),
+  Eq (GroverParallel.johnson α (HAdd.hAdd r (OfNat.ofNat 1)))
+    (HSub.hSub
+      (HAdd.hAdd
+        (HAdd.hAdd
+          (HAdd.hAdd (HMul.hMul (GroverParallel.upB α B r) (Matrix.transpose (GroverParallel.upB α B r)))
+            (HMul.hMul (GroverParallel.upR α B r) (Matrix.transpose (GroverParallel.upR α B r))))
+          (HMul.hMul (GroverParallel.upB α B r) (Matrix.transpose (GroverParallel.upR α B r))))
+        (HMul.hMul (GroverParallel.upR α B r) (Matrix.transpose (GroverParallel.upB α B r))))
+      (HSMul.hSMul (HAdd.hAdd (Nat.cast r) (OfNat.ofNat 1)) (OfNat.ofNat 1))) :=
+  _
+
+theorem GroverParallel.upRT_upR_comm.{u_1} :
+  forall {α : Type u_1} [inst._@.FindAllLapR.2233354809._hygCtx._hyg.3 : DecidableEq α]
+    [inst._@.FindAllLapR.2233354809._hygCtx._hyg.6 : Fintype α] (B : Finset α) (r : Nat),
+  Eq
+    (HSub.hSub
+      (HMul.hMul (Matrix.transpose (GroverParallel.upR α B (HAdd.hAdd r (OfNat.ofNat 1))))
+        (GroverParallel.upR α B (HAdd.hAdd r (OfNat.ofNat 1))))
+      (HMul.hMul (GroverParallel.upR α B r) (Matrix.transpose (GroverParallel.upR α B r))))
+    (Matrix.diagonal
+      (fun (S : GroverParallel.lev α (HAdd.hAdd r (OfNat.ofNat 1))) =>
+      HSub.hSub (Nat.cast (HSub.hSub (Fintype.card α) (Finset.card B)))
+        (HMul.hMul (OfNat.ofNat 2) (Nat.cast (GroverParallel.uCard B S))))) :=
+  _
+
+theorem GroverParallel.upR_upB_comm.{u_1} :
+  forall {α : Type u_1} [inst._@.FindAllLapR.2870508660._hygCtx._hyg.3 : DecidableEq α]
+    [inst._@.FindAllLapR.2870508660._hygCtx._hyg.6 : Fintype α] (B : Finset α) (r : Nat),
+  Eq (HMul.hMul (GroverParallel.upR α B (HAdd.hAdd r (OfNat.ofNat 1))) (GroverParallel.upB α B r))
+    (HMul.hMul (GroverParallel.upB α B (HAdd.hAdd r (OfNat.ofNat 1))) (GroverParallel.upR α B r)) :=
+  _
+
+theorem GroverParallel.upRT_upB_comm.{u_1} :
+  forall {α : Type u_1} [inst._@.FindAllLapR.412207264._hygCtx._hyg.3 : DecidableEq α]
+    [inst._@.FindAllLapR.412207264._hygCtx._hyg.6 : Fintype α] (B : Finset α) (r : Nat),
+  Eq
+    (HMul.hMul (Matrix.transpose (GroverParallel.upR α B (HAdd.hAdd r (OfNat.ofNat 1))))
+      (GroverParallel.upB α B (HAdd.hAdd r (OfNat.ofNat 1))))
+    (HMul.hMul (GroverParallel.upB α B r) (Matrix.transpose (GroverParallel.upR α B r))) :=
+  _
+
+theorem GroverParallel.LapR_comm_johnson.{u_1} :
+  forall {α : Type u_1} [inst._@.FindAllLapR.2336557009._hygCtx._hyg.3 : DecidableEq α]
+    [inst._@.FindAllLapR.2336557009._hygCtx._hyg.6 : Fintype α] (B : Finset α) (r : Nat),
+  Eq
+    (HMul.hMul (GroverParallel.LapR α B (HAdd.hAdd r (OfNat.ofNat 1)))
+      (GroverParallel.johnson α (HAdd.hAdd r (OfNat.ofNat 1))))
+    (HMul.hMul (GroverParallel.johnson α (HAdd.hAdd r (OfNat.ofNat 1)))
+      (GroverParallel.LapR α B (HAdd.hAdd r (OfNat.ofNat 1)))) :=
+  _
+
+theorem GroverParallel.LapR_comm_gradeG.{u_1} :
+  forall {α : Type u_1} [inst._@.FindAllLapR.3397876322._hygCtx._hyg.3 : DecidableEq α]
+    [inst._@.FindAllLapR.3397876322._hygCtx._hyg.6 : Fintype α] (B : Finset α) (r t : Nat),
+  Eq (HMul.hMul (GroverParallel.LapR α B r) (GroverParallel.gradeG α B r t))
+    (HMul.hMul (GroverParallel.gradeG α B r t) (GroverParallel.LapR α B r)) :=
+  _
+
+theorem GroverParallel.annih_LapR.{u_1} :
+  forall {α : Type u_1} [inst._@.FindAllLapR.1547597970._hygCtx._hyg.3 : DecidableEq α]
+    [inst._@.FindAllLapR.1547597970._hygCtx._hyg.6 : Fintype α] (B : Finset α) (r t : Nat),
+  LE.le t r → Eq
+    (HMul.hMul
+      (DFunLike.coe (Polynomial.aeval (GroverParallel.LapR α B r))
+        (Finset.prod (Finset.range (HAdd.hAdd (HSub.hSub r t) (OfNat.ofNat 1)))
+          (fun (b : Nat) =>
+          HSub.hSub Polynomial.X
+            (DFunLike.coe Polynomial.C (GroverParallel.betaR (HSub.hSub (Fintype.card α) (Finset.card B)) b)))))
+      (GroverParallel.gradeG α B r t)) (OfNat.ofNat 0) :=
+  _
+
+theorem GroverParallel.annih_LapR_full.{u_1} :
+  forall {α : Type u_1} [inst._@.FindAllLapR.564337711._hygCtx._hyg.3 : DecidableEq α]
+    [inst._@.FindAllLapR.564337711._hygCtx._hyg.6 : Fintype α] (B : Finset α) (r : Nat),
+  Eq
+    (DFunLike.coe (Polynomial.aeval (GroverParallel.LapR α B r))
+      (Finset.prod (Finset.range (HAdd.hAdd r (OfNat.ofNat 1)))
+        (fun (b : Nat) =>
+        HSub.hSub Polynomial.X
+          (DFunLike.coe Polynomial.C (GroverParallel.betaR (HSub.hSub (Fintype.card α) (Finset.card B)) b)))))
+    (OfNat.ofNat 0) :=
+  _
+
+theorem GroverParallel.betaR_injOn (M K : Nat) (hM : LE.le (HMul.hMul (OfNat.ofNat 2) K) M) :
+  Set.InjOn (GroverParallel.betaR M) (SetLike.coe (Finset.range (HAdd.hAdd K (OfNat.ofNat 1)))) :=
+  _
+
+theorem GroverParallel.lagrangeProj_mul_self.{u_2} :
+  forall {ι : Type u_2} [inst._@.FindAllLapR.239358553._hygCtx._hyg.10 : Fintype ι]
+    [inst._@.FindAllLapR.239358553._hygCtx._hyg.13 : DecidableEq ι] (A : Matrix ι ι Real) (s : Finset Nat)
+    (f : Nat → Real),
+  Set.InjOn f (SetLike.coe s) → Eq
+      (DFunLike.coe (Polynomial.aeval A)
+        (Finset.prod s (fun (j : Nat) => HSub.hSub Polynomial.X (DFunLike.coe Polynomial.C (f j))))) (OfNat.ofNat 0) →
+  (forall {i : Nat},
+  Membership.mem s i → Eq (HMul.hMul (GroverParallel.lagrangeProj A s f i) (GroverParallel.lagrangeProj A s f i))
+    (GroverParallel.lagrangeProj A s f i)) :=
+  _
+
+theorem GroverParallel.lagrangeProj_mul_ne.{u_2} :
+  forall {ι : Type u_2} [inst._@.FindAllLapR.3935600526._hygCtx._hyg.10 : Fintype ι]
+    [inst._@.FindAllLapR.3935600526._hygCtx._hyg.13 : DecidableEq ι] (A : Matrix ι ι Real) (s : Finset Nat)
+    (f : Nat → Real),
+  Set.InjOn f (SetLike.coe s) → Eq
+      (DFunLike.coe (Polynomial.aeval A)
+        (Finset.prod s (fun (j : Nat) => HSub.hSub Polynomial.X (DFunLike.coe Polynomial.C (f j))))) (OfNat.ofNat 0) →
+  (forall {i j : Nat},
+  Membership.mem s i → Membership.mem s j → Ne i j → Eq
+    (HMul.hMul (GroverParallel.lagrangeProj A s f i) (GroverParallel.lagrangeProj A s f j)) (OfNat.ofNat 0)) :=
+  _
+
+theorem GroverParallel.lagrangeProj_sum.{u_2} :
+  forall {ι : Type u_2} [inst._@.FindAllLapR.140821990._hygCtx._hyg.10 : Fintype ι]
+    [inst._@.FindAllLapR.140821990._hygCtx._hyg.13 : DecidableEq ι] (A : Matrix ι ι Real) (s : Finset Nat)
+    (f : Nat → Real),
+  Set.InjOn f (SetLike.coe s) → Eq
+      (DFunLike.coe (Polynomial.aeval A)
+        (Finset.prod s (fun (j : Nat) => HSub.hSub Polynomial.X (DFunLike.coe Polynomial.C (f j))))) (OfNat.ofNat 0) →
+  Eq (Finset.sum s (fun (i : Nat) => GroverParallel.lagrangeProj A s f i)) (OfNat.ofNat 1) :=
+  _
+
+theorem GroverParallel.lagrangeProj_mul_A.{u_2} :
+  forall {ι : Type u_2} [inst._@.FindAllLapR.4171120361._hygCtx._hyg.10 : Fintype ι]
+    [inst._@.FindAllLapR.4171120361._hygCtx._hyg.13 : DecidableEq ι] (A : Matrix ι ι Real) (s : Finset Nat)
+    (f : Nat → Real),
+  Set.InjOn f (SetLike.coe s) → Eq
+      (DFunLike.coe (Polynomial.aeval A)
+        (Finset.prod s (fun (j : Nat) => HSub.hSub Polynomial.X (DFunLike.coe Polynomial.C (f j))))) (OfNat.ofNat 0) →
+  (forall {i : Nat},
+  Membership.mem s i → Eq (HMul.hMul A (GroverParallel.lagrangeProj A s f i))
+    (HSMul.hSMul (f i) (GroverParallel.lagrangeProj A s f i))) :=
+  _
+
+theorem GroverParallel.upBT_mulVec_sq_le.{u_1} :
+  forall {α : Type u_1} [inst._@.FindAllLapR.1688438714._hygCtx._hyg.3 : DecidableEq α]
+    [inst._@.FindAllLapR.1688438714._hygCtx._hyg.6 : Fintype α] (B : Finset α) (r t : Nat)
+    (x : GroverParallel.lev α (HAdd.hAdd r (OfNat.ofNat 1)) → Real),
+  Eq (Matrix.mulVec (GroverParallel.gradeG α B (HAdd.hAdd r (OfNat.ofNat 1)) (HAdd.hAdd t (OfNat.ofNat 1))) x) x →
+  LE.le
+    (dotProduct (Matrix.mulVec (Matrix.transpose (GroverParallel.upB α B r)) x)
+      (Matrix.mulVec (Matrix.transpose (GroverParallel.upB α B r)) x))
+    (HMul.hMul (HMul.hMul (Nat.cast (HAdd.hAdd t (OfNat.ofNat 1))) (Nat.cast (HSub.hSub (Finset.card B) t)))
+      (dotProduct x x)) :=
+  _
+
+theorem GroverParallel.upB_mulVec_sq_le.{u_1} :
+  forall {α : Type u_1} [inst._@.FindAllLapR.4140855120._hygCtx._hyg.3 : DecidableEq α]
+    [inst._@.FindAllLapR.4140855120._hygCtx._hyg.6 : Fintype α] (B : Finset α) (r t : Nat)
+    (y : GroverParallel.lev α r → Real),
+  Eq (Matrix.mulVec (GroverParallel.gradeG α B r t) y) y → LE.le
+    (dotProduct (Matrix.mulVec (GroverParallel.upB α B r) y) (Matrix.mulVec (GroverParallel.upB α B r) y))
+    (HMul.hMul (HMul.hMul (Nat.cast (HAdd.hAdd t (OfNat.ofNat 1))) (Nat.cast (HSub.hSub (Finset.card B) t)))
+      (dotProduct y y)) :=
+  _
+
+theorem GroverParallel.upB_upBT_mulVec_sq_le.{u_1} :
+  forall {α : Type u_1} [inst._@.FindAllLapR.4269004870._hygCtx._hyg.3 : DecidableEq α]
+    [inst._@.FindAllLapR.4269004870._hygCtx._hyg.6 : Fintype α] (B : Finset α) (r t : Nat)
+    (x : GroverParallel.lev α (HAdd.hAdd r (OfNat.ofNat 1)) → Real),
+  Eq (Matrix.mulVec (GroverParallel.gradeG α B (HAdd.hAdd r (OfNat.ofNat 1)) t) x) x → LE.le
+    (dotProduct (Matrix.mulVec (HMul.hMul (GroverParallel.upB α B r) (Matrix.transpose (GroverParallel.upB α B r))) x)
+      (Matrix.mulVec (HMul.hMul (GroverParallel.upB α B r) (Matrix.transpose (GroverParallel.upB α B r))) x))
+    (HMul.hMul
+      (HPow.hPow (HMul.hMul (Nat.cast t) (HAdd.hAdd (Nat.cast (Finset.card B)) (OfNat.ofNat 1))) (OfNat.ofNat 2))
+      (dotProduct x x)) :=
+  _
+
+theorem GroverParallel.upRT_mulVec_sq_eq.{u_1} :
+  forall {α : Type u_1} [inst._@.FindAllLapR.8176001._hygCtx._hyg.3 : DecidableEq α]
+    [inst._@.FindAllLapR.8176001._hygCtx._hyg.6 : Fintype α] (B : Finset α) (r t b : Nat),
+  LE.le t (HAdd.hAdd r (OfNat.ofNat 1)) → (forall (x : GroverParallel.lev α (HAdd.hAdd r (OfNat.ofNat 1)) → Real),
+  Eq (Matrix.mulVec (GroverParallel.gradeG α B (HAdd.hAdd r (OfNat.ofNat 1)) t) x) x → Eq
+      (Matrix.mulVec (GroverParallel.LapR α B (HAdd.hAdd r (OfNat.ofNat 1))) x)
+      (HSMul.hSMul (GroverParallel.betaR (HSub.hSub (Fintype.card α) (Finset.card B)) b) x) →
+  Eq
+    (dotProduct (Matrix.mulVec (Matrix.transpose (GroverParallel.upR α B r)) x)
+      (Matrix.mulVec (Matrix.transpose (GroverParallel.upR α B r)) x))
+    (HMul.hMul
+      (HMul.hMul (HSub.hSub (Nat.cast (HSub.hSub (HAdd.hAdd r (OfNat.ofNat 1)) t)) (Nat.cast b))
+        (HSub.hSub
+          (HSub.hSub (HAdd.hAdd (Nat.cast (HSub.hSub (Fintype.card α) (Finset.card B))) (OfNat.ofNat 1))
+            (Nat.cast (HSub.hSub (HAdd.hAdd r (OfNat.ofNat 1)) t))) (Nat.cast b))) (dotProduct x x))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 17268 declarations with no errors

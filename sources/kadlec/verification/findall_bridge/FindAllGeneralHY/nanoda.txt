@@ -1,0 +1,136 @@
+theorem GroverParallel.YpotC_diag.{u_1} (α : Type u_1) :
+  forall [inst._@.FindAllGeneralHY.2820170150._hygCtx._hyg.3 : Fintype α]
+    [inst._@.FindAllGeneralHY.2820170150._hygCtx._hyg.6 : DecidableEq α] (k : Nat) (c : Nat → Real)
+    (S : GroverParallel.lev α (HAdd.hAdd k (OfNat.ofNat 1))),
+  Eq (GroverParallel.YpotC α k c S S) (OfNat.ofNat 0) :=
+  _
+
+theorem GroverParallel.YpotC_sum (α : Type 0) :
+  forall [inst._@.FindAllGeneralHY.926615537._hygCtx._hyg.3 : Fintype α]
+    [inst._@.FindAllGeneralHY.926615537._hygCtx._hyg.6 : DecidableEq α] (k : Nat) (c : Nat → Real),
+  LE.le (HMul.hMul (OfNat.ofNat 2) (HAdd.hAdd k (OfNat.ofNat 1))) (Fintype.card α) → Eq
+    (Finset.sum Finset.univ
+      (fun (S : GroverParallel.lev α (HAdd.hAdd k (OfNat.ofNat 1))) =>
+      Finset.sum Finset.univ
+        (fun (S' : GroverParallel.lev α (HAdd.hAdd k (OfNat.ofNat 1))) => GroverParallel.YpotC α k c S S')))
+    (HMul.hMul (Nat.cast (Nat.choose (Fintype.card α) (HAdd.hAdd k (OfNat.ofNat 1))))
+      (GroverParallel.FLC (Fintype.card α) k c)) :=
+  _
+
+theorem GroverParallel.FLC_lower (N k : Nat) (c : Nat → Real) (hk : LE.le (OfNat.ofNat 1) k)
+  (hN : LE.le (HMul.hMul (OfNat.ofNat 4) k) N) (hc : (forall (i : Nat), LT.lt i k → LE.le (OfNat.ofNat 0) (c i))) :
+  LE.le
+    (HMul.hMul
+      (HMul.hMul (HSub.hSub (OfNat.ofNat 1) (HDiv.hDiv (HMul.hMul (OfNat.ofNat 4) (Nat.cast k)) (Nat.cast N)))
+        (Finset.sum (Finset.range k)
+          (fun (i : Nat) =>
+          HDiv.hDiv (c i) (HMul.hMul (OfNat.ofNat 2) (Real.sqrt (HSub.hSub (Nat.cast k) (Nat.cast i)))))))
+      (Real.sqrt (Nat.cast N))) (GroverParallel.FLC N (HSub.hSub k (OfNat.ofNat 1)) c) :=
+  _
+
+theorem GroverParallel.proj_ip_approx.{u_1} :
+  forall {ι : Type u_1} [inst._@.FindAllGeneralHY.3257837840._hygCtx._hyg.3 : Fintype ι]
+    [inst._@.FindAllGeneralHY.3257837840._hygCtx._hyg.6 : DecidableEq ι] (A : Matrix ι ι Real),
+  Eq (Matrix.transpose A) A → (forall (s : Finset Nat) (lam w : Nat → Real),
+  Set.InjOn lam (SetLike.coe s) → Eq
+      (DFunLike.coe (Polynomial.aeval A)
+        (Finset.prod s (fun (j : Nat) => HSub.hSub Polynomial.X (DFunLike.coe Polynomial.C (lam j)))))
+      (OfNat.ofNat 0) →
+  (forall (x x' r r' : ι → Real) (d d' g W : Real) (j₀ j₁ : Nat),
+  Membership.mem s j₀ → Membership.mem s j₁ → Ne j₀ j₁ → Eq (dotProduct x x') (OfNat.ofNat 0) → Eq
+      (Matrix.mulVec A x) (HAdd.hAdd (HSMul.hSMul d x) r) →
+  Eq (Matrix.mulVec A x') (HAdd.hAdd (HSMul.hSMul d' x') r') → LT.lt (OfNat.ofNat 0) g → (forall (j : Nat),
+    Membership.mem s j → Ne j j₀ → LE.le g (abs (HSub.hSub (lam j) d))) →
+  (forall (j : Nat), Membership.mem s j → Ne j j₁ → LE.le g (abs (HSub.hSub (lam j) d'))) → LE.le
+      (OfNat.ofNat 0) W →
+  (forall (i : Nat),
+    Membership.mem s i → (forall (j : Nat),
+    Membership.mem s j → LE.le (abs (HSub.hSub (w i) (w j))) W)) →
+  (let Q : Nat → Matrix ι ι Real := GroverParallel.lagrangeProj A s lam;
+  let P : Matrix ι ι Real := Finset.sum s (fun (j : Nat) => HSMul.hSMul (w j) (Q j));
+  LE.le
+    (abs
+      (HSub.hSub (dotProduct x (Matrix.mulVec P x'))
+        (HMul.hMul (HDiv.hDiv (HSub.hSub (w j₀) (w j₁)) (HSub.hSub (lam j₀) d')) (dotProduct x r'))))
+    (HDiv.hDiv
+      (HMul.hMul (HMul.hMul (HMul.hMul (OfNat.ofNat 2) W) (Real.sqrt (dotProduct r r))) (Real.sqrt (dotProduct r' r')))
+      (HPow.hPow g (OfNat.ofNat 2)))))) :=
+  _
+
+theorem GroverParallel.HY_of_real_quad :
+  forall {ι : Type 0} [inst._@.FindAllGeneralHY.2610626775._hygCtx._hyg.3 : Fintype ι] {d : Nat}
+    (Y : ι → ι → Real) (D : ι → Real),
+  (forall (v : ι → Real),
+    LE.le
+      (Finset.sum Finset.univ
+        (fun (S : ι) =>
+        Finset.sum Finset.univ
+          (fun (S' : ι) =>
+          HMul.hMul (HSub.hSub (Y S S') (HMul.hMul (HMul.hMul (D S) (Y S S')) (D S'))) (HMul.hMul (v S) (v S')))))
+      (dotProduct v v)) →
+  GroverParallel.HY Y D :=
+  _
+
+def GroverParallel.YpotC_N0 (m k : Nat) (c : Nat → Real) (δ : Real) : Nat :=
+  let K : Nat := HAdd.hAdd k (OfNat.ofNat 1);
+  let δ' : Real := Min.min δ (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2));
+  let A1 : Real := HMul.hMul (HMul.hMul (OfNat.ofNat 2) (Nat.cast K)) (Nat.cast m);
+  let A2 : Real := HAdd.hAdd (HMul.hMul (OfNat.ofNat 4) (Nat.cast K)) (OfNat.ofNat 2);
+  let A3 : Real :=
+    HMul.hMul
+      (HMul.hMul (HMul.hMul (OfNat.ofNat 1152) (HAdd.hAdd (Nat.cast K) (OfNat.ofNat 1)))
+        (Finset.sum (Finset.range (HAdd.hAdd k (OfNat.ofNat 1))) (fun (l : Nat) => abs (c l))))
+      (HPow.hPow (HMul.hMul (HAdd.hAdd (Nat.cast k) (OfNat.ofNat 1)) (HAdd.hAdd (Nat.cast m) (OfNat.ofNat 1)))
+        (OfNat.ofNat 2));
+  let Btot : Real := HAdd.hAdd (HAdd.hAdd (HAdd.hAdd A1 A2) (HMul.hMul A1 A2)) A3;
+  let S₀ : Nat := HAdd.hAdd (Nat.floor (HDiv.hDiv Btot δ')) (OfNat.ofNat 1);
+  Max.max (HAdd.hAdd (HMul.hMul (HMul.hMul (OfNat.ofNat 2) (HAdd.hAdd m (OfNat.ofNat 2))) K) (OfNat.ofNat 2))
+    (HAdd.hAdd (HMul.hMul S₀ S₀) (OfNat.ofNat 1))
+
+theorem GroverParallel.YpotC_HY_general_explicit (m k : Nat) (c : Nat → Real) (δ : Real)
+  (hc : (forall (r : Nat), LT.lt r (HAdd.hAdd k (OfNat.ofNat 1)) → LE.le (OfNat.ofNat 0) (c r)))
+  (hδ : LT.lt (OfNat.ofNat 0) δ)
+  (hblock :
+    (forall (b : Nat),
+    LT.lt b (HAdd.hAdd k (OfNat.ofNat 1)) → (forall (z :
+        Fin (HAdd.hAdd (Min.min m (HSub.hSub (HAdd.hAdd k (OfNat.ofNat 1)) b)) (OfNat.ofNat 1)) → Real),
+    LE.le
+      (abs
+        (JointFindAllCore.tridiagQuad (Min.min m (HSub.hSub (HAdd.hAdd k (OfNat.ofNat 1)) b))
+          (fun (t : Nat) => HMul.hMul (c (HAdd.hAdd b t)) (JointFindAllCore.spinWeight m t)) z))
+      (HMul.hMul (HSub.hSub (OfNat.ofNat 1) δ) (JointFindAllCore.sqNorm z))))) :
+  forall (α : Type 0) [inst._@.FindAllGeneralHY.950682586._hygCtx._hyg.157 : Fintype α]
+    [inst._@.FindAllGeneralHY.950682586._hygCtx._hyg.160 : DecidableEq α],
+  LE.le (GroverParallel.YpotC_N0 m k c δ) (Fintype.card α) → (forall (B : Finset α),
+  LE.le (Finset.card B) m → (forall (d : Nat),
+  GroverParallel.HY (GroverParallel.YpotC α k c) (GroverParallel.signB B))) :=
+  _
+
+theorem GroverParallel.YpotC_HY_general (m k : Nat) (c : Nat → Real) (δ : Real)
+  (hc : (forall (r : Nat), LT.lt r (HAdd.hAdd k (OfNat.ofNat 1)) → LE.le (OfNat.ofNat 0) (c r)))
+  (hδ : LT.lt (OfNat.ofNat 0) δ)
+  (hblock :
+    (forall (b : Nat),
+    LT.lt b (HAdd.hAdd k (OfNat.ofNat 1)) → (forall (z :
+        Fin (HAdd.hAdd (Min.min m (HSub.hSub (HAdd.hAdd k (OfNat.ofNat 1)) b)) (OfNat.ofNat 1)) → Real),
+    LE.le
+      (abs
+        (JointFindAllCore.tridiagQuad (Min.min m (HSub.hSub (HAdd.hAdd k (OfNat.ofNat 1)) b))
+          (fun (t : Nat) => HMul.hMul (c (HAdd.hAdd b t)) (JointFindAllCore.spinWeight m t)) z))
+      (HMul.hMul (HSub.hSub (OfNat.ofNat 1) δ) (JointFindAllCore.sqNorm z))))) :
+  Exists
+    (fun (N₀ : Nat) =>
+    forall (α : Type 0) [inst._@.FindAllGeneralHY.1270327038._hygCtx._hyg.167 : Fintype α]
+      [inst._@.FindAllGeneralHY.1270327038._hygCtx._hyg.170 : DecidableEq α],
+    LE.le N₀ (Fintype.card α) → (forall (B : Finset α),
+    LE.le (Finset.card B) m → (forall (d : Nat),
+    GroverParallel.HY (GroverParallel.YpotC α k c) (GroverParallel.signB B)))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 18408 declarations with no errors
