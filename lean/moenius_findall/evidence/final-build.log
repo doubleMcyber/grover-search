@@ -1,0 +1,2019 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)
+PASS: BUNDLE.sha256, 137 files
+PASS: SPEC_INPUTS.sha256, 56 files
+⚠ [9094/9186] Replayed JointFindAllCore
+warning: JointFindAllCore.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: JointFindAllCore.lean: imports `Mathlib.Analysis.Real.Pi.Bounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: JointFindAllCore.lean: imports `Mathlib.Analysis.Real.Sqrt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: JointFindAllCore.lean: imports `Mathlib.Algebra.BigOperators.Fin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: JointFindAllCore.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9095/9186] Replayed FiniteTwo
+warning: FiniteTwo.lean:148:43: This simp argument is unused:
+  Matrix.mul_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [rawM22, rawG22, rawK22, sigma22, Fin.sum_univ_succ, linCoeff22, quadCoeff22]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FiniteTwo.lean:149:6: This simp argument is unused:
+  Fin.sum_univ_succ
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [rawM22, rawG22, rawK22, sigma22, Matrix.mul_apply, linCoeff22, quadCoeff22]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FiniteTwo.lean:266:41: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: FiniteTwo.lean:267:63: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: FiniteTwo.lean:270:41: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: FiniteTwo.lean:270:45: Unused tactic linter: `ring` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: FiniteTwo.lean:271:57: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: FiniteTwo.lean:270:45: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: FiniteTwo.lean:266:41: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: FiniteTwo.lean:267:63: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: FiniteTwo.lean:271:57: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: FiniteTwo.lean:273:0: 'FiniteJohnson.edge22_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FiniteTwo.lean:274:0: 'FiniteJohnson.finite22_main_block_l2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FiniteTwo.lean:275:0: 'FiniteJohnson.finite22_rational_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FiniteTwo.lean:276:0: 'FiniteJohnson.finite22_entry_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FiniteTwo.lean:277:0: 'FiniteJohnson.finite22_aux_edge_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FiniteTwo.lean:278:0: 'FiniteJohnson.rawM22_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FiniteTwo.lean:279:0: 'FiniteJohnson.quadratic22_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FiniteTwo.lean:280:0: 'FiniteJohnson.normalized22_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FiniteTwo.lean:281:0: 'FiniteJohnson.finite22_perturbation_l2' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [9101/9186] Replayed LowerBounds.Grover.FindAllJohnson
+warning: LowerBounds/Grover/FindAllJohnson.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LowerBounds/Grover/FindAllJohnson.lean:154:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: LowerBounds/Grover/FindAllJohnson.lean:156:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: LowerBounds/Grover/FindAllJohnson.lean:205:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: LowerBounds/Grover/FindAllJohnson.lean:207:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: LowerBounds/Grover/FindAllJohnson.lean:269:8: automatically included section variable(s) unused in theorem `_private.LowerBounds.Grover.FindAllJohnson.0.GroverParallel.x_notMem_map`:
+  [DecidableEq α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq α] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LowerBounds/Grover/FindAllJohnson.lean:294:0: automatically included section variable(s) unused in theorem `GroverParallel.eOut_injective`:
+  [DecidableEq α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq α] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LowerBounds/Grover/FindAllJohnson.lean:400:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: LowerBounds/Grover/FindAllJohnson.lean:400:18: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: LowerBounds/Grover/FindAllJohnson.lean:404:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: LowerBounds/Grover/FindAllJohnson.lean:404:18: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: LowerBounds/Grover/FindAllJohnson.lean:391:0: automatically included section variable(s) unused in theorem `GroverParallel.block_in_out`:
+  [Fintype α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype α] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LowerBounds/Grover/FindAllJohnson.lean:415:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: LowerBounds/Grover/FindAllJohnson.lean:415:18: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: LowerBounds/Grover/FindAllJohnson.lean:419:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: LowerBounds/Grover/FindAllJohnson.lean:419:18: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: LowerBounds/Grover/FindAllJohnson.lean:406:0: automatically included section variable(s) unused in theorem `GroverParallel.block_out_in`:
+  [Fintype α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype α] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: LowerBounds/Grover/FindAllJohnson.lean:440:0: 'GroverParallel.up_down_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/FindAllJohnson.lean:441:0: 'GroverParallel.down_up_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/FindAllJohnson.lean:442:0: 'GroverParallel.johnson_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/FindAllJohnson.lean:443:0: 'GroverParallel.eIn_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/FindAllJohnson.lean:444:0: 'GroverParallel.eOut_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/FindAllJohnson.lean:445:0: 'GroverParallel.eIn_or_eOut' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/FindAllJohnson.lean:446:0: 'GroverParallel.eIn_ne_eOut' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/FindAllJohnson.lean:447:0: 'GroverParallel.block_in_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/FindAllJohnson.lean:448:0: 'GroverParallel.block_in_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/FindAllJohnson.lean:449:0: 'GroverParallel.block_out_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/FindAllJohnson.lean:450:0: 'GroverParallel.block_out_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [9102/9186] Replayed LowerBounds.Grover.FindAllJohnsonPotential
+warning: LowerBounds/Grover/FindAllJohnsonPotential.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: LowerBounds/Grover/FindAllJohnsonPotential.lean:93:0: 'GroverParallel.jlam_sub_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/FindAllJohnsonPotential.lean:94:0: 'GroverParallel.jpoly_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/FindAllJohnsonPotential.lean:95:0: 'GroverParallel.jlam_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/FindAllJohnsonPotential.lean:96:0: 'GroverParallel.jlam_injOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/FindAllJohnsonPotential.lean:97:0: 'GroverParallel.jpoly_eval'' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [9103/9186] Replayed LowerBounds.Grover.OracleLocality
+warning: LowerBounds/Grover/OracleLocality.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: LowerBounds/Grover/OracleLocality.lean:193:0: 'GroverLowerBound.oracle_apply_of_addr_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/OracleLocality.lean:194:0: 'GroverLowerBound.oracle_sq_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [9104/9186] Replayed LowerBounds.Grover.Hybrid
+warning: LowerBounds/Grover/Hybrid.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LowerBounds/Grover/Hybrid.lean:73:10: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hj]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: LowerBounds/Grover/Hybrid.lean:84:38: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: LowerBounds/Grover/Hybrid.lean:84:38: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: LowerBounds/Grover/Hybrid.lean:98:12: This simp argument is unused:
+  List.filter_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hpa] at ih ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: LowerBounds/Grover/Hybrid.lean:100:12: This simp argument is unused:
+  List.filter_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hpa] at ih ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: LowerBounds/Grover/Hybrid.lean:109:12: This simp argument is unused:
+  List.filter_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hpa, ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: LowerBounds/Grover/Hybrid.lean:110:12: This simp argument is unused:
+  List.filter_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hpa, ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: LowerBounds/Grover/Hybrid.lean:234:0: automatically included section variable(s) unused in theorem `GroverLowerBound.rw0_nonneg`:
+  [DecidableEq Var]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Var] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LowerBounds/Grover/Hybrid.lean:249:0: automatically included section variable(s) unused in theorem `GroverLowerBound.inv_abort`:
+  [DecidableEq Var]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Var] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LowerBounds/Grover/Hybrid.lean:255:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: LowerBounds/Grover/Hybrid.lean:259:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: LowerBounds/Grover/Hybrid.lean:252:0: automatically included section variable(s) unused in theorem `GroverLowerBound.inv_step`:
+  [DecidableEq Var]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Var] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LowerBounds/Grover/Hybrid.lean:262:0: automatically included section variable(s) unused in theorem `GroverLowerBound.inv_orcB`:
+  [DecidableEq Var]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Var] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LowerBounds/Grover/Hybrid.lean:274:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: LowerBounds/Grover/Hybrid.lean:276:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: LowerBounds/Grover/Hybrid.lean:313:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: LowerBounds/Grover/Hybrid.lean:316:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: LowerBounds/Grover/Hybrid.lean:330:0: automatically included section variable(s) unused in theorem `GroverLowerBound.inv_init_list`:
+  [DecidableEq Var]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Var] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LowerBounds/Grover/Hybrid.lean:339:0: automatically included section variable(s) unused in theorem `GroverLowerBound.rw0_map`:
+  [DecidableEq Var]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Var] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LowerBounds/Grover/Hybrid.lean:344:0: automatically included section variable(s) unused in theorem `GroverLowerBound.rw0_orcB`:
+  [DecidableEq Var]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Var] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LowerBounds/Grover/Hybrid.lean:353:0: automatically included section variable(s) unused in theorem `GroverLowerBound.rw0_init`:
+  [DecidableEq Var]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Var] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LowerBounds/Grover/Hybrid.lean:362:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: LowerBounds/Grover/Hybrid.lean:364:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: LowerBounds/Grover/Hybrid.lean:367:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: LowerBounds/Grover/Hybrid.lean:369:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: LowerBounds/Grover/Hybrid.lean:372:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: LowerBounds/Grover/Hybrid.lean:374:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: LowerBounds/Grover/Hybrid.lean:382:0: automatically included section variable(s) unused in theorem `GroverLowerBound.gap_map`:
+  [DecidableEq Var]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Var] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LowerBounds/Grover/Hybrid.lean:406:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: LowerBounds/Grover/Hybrid.lean:410:11: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: LowerBounds/Grover/Hybrid.lean:413:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: LowerBounds/Grover/Hybrid.lean:416:11: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: LowerBounds/Grover/Hybrid.lean:421:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: LowerBounds/Grover/Hybrid.lean:428:27: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: LowerBounds/Grover/Hybrid.lean:445:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: LowerBounds/Grover/Hybrid.lean:448:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: LowerBounds/Grover/Hybrid.lean:453:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: LowerBounds/Grover/Hybrid.lean:456:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: LowerBounds/Grover/Hybrid.lean:473:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: LowerBounds/Grover/Hybrid.lean:476:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: LowerBounds/Grover/Hybrid.lean:483:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: LowerBounds/Grover/Hybrid.lean:485:27: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: LowerBounds/Grover/Hybrid.lean:496:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: LowerBounds/Grover/Hybrid.lean:498:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: LowerBounds/Grover/Hybrid.lean:513:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: LowerBounds/Grover/Hybrid.lean:520:14: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: LowerBounds/Grover/Hybrid.lean:525:14: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: LowerBounds/Grover/Hybrid.lean:620:0: automatically included section variable(s) unused in theorem `GroverLowerBound.goodB_unique`:
+  [DecidableEq Var]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Var] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LowerBounds/Grover/Hybrid.lean:634:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: LowerBounds/Grover/Hybrid.lean:639:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: LowerBounds/Grover/Hybrid.lean:643:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: LowerBounds/Grover/Hybrid.lean:666:26: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+warning: LowerBounds/Grover/Hybrid.lean:657:0: automatically included section variable(s) unused in theorem `GroverLowerBound.e_pt`:
+  [DecidableEq Var]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Var] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LowerBounds/Grover/Hybrid.lean:671:0: automatically included section variable(s) unused in theorem `GroverLowerBound.lhs_eq`:
+  [DecidableEq Var]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Var] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: LowerBounds/Grover/Hybrid.lean:732:0: 'GroverLowerBound.hybrid_success_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [9105/9186] Replayed LowerBounds.Grover.Mean
+warning: LowerBounds/Grover/Mean.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: LowerBounds/Grover/Mean.lean:261:0: 'GroverThreeFifths.nsq_meanV_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/Mean.lean:262:0: 'GroverThreeFifths.avgW_oracle' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/Mean.lean:263:0: 'GroverThreeFifths.mean_query' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/Mean.lean:264:0: 'GroverThreeFifths.meanV_mulVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/Mean.lean:265:0: 'GroverThreeFifths.avgW_unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [9106/9186] Replayed LowerBounds.Grover.ParallelDefs
+warning: LowerBounds/Grover/ParallelDefs.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9107/9186] Replayed LowerBounds.Grover.ParallelMean
+warning: LowerBounds/Grover/ParallelMean.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LowerBounds/Grover/ParallelMean.lean:133:17: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: LowerBounds/Grover/ParallelMean.lean:133:17: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: LowerBounds/Grover/ParallelMean.lean:182:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: LowerBounds/Grover/ParallelMean.lean:215:44: This simp argument is unused:
+  Complex.star_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Matrix.conjTranspose_smul, hsa i, Complex.conj_ofReal]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: LowerBounds/Grover/ParallelMean.lean:215:62: This simp argument is unused:
+  Complex.conj_ofReal
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Matrix.conjTranspose_smul, hsa i, Complex.star_def]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: LowerBounds/Grover/ParallelMean.lean:220:49: This simp argument is unused:
+  smul_smul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Matrix.smul_mul, Matrix.mul_smul, Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_one, Matrix.one_mul,
+    h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: LowerBounds/Grover/ParallelMean.lean:326:15: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: LowerBounds/Grover/ParallelMean.lean:326:19: Unused tactic linter: `ring` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: LowerBounds/Grover/ParallelMean.lean:326:19: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+info: LowerBounds/Grover/ParallelMean.lean:347:0: 'GroverParallel.meanS_mulVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/ParallelMean.lean:348:0: 'GroverParallel.nsq_meanS_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/ParallelMean.lean:349:0: 'GroverParallel.meanS_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/ParallelMean.lean:350:0: 'GroverParallel.avgS_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/ParallelMean.lean:351:0: 'GroverParallel.gram_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/ParallelMean.lean:352:0: 'GroverParallel.avgS_selfInv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/ParallelMean.lean:353:0: 'GroverParallel.mean_query_abstract' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [9108/9186] Replayed LowerBounds.Grover.FindAllMatrixPotential
+warning: LowerBounds/Grover/FindAllMatrixPotential.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LowerBounds/Grover/FindAllMatrixPotential.lean:114:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: LowerBounds/Grover/FindAllMatrixPotential.lean:119:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: LowerBounds/Grover/FindAllMatrixPotential.lean:122:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: LowerBounds/Grover/FindAllMatrixPotential.lean:130:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: LowerBounds/Grover/FindAllMatrixPotential.lean:133:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: LowerBounds/Grover/FindAllMatrixPotential.lean:141:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+info: LowerBounds/Grover/FindAllMatrixPotential.lean:174:0: 'GroverParallel.gramY_unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/FindAllMatrixPotential.lean:175:0: 'GroverParallel.gramY_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/FindAllMatrixPotential.lean:176:0: 'GroverParallel.pwY_ens_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/FindAllMatrixPotential.lean:177:0: 'GroverParallel.gramY_init' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/FindAllMatrixPotential.lean:178:0: 'GroverParallel.gramY_le_zero_of_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [9109/9186] Replayed LowerBounds.Grover.Link
+warning: LowerBounds/Grover/Link.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LowerBounds/Grover/Link.lean:123:0: automatically included section variable(s) unused in theorem `GroverLowerBound.filter_live_sum`:
+  [DecidableEq Var]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Var] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LowerBounds/Grover/Link.lean:129:12: This simp argument is unused:
+  List.filter_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h, ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: LowerBounds/Grover/Link.lean:130:12: This simp argument is unused:
+  List.filter_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h, ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: LowerBounds/Grover/Link.lean:156:0: automatically included section variable(s) unused in theorem `GroverLowerBound.S_append`:
+  [DecidableEq Var]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Var] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LowerBounds/Grover/Link.lean:160:0: automatically included section variable(s) unused in theorem `GroverLowerBound.S_bot`:
+  [DecidableEq Var]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Var] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LowerBounds/Grover/Link.lean:164:12: This simp argument is unused:
+  qf_bot
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [wt, qf_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: LowerBounds/Grover/Link.lean:173:12: This simp argument is unused:
+  qf_top
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [wt, qf_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: LowerBounds/Grover/Link.lean:175:0: automatically included section variable(s) unused in theorem `GroverLowerBound.S_ite`:
+  [DecidableEq Var]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Var] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LowerBounds/Grover/Link.lean:248:20: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+warning: LowerBounds/Grover/Link.lean:314:0: automatically included section variable(s) unused in theorem `GroverLowerBound.cwt_nonneg`:
+  [DecidableEq Var]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Var] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LowerBounds/Grover/Link.lean:339:12: This simp argument is unused:
+  List.filter_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h, ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: LowerBounds/Grover/Link.lean:341:12: This simp argument is unused:
+  List.filter_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h, ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: LowerBounds/Grover/Link.lean:386:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: LowerBounds/Grover/Link.lean:394:25: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+warning: LowerBounds/Grover/Link.lean:435:22: This simp argument is unused:
+  expectedCost
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [LF.compile]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: LowerBounds/Grover/Link.lean:469:0: automatically included section variable(s) unused in theorem `GroverLowerBound.exists_init`:
+  [DecidableEq Var]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Var] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: LowerBounds/Grover/Link.lean:499:0: 'GroverLowerBound.rep_interp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/Link.lean:500:0: 'GroverLowerBound.rep_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/Link.lean:501:0: 'GroverLowerBound.rep_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/Link.lean:502:0: 'GroverLowerBound.rep_post' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/Link.lean:503:0: 'GroverLowerBound.rep_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/Link.lean:504:0: 'GroverLowerBound.exists_init' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [9110/9186] Replayed LowerBounds.Grover.Cost
+warning: LowerBounds/Grover/Cost.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LowerBounds/Grover/Cost.lean:47:0: automatically included section variable(s) unused in theorem `GroverThreeFifths.cwa_append`:
+  [DecidableEq Var]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Var] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LowerBounds/Grover/Cost.lean:50:0: automatically included section variable(s) unused in theorem `GroverThreeFifths.cwa_split`:
+  [DecidableEq Var]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Var] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LowerBounds/Grover/Cost.lean:97:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: LowerBounds/Grover/Cost.lean:124:22: This simp argument is unused:
+  expectedCost
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [LF.compile]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: LowerBounds/Grover/Cost.lean:176:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: LowerBounds/Grover/Cost.lean:179:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+info: LowerBounds/Grover/Cost.lean:366:0: 'GroverThreeFifths.rep_cost_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/Cost.lean:367:0: 'GroverThreeFifths.mass_ens_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/Cost.lean:368:0: 'GroverThreeFifths.nsq_meanV_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/Cost.lean:369:0: 'GroverThreeFifths.sum_meanV_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [9111/9186] Replayed LowerBounds.Grover.ParallelCost
+warning: LowerBounds/Grover/ParallelCost.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LowerBounds/Grover/ParallelCost.lean:95:21: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: LowerBounds/Grover/ParallelCost.lean:95:25: Unused tactic linter: `ring` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: LowerBounds/Grover/ParallelCost.lean:95:25: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+info: LowerBounds/Grover/ParallelCost.lean:223:0: 'GroverParallel.nsq_meanS_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/ParallelCost.lean:224:0: 'GroverParallel.sum_meanS_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/ParallelCost.lean:225:0: 'GroverParallel.cwaS_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [9112/9186] Replayed LowerBounds.Grover.Unroll
+warning: LowerBounds/Grover/Unroll.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LowerBounds/Grover/Unroll.lean:82:0: automatically included section variable(s) unused in theorem `GroverLowerBound.conv_const`:
+  [DecidableEq Var]
+  [NeZero d]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Var] [NeZero d] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LowerBounds/Grover/Unroll.lean:91:0: automatically included section variable(s) unused in theorem `GroverLowerBound.conv_ite`:
+  [DecidableEq Var]
+  [NeZero d]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Var] [NeZero d] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LowerBounds/Grover/Unroll.lean:119:0: automatically included section variable(s) unused in theorem `GroverLowerBound.whileRecWP_mono_body`:
+  [DecidableEq Var]
+  [NeZero d]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Var] [NeZero d] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LowerBounds/Grover/Unroll.lean:238:0: automatically included section variable(s) unused in theorem `GroverLowerBound.cq_map_mono`:
+  [NeZero d]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero d] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LowerBounds/Grover/Unroll.lean:243:0: automatically included section variable(s) unused in theorem `GroverLowerBound.smono_pure`:
+  [DecidableEq Var]
+  [NeZero d]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Var] [NeZero d] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LowerBounds/Grover/Unroll.lean:245:0: automatically included section variable(s) unused in theorem `GroverLowerBound.smono_bind`:
+  [DecidableEq Var]
+  [NeZero d]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Var] [NeZero d] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LowerBounds/Grover/Unroll.lean:250:0: automatically included section variable(s) unused in theorem `GroverLowerBound.smono_cqIf`:
+  [DecidableEq Var]
+  [NeZero d]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Var] [NeZero d] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LowerBounds/Grover/Unroll.lean:289:0: automatically included section variable(s) unused in theorem `GroverLowerBound.whileRecCost_mono`:
+  [DecidableEq Var]
+  [NeZero d]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Var] [NeZero d] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LowerBounds/Grover/Unroll.lean:363:0: automatically included section variable(s) unused in theorem `GroverLowerBound.good_compile_lf`:
+  [DecidableEq Var]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Var] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LowerBounds/Grover/Unroll.lean:373:0: automatically included section variable(s) unused in theorem `GroverLowerBound.good_compile`:
+  [DecidableEq Var]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Var] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: LowerBounds/Grover/Unroll.lean:465:0: 'GroverLowerBound.unroll_expect_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/Unroll.lean:466:0: 'GroverLowerBound.unroll_expect_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/Unroll.lean:467:0: 'GroverLowerBound.unroll_cost_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [9113/9186] Replayed LowerBounds.Grover.EighthBound
+warning: LowerBounds/Grover/EighthBound.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: LowerBounds/Grover/EighthBound.lean:288:0: 'GroverLowerBound.findAny_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [9114/9186] Replayed LowerBounds.Grover.Lines
+warning: LowerBounds/Grover/Lines.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LowerBounds/Grover/Lines.lean:83:44: Variable name `hr1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: LowerBounds/Grover/Lines.lean:84:35: Variable name `hCW` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hCW
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+info: LowerBounds/Grover/Lines.lean:229:0: 'GroverThreeFifths.Vpl_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/Lines.lean:230:0: 'GroverThreeFifths.Vpl_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/Lines.lean:231:0: 'GroverThreeFifths.Vpl_list_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/Lines.lean:232:0: 'GroverThreeFifths.Vpl_query' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/Lines.lean:233:0: 'GroverThreeFifths.g1_le_Vpl_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/Lines.lean:234:0: 'GroverThreeFifths.Vpl_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/Lines.lean:235:0: 'GroverThreeFifths.g1_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [9115/9186] Replayed LowerBounds.Grover.ThreeFifthsBound
+warning: LowerBounds/Grover/ThreeFifthsBound.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LowerBounds/Grover/ThreeFifthsBound.lean:117:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: LowerBounds/Grover/ThreeFifthsBound.lean:120:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: LowerBounds/Grover/ThreeFifthsBound.lean:123:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: LowerBounds/Grover/ThreeFifthsBound.lean:138:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: LowerBounds/Grover/ThreeFifthsBound.lean:141:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: LowerBounds/Grover/ThreeFifthsBound.lean:150:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+info: LowerBounds/Grover/ThreeFifthsBound.lean:366:0: 'GroverThreeFifths.findAny_lower_bound_35' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [9116/9186] Replayed LowerBounds.Grover.ParallelLink
+warning: LowerBounds/Grover/ParallelLink.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LowerBounds/Grover/ParallelLink.lean:141:33: Variable name `hk` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hk
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+info: LowerBounds/Grover/ParallelLink.lean:183:0: 'GroverParallel.expect_programOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/ParallelLink.lean:184:0: 'GroverParallel.cwaK_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/ParallelLink.lean:185:0: 'GroverParallel.succAny_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/ParallelLink.lean:186:0: 'GroverParallel.succAll_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/ParallelLink.lean:187:0: 'GroverParallel.card_goodAll_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/ParallelLink.lean:188:0: 'GroverParallel.card_goodAny_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [9117/9186] Replayed LowerBounds.Grover.ParallelOracle
+warning: LowerBounds/Grover/ParallelOracle.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LowerBounds/Grover/ParallelOracle.lean:97:73: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: LowerBounds/Grover/ParallelOracle.lean:319:14: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: LowerBounds/Grover/ParallelOracle.lean:320:63: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: LowerBounds/Grover/ParallelOracle.lean:324:14: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+info: LowerBounds/Grover/ParallelOracle.lean:374:0: 'GroverParallel.parallelOracle_selfAdjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/ParallelOracle.lean:375:0: 'GroverParallel.parallelOracle_mul_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/ParallelOracle.lean:376:0: 'GroverParallel.card_targetSets_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/ParallelOracle.lean:377:0: 'GroverParallel.choose_mul_two_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/ParallelOracle.lean:378:0: 'GroverParallel.parallelOracle_sq_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [9118/9186] Replayed LowerBounds.Grover.FindAllOracle
+warning: LowerBounds/Grover/FindAllOracle.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LowerBounds/Grover/FindAllOracle.lean:340:66: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: LowerBounds/Grover/FindAllOracle.lean:341:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: LowerBounds/Grover/FindAllOracle.lean:344:66: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: LowerBounds/Grover/FindAllOracle.lean:345:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: LowerBounds/Grover/FindAllOracle.lean:385:20: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: LowerBounds/Grover/FindAllOracle.lean:411:13: This simp argument is unused:
+  h2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h, hxy]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: LowerBounds/Grover/FindAllOracle.lean:453:40: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+warning: LowerBounds/Grover/FindAllOracle.lean:455:22: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: LowerBounds/Grover/FindAllOracle.lean:458:22: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+info: LowerBounds/Grover/FindAllOracle.lean:474:0: 'GroverParallel.HY_const_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/FindAllOracle.lean:475:0: 'GroverParallel.hH_of_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/FindAllOracle.lean:476:0: 'GroverParallel.hH_of_refl' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/FindAllOracle.lean:477:0: 'GroverParallel.hH_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9119/9186] Replayed GeneralizedPotential
+info: GeneralizedPotential.lean:71:0: 'FiniteJohnson.gapPoly_eval'' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GeneralizedPotential.lean:72:0: 'FiniteJohnson.gapTail_sub_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GeneralizedPotential.lean:73:0: 'FiniteJohnson.gapPotential_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GeneralizedPotential.lean:74:0: 'FiniteJohnson.diagonal_removal_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GeneralizedPotential.lean:75:0: 'FiniteJohnson.parity_difference_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9120/9186] Replayed OracleBridge
+info: OracleBridge.lean:43:0: 'FiniteJohnson.HY_of_real_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [9121/9186] Replayed PairGram
+warning: PairGram.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PairGram.lean:112:31: This simp argument is unused:
+  Finset.mul_sum
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Matrix.mulVec, dotProduct, Fintype.sum_sum_type, doubleCross, total, u, Finset.sum_add_distrib]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [9122/9186] Replayed PairGeometry
+warning: PairGeometry.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PairGeometry.lean:99:32: This simp argument is unused:
+  zero_card
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Matrix.mul_apply, ones]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PairGeometry.lean:136:38: This simp argument is unused:
+  one_card
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Matrix.mulVec, dotProduct, ones, ← Finset.sum_mul] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PairGeometry.lean:196:6: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: PairGeometry.lean:196:6: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PairGeometry.lean:205:50: This simp argument is unused:
+  not_mem_map
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [signD, eOut]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PairGeometry.lean:210:33: This simp argument is unused:
+  Ne.symm y.2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [eIn, Finset.mem_map, y.2, Subtype.ext_iff]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PairGeometry.lean:210:45: This simp argument is unused:
+  Subtype.ext_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [eIn, Finset.mem_map, y.2, Ne.symm y.2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PairGeometry.lean:216:30: This simp argument is unused:
+  Subtype.ext_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [eOut, Finset.mem_map, y.2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [9123/9186] Replayed PairPolynomial
+warning: PairPolynomial.lean:63:19: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: PairPolynomial.lean:73:29: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: PairPolynomial.lean:77:31: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: PairPolynomial.lean:81:31: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: PairPolynomial.lean:63:19: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PairPolynomial.lean:73:29: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PairPolynomial.lean:77:31: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PairPolynomial.lean:81:31: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PairPolynomial.lean:108:53: This simp argument is unused:
+  ← Finset.sum_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Matrix.mul_apply, Matrix.transpose_apply, ones, incidence_rowsum]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PairPolynomial.lean:139:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: PairPolynomial.lean:139:2: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [9124/9186] Replayed LowerBounds.Grover.FindAllBlockPoly
+warning: LowerBounds/Grover/FindAllBlockPoly.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: LowerBounds/Grover/FindAllBlockPoly.lean:159:0: 'GroverParallel.intertwine_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/FindAllBlockPoly.lean:160:0: 'GroverParallel.intertwine_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/FindAllBlockPoly.lean:161:0: 'GroverParallel.block_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/FindAllBlockPoly.lean:223:0: 'GroverParallel.annih_L' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/FindAllBlockPoly.lean:224:0: 'GroverParallel.annih_R' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [9125/9186] Replayed LowerBounds.Grover.FindAllTrace
+warning: LowerBounds/Grover/FindAllTrace.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: LowerBounds/Grover/FindAllTrace.lean:137:0: 'GroverParallel.trace_L' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [9126/9186] Replayed GeneralizedValue
+warning: GeneralizedValue.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: GeneralizedValue.lean:243:23: Unused tactic linter: `ring` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+info: GeneralizedValue.lean:320:0: 'FiniteJohnson.gapPotential_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [9127/9186] Replayed LowerBounds.Grover.FullPotential
+warning: LowerBounds/Grover/FullPotential.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LowerBounds/Grover/FullPotential.lean:46:17: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: LowerBounds/Grover/FullPotential.lean:49:17: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: LowerBounds/Grover/FullPotential.lean:76:4: Unused tactic linter: `beta_reduce  at h1` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: LowerBounds/Grover/FullPotential.lean:82:4: Unused tactic linter: `beta_reduce  at h1` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: LowerBounds/Grover/FullPotential.lean:103:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: LowerBounds/Grover/FullPotential.lean:118:19: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: LowerBounds/Grover/FullPotential.lean:138:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: LowerBounds/Grover/FullPotential.lean:135:26: Variable name `h0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: LowerBounds/Grover/FullPotential.lean:148:49: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: LowerBounds/Grover/FullPotential.lean:152:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: LowerBounds/Grover/FullPotential.lean:155:6: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: LowerBounds/Grover/FullPotential.lean:145:29: Variable name `h0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: LowerBounds/Grover/FullPotential.lean:176:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: LowerBounds/Grover/FullPotential.lean:201:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: LowerBounds/Grover/FullPotential.lean:206:6: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: LowerBounds/Grover/FullPotential.lean:225:17: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: LowerBounds/Grover/FullPotential.lean:228:17: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: LowerBounds/Grover/FullPotential.lean:298:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+info: LowerBounds/Grover/FullPotential.lean:317:0: 'GroverThreeFifths.gf_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/FullPotential.lean:318:0: 'GroverThreeFifths.gf_convexOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/FullPotential.lean:319:0: 'GroverThreeFifths.gf_monotoneOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/FullPotential.lean:320:0: 'GroverThreeFifths.gf_le_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/FullPotential.lean:321:0: 'GroverThreeFifths.Vf_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/FullPotential.lean:322:0: 'GroverThreeFifths.Vf_fin_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/FullPotential.lean:323:0: 'GroverThreeFifths.Vf_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/FullPotential.lean:324:0: 'GroverThreeFifths.Vf_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/FullPotential.lean:325:0: 'GroverThreeFifths.Vf_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/FullPotential.lean:326:0: 'GroverThreeFifths.Vf_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [9128/9186] Replayed LowerBounds.Grover.FullQuery
+warning: LowerBounds/Grover/FullQuery.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LowerBounds/Grover/FullQuery.lean:174:6: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: LowerBounds/Grover/FullQuery.lean:237:17: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: LowerBounds/Grover/FullQuery.lean:249:15: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: LowerBounds/Grover/FullQuery.lean:237:17: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: LowerBounds/Grover/FullQuery.lean:249:15: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: LowerBounds/Grover/FullQuery.lean:259:0: 'GroverThreeFifths.Vf_query' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/FullQuery.lean:260:0: 'GroverThreeFifths.kappa_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/FullQuery.lean:261:0: 'GroverThreeFifths.sqrt_le_kappa' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/FullQuery.lean:262:0: 'GroverThreeFifths.kappa_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [9129/9186] Replayed LowerBounds.Grover.ParallelWeight
+warning: LowerBounds/Grover/ParallelWeight.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LowerBounds/Grover/ParallelWeight.lean:97:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: LowerBounds/Grover/ParallelWeight.lean:100:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: LowerBounds/Grover/ParallelWeight.lean:103:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: LowerBounds/Grover/ParallelWeight.lean:117:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: LowerBounds/Grover/ParallelWeight.lean:120:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: LowerBounds/Grover/ParallelWeight.lean:125:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: LowerBounds/Grover/ParallelWeight.lean:144:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: LowerBounds/Grover/ParallelWeight.lean:147:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: LowerBounds/Grover/ParallelWeight.lean:150:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: LowerBounds/Grover/ParallelWeight.lean:163:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: LowerBounds/Grover/ParallelWeight.lean:166:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: LowerBounds/Grover/ParallelWeight.lean:175:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+info: LowerBounds/Grover/ParallelWeight.lean:182:0: 'GroverParallel.pwS_ens_mono_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/ParallelWeight.lean:183:0: 'GroverParallel.pwS_ens_mono_35' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [9130/9186] Replayed LowerBounds.Grover.FullBound
+warning: LowerBounds/Grover/FullBound.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LowerBounds/Grover/FullBound.lean:59:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: LowerBounds/Grover/FullBound.lean:62:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: LowerBounds/Grover/FullBound.lean:65:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: LowerBounds/Grover/FullBound.lean:81:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: LowerBounds/Grover/FullBound.lean:84:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: LowerBounds/Grover/FullBound.lean:89:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+info: LowerBounds/Grover/FullBound.lean:246:0: 'GroverThreeFifths.findAny_lower_bound_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [9131/9186] Replayed LowerBounds.Grover.ParallelBound
+warning: LowerBounds/Grover/ParallelBound.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LowerBounds/Grover/ParallelBound.lean:86:32: This simp argument is unused:
+  Finset.card_powersetCard
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [KSet, groverTargetSets]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: LowerBounds/Grover/ParallelBound.lean:125:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: LowerBounds/Grover/ParallelBound.lean:232:11: `tendsto_finset_sum` has been deprecated: Use `tendsto_finsetSum` instead
+
+Hint: Replace the deprecated name:
+  tendsto_finset_̵s̵S̲um
+info: LowerBounds/Grover/ParallelBound.lean:331:0: 'GroverParallel.fullTargetAny' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/ParallelBound.lean:332:0: 'GroverParallel.fullTargetAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/ParallelBound.lean:333:0: 'GroverParallel.findAny_35' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/ParallelBound.lean:334:0: 'GroverParallel.findAll_35' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [9132/9186] Replayed LowerBounds.Grover.FindAllFloorEnd
+warning: LowerBounds/Grover/FindAllFloorEnd.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LowerBounds/Grover/FindAllFloorEnd.lean:90:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: LowerBounds/Grover/FindAllFloorEnd.lean:137:44: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: LowerBounds/Grover/FindAllFloorEnd.lean:138:47: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: LowerBounds/Grover/FindAllFloorEnd.lean:149:22: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: LowerBounds/Grover/FindAllFloorEnd.lean:150:21: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: LowerBounds/Grover/FindAllFloorEnd.lean:173:12: Unused tactic linter: `ring` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: LowerBounds/Grover/FindAllFloorEnd.lean:357:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+info: LowerBounds/Grover/FindAllFloorEnd.lean:387:0: 'GroverParallel.end_gramY_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [9133/9186] Replayed LowerBounds.Grover.FindAllFloorCoreSlots
+warning: LowerBounds/Grover/FindAllFloorCoreSlots.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LowerBounds/Grover/FindAllFloorCoreSlots.lean:66:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: LowerBounds/Grover/FindAllFloorCoreSlots.lean:171:11: `tendsto_finset_sum` has been deprecated: Use `tendsto_finsetSum` instead
+
+Hint: Replace the deprecated name:
+  tendsto_finset_̵s̵S̲um
+warning: LowerBounds/Grover/FindAllFloorCoreSlots.lean:52:39: Variable name `hk` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hk
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+info: LowerBounds/Grover/FindAllFloorCoreSlots.lean:191:0: 'GroverParallel.fa_floor_core_m' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [9134/9186] Replayed LowerBounds.Grover.FindAllFloorCore
+warning: LowerBounds/Grover/FindAllFloorCore.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LowerBounds/Grover/FindAllFloorCore.lean:68:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: LowerBounds/Grover/FindAllFloorCore.lean:173:11: `tendsto_finset_sum` has been deprecated: Use `tendsto_finsetSum` instead
+
+Hint: Replace the deprecated name:
+  tendsto_finset_̵s̵S̲um
+warning: LowerBounds/Grover/FindAllFloorCore.lean:56:35: Variable name `hk` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hk
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+info: LowerBounds/Grover/FindAllFloorCore.lean:193:0: 'GroverParallel.fa_floor_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [9135/9186] Replayed LowerBounds.Grover.FindAllCrossBlock
+warning: LowerBounds/Grover/FindAllCrossBlock.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LowerBounds/Grover/FindAllCrossBlock.lean:57:33: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: LowerBounds/Grover/FindAllCrossBlock.lean:58:33: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: LowerBounds/Grover/FindAllCrossBlock.lean:57:33: Unused tactic linter: `field_simp` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: LowerBounds/Grover/FindAllCrossBlock.lean:58:33: Unused tactic linter: `field_simp` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: LowerBounds/Grover/FindAllCrossBlock.lean:71:56: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [crossB, Matrix.mul_apply, Fin.sum_univ_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: LowerBounds/Grover/FindAllCrossBlock.lean:135:25: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: LowerBounds/Grover/FindAllCrossBlock.lean:135:25: Unused tactic linter: `nlinarith` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: LowerBounds/Grover/FindAllCrossBlock.lean:224:8: Unused tactic linter: `ring` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+info: LowerBounds/Grover/FindAllCrossBlock.lean:244:0: 'GroverParallel.cross_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/FindAllCrossBlock.lean:245:0: 'GroverParallel.coisometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/FindAllCrossBlock.lean:246:0: 'GroverParallel.cross_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [9136/9186] Replayed LowerBounds.Grover.FindAllJohnsonPotentialDrop
+warning: LowerBounds/Grover/FindAllJohnsonPotentialDrop.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: LowerBounds/Grover/FindAllJohnsonPotentialDrop.lean:357:0: 'GroverParallel.Ypot_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/FindAllJohnsonPotentialDrop.lean:358:0: 'GroverParallel.Ypot_HY' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [9137/9186] Replayed LowerBounds.Grover.FindAllJohnsonPotentialValue
+warning: LowerBounds/Grover/FindAllJohnsonPotentialValue.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LowerBounds/Grover/FindAllJohnsonPotentialValue.lean:242:23: Unused tactic linter: `ring` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+info: LowerBounds/Grover/FindAllJohnsonPotentialValue.lean:319:0: 'GroverParallel.Ypot_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [9138/9186] Replayed LowerBounds.Grover.FindAllOneSlotBound
+warning: LowerBounds/Grover/FindAllOneSlotBound.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: LowerBounds/Grover/FindAllOneSlotBound.lean:92:0: 'GroverParallel.kEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/FindAllOneSlotBound.lean:93:0: 'GroverParallel.HY_reindex' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerBounds/Grover/FindAllOneSlotBound.lean:94:0: 'GroverParallel.findAll_floor_FL' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9139/9186] Replayed SpecBridge
+info: SpecBridge.lean:60:0: 'FiniteJohnson.generalized_finite_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SpecBridge.lean:61:0: 'FiniteJohnson.relCost_floor_of_eps' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [9140/9186] Replayed JointResolution
+warning: JointResolution.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: JointResolution.lean:90:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+info: JointResolution.lean:174:0: 'GroverParallel.ParitySlots.jointResolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JointResolution.lean:175:0: 'GroverParallel.ParitySlots.joint_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [9141/9186] Replayed FindAllParity
+warning: FindAllParity.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FindAllParity.lean:99:54: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FindAllParity.lean:100:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FindAllParity.lean:101:54: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FindAllParity.lean:102:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FindAllParity.lean:144:18: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FindAllParity.lean:170:13: This simp argument is unused:
+  h2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h, hxy]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FindAllParity.lean:217:40: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+warning: FindAllParity.lean:219:22: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FindAllParity.lean:222:22: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FindAllParity.lean:407:24: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FindAllParity.lean:429:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FindAllParity.lean:434:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+info: FindAllParity.lean:532:0: 'GroverParallel.ParitySlots.sigma_eq_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FindAllParity.lean:533:0: 'GroverParallel.ParitySlots.paritySet_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FindAllParity.lean:534:0: 'GroverParallel.ParitySlots.jointSign_eq_sigma' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FindAllParity.lean:535:0: 'GroverParallel.ParitySlots.parallel_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FindAllParity.lean:536:0: 'GroverParallel.ParitySlots.hH_parallel_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [9142/9186] Replayed FindAllParityFloor
+warning: FindAllParityFloor.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: FindAllParityFloor.lean:35:0: 'GroverParallel.fa_floor_core_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9143/9186] Replayed SchurParityBridge
+info: SchurParityBridge.lean:70:0: 'GroverParallel.ParitySlots.HY_of_real_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SchurParityBridge.lean:71:0: 'GroverParallel.ParitySlots.HY_of_tridiag_schur' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [9144/9186] Replayed ObjectiveFour
+warning: ObjectiveFour.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9145/9186] Replayed TriangularCalculus
+warning: TriangularCalculus.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: TriangularCalculus.lean:75:29: This simp argument is unused:
+  Matrix.diagonal_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Matrix.add_apply, mask, hdiag, eval_mul, eval_X]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [9146/9186] Built FiniteCell (73s)
+warning: FiniteCell.lean:25:23: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+info: FiniteCell.lean:138:0: 'FiniteJohnson.FiniteCell.full_HY_256' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FiniteCell.lean:139:0: 'FiniteJohnson.FiniteCell.finite_two_slot_256' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FiniteCell.lean:140:0: 'FiniteJohnson.FiniteCell.finite_value_beats_allC_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [9147/9186] Built NormalizedTwo (22s)
+ℹ [9148/9186] Built AxiomAudit (14s)
+info: AxiomAudit.lean:4:0: 'FiniteJohnson.gapPotential_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit.lean:5:0: 'FiniteJohnson.HY_of_real_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit.lean:6:0: 'GroverParallel.ParitySlots.hH_parallel_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit.lean:7:0: 'GroverParallel.fa_floor_core_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit.lean:8:0: 'FiniteJohnson.PairGram.scalar_gram_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit.lean:9:0: 'FiniteJohnson.PairGram.double_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit.lean:10:0: 'FiniteJohnson.PairGram.bipartite_HY' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit.lean:11:0: 'FiniteJohnson.PairGeometry.incidence_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit.lean:12:0: 'FiniteJohnson.PairGeometry.incidence_colsum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit.lean:13:0: 'FiniteJohnson.PairGeometry.crossOne_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit.lean:14:0: 'FiniteJohnson.PairGeometry.single_HY' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit.lean:15:0: 'FiniteJohnson.PairGeometry.double_HY' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit.lean:16:0: 'FiniteJohnson.PairPolynomial.rational_tails' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit.lean:17:0: 'FiniteJohnson.PairPolynomial.rational_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit.lean:18:0: 'FiniteJohnson.PairPolynomial.pairK_incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit.lean:19:0: 'FiniteJohnson.PairPolynomial.pairK_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit.lean:20:0: 'FiniteJohnson.PairPolynomial.rational_potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit.lean:21:0: 'FiniteJohnson.FiniteCell.full_HY_of_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit.lean:22:0: 'FiniteJohnson.FiniteCell.certificate_256' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit.lean:23:0: 'FiniteJohnson.FiniteCell.full_HY_256' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit.lean:24:0: 'FiniteJohnson.FiniteCell.value_256' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit.lean:25:0: 'FiniteJohnson.FiniteCell.finite_two_slot_256' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit.lean:26:0: 'FiniteJohnson.FiniteCell.finite_value_beats_allC_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit.lean:27:0: 'FiniteJohnson.NormalizedTwo.normalized_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit.lean:28:0: 'FiniteJohnson.NormalizedTwo.twoTarget_full_HY' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit.lean:29:0: 'FiniteJohnson.NormalizedTwo.finite_two_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [9149/9186] Built ObjectiveLimit (16s)
+warning: ObjectiveLimit.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [9150/9186] Built GeneralRepresentation (22s)
+✔ [9151/9186] Built AsymptoticTwo (22s)
+ℹ [9152/9186] Built GeneralAudit (17s)
+info: GeneralAudit.lean:3:0: 'FiniteJohnson.GeneralRepresentation.entrywise_error_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GeneralAudit.lean:4:0: 'FiniteJohnson.GeneralRepresentation.limiting44_quad' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GeneralAudit.lean:5:0: 'FiniteJohnson.GeneralRepresentation.model44_quad' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GeneralAudit.lean:6:0: 'FiniteJohnson.GeneralRepresentation.scaled_HY_of_quad_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GeneralAudit.lean:7:0: 'FiniteJohnson.GeneralRepresentation.model44_HY' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GeneralAudit.lean:8:0: 'FiniteJohnson.GeneralRepresentation.task44_eventual_HY' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GeneralAudit.lean:9:0: FiniteJohnson.GeneralRepresentation.RemainingTask44 : Prop
+⚠ [9153/9186] Built PrimitiveLifting (21s)
+warning: PrimitiveLifting.lean:20:0: automatically included section variable(s) unused in theorem `FiniteJohnson.PrimitiveLifting.raised_add`:
+  [(r : ℕ) → DecidableEq (Lv r)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [(r : ℕ) → DecidableEq (Lv r)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PrimitiveLifting.lean:26:0: automatically included section variable(s) unused in theorem `FiniteJohnson.PrimitiveLifting.raised_smul`:
+  [(r : ℕ) → DecidableEq (Lv r)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [(r : ℕ) → DecidableEq (Lv r)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PrimitiveLifting.lean:91:0: automatically included section variable(s) unused in theorem `FiniteJohnson.PrimitiveLifting.lowerEnergy_nonneg`:
+  [(r : ℕ) → DecidableEq (Lv r)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [(r : ℕ) → DecidableEq (Lv r)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9154/9186] Built ConditionalFour (21s)
+warning: ConditionalFour.lean:31:2: Unused tactic linter: `push_cast` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ConditionalFour.lean:47:61: Variable name `hD` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hD
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: ConditionalFour.lean:105:20: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ConditionalFour.lean:105:20: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ConditionalFour.lean:105:32: Unused tactic linter: `rfl` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ConditionalFour.lean:105:46: Unused tactic linter: `rfl` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ConditionalFour.lean:148:38: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ConditionalFour.lean:148:38: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [9155/9186] Built BlockRegularity (25s)
+warning: BlockRegularity.lean:132:27: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: BlockRegularity.lean:145:29: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: BlockRegularity.lean:145:40: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: BlockRegularity.lean:147:29: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: BlockRegularity.lean:147:40: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+info: BlockRegularity.lean:254:34: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+warning: BlockRegularity.lean:268:55: This simp argument is unused:
+  Matrix.diagonal_apply_ne _ hij
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [regularized, hij, hadj, hi, Matrix.add_apply, bipartitePart, hnot]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: BlockRegularity.lean:269:24: This simp argument is unused:
+  hnot
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [regularized, hij, hadj, hi, Matrix.add_apply, Matrix.diagonal_apply_ne _ hij, bipartitePart]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: BlockRegularity.lean:271:35: This simp argument is unused:
+  hi
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [regularized, hij, hadj, Matrix.add_apply, Matrix.diagonal_apply_ne _ hij, bipartitePart, hyes]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: BlockRegularity.lean:271:55: This simp argument is unused:
+  Matrix.diagonal_apply_ne _ hij
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [regularized, hij, hadj, hi, Matrix.add_apply, bipartitePart, hyes]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: BlockRegularity.lean:273:50: This simp argument is unused:
+  Matrix.diagonal_apply_ne _ hij
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [regularized, hij, hadj, Matrix.add_apply, bipartitePart]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+ℹ [9156/9186] Built AxiomAudit3 (13s)
+info: AxiomAudit3.lean:3:0: 'FiniteJohnson.AsymptoticTwo.objectiveAt_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit3.lean:4:0: 'FiniteJohnson.AsymptoticTwo.objective_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit3.lean:5:0: 'FiniteJohnson.AsymptoticTwo.objective_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit3.lean:6:0: 'FiniteJohnson.AsymptoticTwo.vanilla22' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit3.lean:7:0: 'FiniteJohnson.AsymptoticTwo.relCost_floor_of_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit3.lean:8:0: 'FiniteJohnson.AsymptoticTwo.solvesFindAll_two_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit3.lean:9:0: 'FiniteJohnson.AsymptoticTwo.johnson22_closed_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit3.lean:10:0: 'FiniteJohnson.AsymptoticTwo.johnson22_gt_allC' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit3.lean:11:0: 'FiniteJohnson.AsymptoticTwo.johnson22_lt_allD' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [9157/9186] Built PrimitiveBasis (16s)
+warning: PrimitiveBasis.lean:51:20: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: PrimitiveBasis.lean:51:20: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [9158/9186] Built PolynomialScaling (13s)
+warning: PolynomialScaling.lean:20:43: This simp argument is unused:
+  mul_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ite_true, ite_false, mul_zero, sub_zero, zero_sub]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PolynomialScaling.lean:20:51: This simp argument is unused:
+  sub_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ite_true, ite_false, mul_zero, mul_one, zero_sub]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PolynomialScaling.lean:24:36: This simp argument is unused:
+  mul_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ite_true, ite_false, mul_one, sub_zero, zero_sub]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PolynomialScaling.lean:24:62: This simp argument is unused:
+  zero_sub
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ite_true, ite_false, mul_zero, mul_one, sub_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PolynomialScaling.lean:29:12: This simp argument is unused:
+  h₁
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h₀]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PolynomialScaling.lean:29:15: This simp argument is unused:
+  h₀
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h₁]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [9159/9186] Built QC22Asymptotic (10s)
+⚠ [9161/9186] Built PathIdentification (18s)
+warning: PathIdentification.lean:29:2: Unused tactic linter: `push_cast` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PathIdentification.lean:73:20: This simp argument is unused:
+  mul_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [node, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PathIdentification.lean:73:29: This simp argument is unused:
+  add_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [node, mul_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PathIdentification.lean:78:27: This simp argument is unused:
+  Fin.val_mk
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [parityBlock, hsum, hi, ite_true, ite_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PathIdentification.lean:78:55: This simp argument is unused:
+  ite_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [parityBlock, Fin.val_mk, hsum, hi, ite_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PathIdentification.lean:80:15: This simp argument is unused:
+  Fin.val_mk
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [min_eq_left (by omega : t ≤ t + 1)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PathIdentification.lean:85:27: This simp argument is unused:
+  Fin.val_mk
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [parityBlock, hsum, hi, ite_true, ite_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PathIdentification.lean:87:15: This simp argument is unused:
+  Fin.val_mk
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [min_eq_right (by omega : t ≤ t + 1)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PathIdentification.lean:82:27: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: PathIdentification.lean:94:27: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: PathIdentification.lean:82:23: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PathIdentification.lean:82:27: Unused tactic linter: `ring` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PathIdentification.lean:94:23: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PathIdentification.lean:94:27: Unused tactic linter: `ring` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [9162/9186] Built LadderBasis (13s)
+warning: LadderBasis.lean:142:47: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: LadderBasis.lean:142:43: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: LadderBasis.lean:142:47: Unused tactic linter: `rfl` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: LadderBasis.lean:229:31: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: LadderBasis.lean:229:31: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [9163/9186] Built FiniteJacobi (11s)
+warning: FiniteJacobi.lean:34:18: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: FiniteJacobi.lean:34:18: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: FiniteJacobi.lean:52:4: This simp argument is unused:
+  Fin.val_mk
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [finiteJacobi, Matrix.smul_apply, smul_eq_mul, normalizedJacobi, hne, ite_false, true_or, ite_true,
+    min_eq_left (by omega : t ≤ t + 1)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FiniteJacobi.lean:58:18: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: FiniteJacobi.lean:58:18: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: FiniteJacobi.lean:96:6: This simp argument is unused:
+  Matrix.smul_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [aeval_monomial, Algebra.algebraMap_eq_smul_one, smul_mul_assoc, one_mul, Matrix.mul_smul, hpow]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [9164/9186] Built LadderAction (12s)
+✔ [9165/9186] Built Occupancy (12s)
+⚠ [9166/9186] Built OrthogonalTransfer (13s)
+warning: OrthogonalTransfer.lean:90:10: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hz]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OrthogonalTransfer.lean:88:13: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: OrthogonalTransfer.lean:88:13: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [9167/9186] Built AddressTransport (13s)
+warning: AddressTransport.lean: imports `Mathlib.LinearAlgebra.Matrix.Reindex` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9168/9186] Built TensorCoordinates (21s)
+warning: TensorCoordinates.lean:22:27: This simp argument is unused:
+  inner_toLp_real
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [productVector, euclidean_inner_eq_dot, dotProduct, Fintype.sum_prod_type]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: TensorCoordinates.lean:90:59: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [splitBasis, OrthonormalBasis.map_apply, Pi.orthonormalBasis_apply,
+    LinearIsometryEquiv.piLpCurry_symm_apply, Sigma.uncurry]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: TensorCoordinates.lean:97:59: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [splitBasis, OrthonormalBasis.map_apply, Pi.orthonormalBasis_apply,
+    LinearIsometryEquiv.piLpCurry_symm_apply, Sigma.uncurry, hpq, Ne.symm hpq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: TensorCoordinates.lean:97:75: This simp argument is unused:
+  hpq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [splitBasis, OrthonormalBasis.map_apply, Pi.orthonormalBasis_apply,
+    LinearIsometryEquiv.piLpCurry_symm_apply, Sigma.uncurry, Pi.single_apply, Ne.symm hpq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [9169/9186] Built SectorAction (22s)
+warning: SectorAction.lean:31:22: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Sigma.uncurry, hpq, Ne.symm hpq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: SectorAction.lean:31:38: This simp argument is unused:
+  hpq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Sigma.uncurry, Pi.single_apply, Ne.symm hpq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [9170/9186] Built CompressedJohnson (14s)
+warning: CompressedJohnson.lean:20:13: This simp argument is unused:
+  PiLp.toLp_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [9171/9186] Built SplitAction (20s)
+✔ [9172/9186] Built UpGram (14s)
+✔ [9173/9186] Built AdjacentGram (10s)
+✔ [9174/9186] Built ChainCoordinates (19s)
+⚠ [9175/9186] Built JacobiCoefficients (15s)
+warning: JacobiCoefficients.lean:41:2: Unused tactic linter: `push_cast` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [9176/9186] Built ChainRealization (13s)
+⚠ [9177/9186] Built CompleteJohnson (20s)
+warning: CompleteJohnson.lean:15:24: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CompleteJohnson.lean:16:22: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9178/9186] Built CanonicalAssembly (13s)
+⚠ [9179/9186] Built OffBlock (16s)
+warning: OffBlock.lean:24:43: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OffBlock.lean:25:35: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OffBlock.lean:27:24: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OffBlock.lean:28:22: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9180/9186] Built ChainEntries (22s)
+✔ [9181/9186] Built ChainAdjacent (22s)
+✔ [9182/9186] Built ChainMatrix (22s)
+✔ [9183/9186] Built UnconditionalFour (22s)
+✔ [9184/9186] Built QC22Four (21s)
+ℹ [9185/9186] Built AxiomAudit4 (19s)
+info: AxiomAudit4.lean:3:0: 'FiniteJohnson.AsymptoticFour.objective_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:4:0: 'FiniteJohnson.AsymptoticFour.objective_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:5:0: 'FiniteJohnson.AsymptoticFour.objective44_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:6:0: 'FiniteJohnson.AsymptoticFour.task44_eventual_HY_all_dimensions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit4.lean:7:0: 'FiniteJohnson.AsymptoticFour.finite_scaled_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:8:0: 'FiniteJohnson.AsymptoticFour.scaled_objective_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:9:0: 'FiniteJohnson.AsymptoticFour.solvesFindAll_four_four_of_representation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit4.lean:10:0: 'FiniteJohnson.AsymptoticFour.johnson44_closed_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:11:0: 'FiniteJohnson.AsymptoticFour.johnson44_gt_allC' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:12:0: 'FiniteJohnson.AsymptoticFour.allD44_lt_allC' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:13:0: 'FiniteJohnson.AsymptoticFour.johnson44_gt_allD' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:14:0: 'FiniteJohnson.AsymptoticFour.solvesFindAll_four_four_of_canonical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit4.lean:15:0: 'FiniteJohnson.TriangularCalculus.polynomial_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:16:0: 'FiniteJohnson.FourBlocks.uniform_reciprocal_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:17:0: 'FiniteJohnson.FourBlocks.parityBlock_differentiable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:18:0: 'FiniteJohnson.FourBlocks.canonical_block_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:19:0: 'FiniteJohnson.FourBlocks.interpolated_zero_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:20:0: 'FiniteJohnson.FourBlocks.parityBlock_at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:21:0: 'FiniteJohnson.FourBlocks.canonical_path_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:22:0: 'FiniteJohnson.FourBlocks.uniform_canonical_path_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:23:0: 'FiniteJohnson.FourBlocks.canonical_representation_implies_remaining' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit4.lean:24:0: 'FiniteJohnson.PrimitiveLifting.raised_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:25:0: 'FiniteJohnson.PrimitiveLifting.lower_raised' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:26:0: 'FiniteJohnson.PrimitiveLifting.up_energy_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:27:0: 'FiniteJohnson.PrimitiveLifting.up_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:28:0: 'FiniteJohnson.PrimitiveLifting.raised_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:29:0: 'FiniteJohnson.PrimitiveLifting.raised_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:30:0: 'FiniteJohnson.PrimitiveLifting.johnson_primitive_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:31:0: 'FiniteJohnson.PrimitiveLifting.primitiveVector_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:32:0: 'FiniteJohnson.PrimitiveLifting.primitiveVector_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:33:0: 'FiniteJohnson.PrimitiveLifting.primitive_dimension_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:34:0: 'FiniteJohnson.PrimitiveLifting.primitive_dimension_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:35:0: 'FiniteJohnson.PrimitiveLifting.normalizedRaised_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:36:0: 'FiniteJohnson.PrimitiveLifting.levelVector_inner_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:37:0: 'FiniteJohnson.PrimitiveLifting.levelLabels_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:38:0: 'FiniteJohnson.PrimitiveLifting.levelBasis' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:39:0: 'FiniteJohnson.PrimitiveLifting.normalizedRaised_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:40:0: 'FiniteJohnson.PrimitiveLifting.normalizedRaised_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:41:0: 'FiniteJohnson.Occupancy.joinSplit_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:42:0: 'FiniteJohnson.Occupancy.johnson_same_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:43:0: 'FiniteJohnson.Occupancy.johnson_adjacent_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:44:0: 'FiniteJohnson.Occupancy.johnson_nonadjacent_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:45:0: 'FiniteJohnson.Occupancy.actualBasis' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:46:0: 'FiniteJohnson.Occupancy.actualBasis_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:47:0: 'FiniteJohnson.FourBlocks.normalizedPoly_eq_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:48:0: 'FiniteJohnson.FourBlocks.eval_normalizedPoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:49:0: 'FiniteJohnson.FourBlocks.finitePotential_odd_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:50:0: 'FiniteJohnson.FourBlocks.canonical_parity_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:52:0: 'FiniteJohnson.PrimitiveLifting.johnson_level_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:53:0: 'FiniteJohnson.PrimitiveLifting.levelVector_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:54:0: 'FiniteJohnson.PrimitiveLifting.levelVector_up_inner_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:55:0: 'FiniteJohnson.PrimitiveLifting.levelVector_up_inner_distinct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit4.lean:56:0: 'FiniteJohnson.Occupancy.parity_on_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:57:0: 'FiniteJohnson.Occupancy.chainEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:58:0: 'FiniteJohnson.Occupancy.chainCoordinates_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:59:0: 'FiniteJohnson.Occupancy.matrixInSplitBasis_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:60:0: 'FiniteJohnson.Occupancy.compressed_johnson_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:61:0: 'FiniteJohnson.Occupancy.compressed_johnson_nonadjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:62:0: 'FiniteJohnson.Occupancy.joined_adjacent_bilinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:63:0: 'FiniteJohnson.Occupancy.joined_adjacent_primitive_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:64:0: 'FiniteJohnson.Occupancy.joined_adjacent_query_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:65:0: 'FiniteJohnson.Occupancy.joined_adjacent_complement_orthogonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit4.lean:66:0: 'FiniteJohnson.FourBlocks.finiteJacobi_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:67:0: 'FiniteJohnson.FourBlocks.finiteJacobi_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:68:0: 'FiniteJohnson.FourBlocks.uniform_finite_jacobi_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:69:0: 'FiniteJohnson.FourBlocks.qform_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:70:0: 'FiniteJohnson.FourBlocks.coordinates_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:71:0: 'FiniteJohnson.FourBlocks.parity_form_of_actions' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:73:0: 'FiniteJohnson.Occupancy.rawRepr_reconstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:74:0: 'FiniteJohnson.Occupancy.rawRepr_matrix_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:75:0: 'FiniteJohnson.Occupancy.rawRepr_parity_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:76:0: 'FiniteJohnson.Occupancy.chainCoordinates_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:78:0: 'FiniteJohnson.Occupancy.johnson_address_relabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:79:0: 'FiniteJohnson.Occupancy.polynomial_address_relabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:80:0: 'FiniteJohnson.Occupancy.parity_diagonal_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:81:0: 'FiniteJohnson.Occupancy.gap_parity_eq_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:82:0: 'FiniteJohnson.Occupancy.address_query_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:83:0: 'FiniteJohnson.Occupancy.address_dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:84:0: 'FiniteJohnson.Occupancy.qform_address_relabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:85:0: 'FiniteJohnson.PrimitiveLifting.complete_up_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:87:0: 'FiniteJohnson.Occupancy.joined_adjacent_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:88:0: 'FiniteJohnson.Occupancy.chainCoordinates_matrix_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:89:0: 'FiniteJohnson.Occupancy.chain_gap_parity_of_johnson_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:90:0: 'FiniteJohnson.FourBlocks.diagonal_from_johnson_eigenvalues' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:91:0: 'FiniteJohnson.FourBlocks.upper_from_incidence_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:93:0: 'FiniteJohnson.Occupancy.compressed_johnson_adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:94:0: 'FiniteJohnson.Occupancy.compressed_johnson_distinct_tags' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:95:0: 'FiniteJohnson.Occupancy.chain_johnson_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:96:0: 'FiniteJohnson.Occupancy.chain_johnson_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:98:0: 'FiniteJohnson.Occupancy.chain_johnson_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:99:0: 'FiniteJohnson.Occupancy.chain_johnson_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:100:0: 'FiniteJohnson.Occupancy.chain_johnson_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:101:0: 'FiniteJohnson.Occupancy.grouped_johnson_action44' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:102:0: 'FiniteJohnson.Occupancy.gap_parity_address_relabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:103:0: 'FiniteJohnson.Occupancy.canonical_of_grouped_johnson' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:104:0: 'FiniteJohnson.Occupancy.remaining_of_grouped_johnson' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:105:0: 'FiniteJohnson.AsymptoticFour.remainingTask44' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:106:0: 'FiniteJohnson.AsymptoticFour.canonicalRepresentation44' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit4.lean:107:0: 'FiniteJohnson.AsymptoticFour.solvesFindAll_four_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (9186 jobs).
+PASS: BUNDLE.sha256, 137 files
+PASS: SPEC_INPUTS.sha256, 56 files
+PASS: UPSTREAM_SPEC.sha256, 1 files

@@ -1,0 +1,8 @@
+import GeneralRepresentation
+
+open FiniteJohnson.GeneralRepresentation FiniteJohnson.PairGram
+
+-- Deliberately omits the matrix-dimension factor in the error bound.
+example : |qform (fun _ _ : Fin 2 => (1:ℝ)) (fun _ => 1)| ≤
+    (1:ℝ)*energy (fun _ : Fin 2 => (1:ℝ)) := by
+  norm_num [qform,energy,Fin.sum_univ_succ]

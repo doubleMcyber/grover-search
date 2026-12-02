@@ -1,0 +1,5 @@
+import ObjectiveFour
+open FiniteJohnson.AsymptoticFour
+example : objectiveAt (fun i => if i=3 then 1 else 0) 0=1 := by
+  rw [objectiveAt_zero]
+  norm_num

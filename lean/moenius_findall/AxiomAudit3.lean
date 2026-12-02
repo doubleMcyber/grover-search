@@ -1,0 +1,11 @@
+import AsymptoticTwo
+
+#print axioms FiniteJohnson.AsymptoticTwo.objectiveAt_continuous
+#print axioms FiniteJohnson.AsymptoticTwo.objective_formula
+#print axioms FiniteJohnson.AsymptoticTwo.objective_limit
+#print axioms FiniteJohnson.AsymptoticTwo.vanilla22
+#print axioms FiniteJohnson.AsymptoticTwo.relCost_floor_of_normalized
+#print axioms FiniteJohnson.AsymptoticTwo.solvesFindAll_two_two
+#print axioms FiniteJohnson.AsymptoticTwo.johnson22_closed_form
+#print axioms FiniteJohnson.AsymptoticTwo.johnson22_gt_allC
+#print axioms FiniteJohnson.AsymptoticTwo.johnson22_lt_allD

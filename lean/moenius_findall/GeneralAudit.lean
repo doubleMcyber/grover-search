@@ -1,0 +1,9 @@
+import GeneralRepresentation
+
+#print axioms FiniteJohnson.GeneralRepresentation.entrywise_error_bound
+#print axioms FiniteJohnson.GeneralRepresentation.limiting44_quad
+#print axioms FiniteJohnson.GeneralRepresentation.model44_quad
+#print axioms FiniteJohnson.GeneralRepresentation.scaled_HY_of_quad_bound
+#print axioms FiniteJohnson.GeneralRepresentation.model44_HY
+#print axioms FiniteJohnson.GeneralRepresentation.task44_eventual_HY
+#check FiniteJohnson.GeneralRepresentation.RemainingTask44

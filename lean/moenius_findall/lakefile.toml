@@ -1,0 +1,37 @@
+name = "moenius_findall"
+defaultTargets = ["QC22Asymptotic", "QC22Four"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "formal-quantum-computation"
+git = "https://github.com/google-deepmind/formal-quantum-computation"
+rev = "a88de8ff65d78af564b2373088ca369dc95f6547"
+
+[[lean_lib]]
+name = "LowerBounds"
+globs = ["LowerBounds.+"]
+[lean_lib.leanOptions]
+autoImplicit = true
+maxSynthPendingDepth = 1
+
+
+[[lean_lib]]
+name = "QC22Asymptotic"
+globs = ["QC22Asymptotic", "AxiomAudit", "AxiomAudit3", "AsymptoticTwo", "ObjectiveLimit", "GeneralRepresentation", "GeneralAudit", "JointFindAllCore", "GeneralizedPotential", "GeneralizedValue", "FiniteTwo", "OracleBridge", "SpecBridge", "JointResolution", "FindAllParity", "FindAllParityFloor", "SchurParityBridge", "PairGram", "PairGeometry", "PairPolynomial", "FiniteCell", "NormalizedTwo"]
+moreLeanArgs = ["-j2"]
+[lean_lib.leanOptions]
+autoImplicit = true
+maxSynthPendingDepth = 1
+
+
+[[lean_lib]]
+name = "QC22Four"
+globs = ["QC22Four", "AxiomAudit4", "ObjectiveFour", "ConditionalFour", "TriangularCalculus", "BlockRegularity", "PathIdentification", "PrimitiveLifting", "PrimitiveBasis", "LadderBasis", "LadderAction", "Occupancy", "TensorCoordinates", "ChainCoordinates", "PolynomialScaling", "FiniteJacobi", "OrthogonalTransfer", "SectorAction", "SplitAction", "CompressedJohnson", "AddressTransport", "UpGram", "AdjacentGram", "JacobiCoefficients", "ChainRealization", "CompleteJohnson", "OffBlock", "ChainEntries", "ChainAdjacent", "ChainMatrix", "CanonicalAssembly", "UnconditionalFour"]
+moreLeanArgs = ["-j2"]
+[lean_lib.leanOptions]
+autoImplicit = true
+maxSynthPendingDepth = 1

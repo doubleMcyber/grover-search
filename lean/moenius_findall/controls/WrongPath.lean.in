@@ -1,0 +1,6 @@
+import PathIdentification
+open FiniteJohnson.FourBlocks FiniteJohnson.GeneralRepresentation JointFindAllCore
+example : parityBlock 1 0 0 (fun _ => 1) 0
+    (⟨0,by norm_num [blockLength]⟩) (⟨1,by norm_num [blockLength]⟩)=0 := by
+  rw [parityBlock_edge (by norm_num) (by norm_num) (fun _ => 1) 0 (by norm_num [blockLength])]
+  norm_num [spinWeight]

@@ -1,0 +1,7 @@
+import ObjectiveLimit
+
+open FiniteJohnson.AsymptoticTwo
+
+-- Deliberately doubles the true limiting coefficient 1/2.
+example : objectiveAt 0 1 0 = (1:ℝ) := by
+  norm_num [objectiveAt]
