@@ -12,9 +12,9 @@ with strictly standard axioms `[Classical.choice, Quot.sound, propext]` (`0` unp
    - `doubleMcyber/quantum-specs@92742002279b` (`LowerBounds/Grover/*`, 55 modules, 5 export groups, 12 targets): **PASS (5/5)**.
    - `doubleMcyber/grover-search-joint@6542bb9` `lean/moenius_findall/` (54 modules rebuilt fresh from source, `BUNDLE.sha256` 136/136 & `SPEC_INPUTS.sha256` 56/56 verified, 0 static scan hits; 3 export groups, 14 flagship targets covering `FindAllParityFloor`, unconditional `(2, 2)`, and unconditional `(4, 4)`): **3 / 3 PASS (5/5)** — receipts & sanitized `.txt` logs in [`moenius_findall_6542bb9/`](moenius_findall_6542bb9/).
 2. **Joint `Find-All` algebraic core (`../lean/JointFindAllCore.lean`, SHA `4adab766f879`, 15 targets):**
-   - **PASS (5/5)**, `0` warnings.
-3. **General unconditional finite-$N$ `Find-All` bridge (`../lean/findall_bridge/`, 4 modules, 39 targets, against `quantum-specs@9274200`):**
-   - `FindAllLapR` (18 targets), `FindAllGeneralHY` (8 targets), `FindAllGeneralFloor` (9 targets), `FindAllConcreteCells` (4 targets): **4 / 4 PASS (5/5)**, `0` warnings.
+   - **PASS (5/5)**, `0` Lean linter warnings *(note: `lake build` emits 5 Lean 4.35 `module`-system import notices for its 5 direct `import Mathlib.*` lines; file kept untouched to match `lean/moenius_findall/BUNDLE.sha256`)*.
+3. **General unconditional finite-$N$ `Find-All` bridge (`../lean/findall_bridge/`, 4 LF-normalized modules, 39 targets, against `quantum-specs@9274200`):**
+   - `FindAllLapR` (18 targets), `FindAllGeneralHY` (8 targets), `FindAllGeneralFloor` (9 targets), `FindAllConcreteCells` (4 targets): **4 / 4 PASS (5/5)**, `0` Lean linter warnings and `0` direct-Mathlib Lake module-system notices.
    - Receipts & sanitized checker logs in [`findall_bridge/`](findall_bridge/).
 4. **Kadlec's Find-Any development (`../lean/findany/`, 35 modules):**
    - `P1Upgrade` (4 modules, 38 targets: `FindAnyAllPos`, `AllPositiveInfimum`, `SubmissionBridge`, `FiniteSharpLower`): **4 / 4 PASS (5/5)** (`P1_ALL_5CHECKER_SUMMARY.json` + per-module `*_VERIFICATION.json`).
@@ -33,10 +33,10 @@ with strictly standard axioms `[Classical.choice, Quot.sound, propext]` (`0` unp
 
 | Module & Source SHA-256 (prefix) | Targets | `.ndjson` Bytes | Export SHA-256 | `con-leche` / `con-ron` (records) | `nanoda_bin` (constants) | Axioms |
 |---|---:|---:|---|---:|---:|---|
-| `FindAllLapR` (`c9922d06`) | 18 | 75,119,015 | `d915717a635b95a38885370d660a5dadf62047706e8bf8c74b87cb6ecbe3e4fb` | 16,080 | 17,268 | `Classical.choice, Quot.sound, propext` |
-| `FindAllGeneralHY` (`8b189870`) | 8 | 95,800,843 | `7532b8d1b6215763823646754feab912516ae993fba95a98963e0b64cf178505` | 17,198 | 18,408 | `Classical.choice, Quot.sound, propext` |
-| `FindAllGeneralFloor` (`5bb14af5`) | 9 | 290,255,165 | `fd5c5024e641a2f844e9304125527c855370c988bb4f93b540ce4cd3169362d6` | 42,074 | 43,998 | `Classical.choice, Quot.sound, propext` |
-| `FindAllConcreteCells` (`fd0cc0f3`) | 4 | 322,923,390 | `7323a83f73a6cc11cb736c9610150ec4fb984f8e5620dd8e17024d77dd47098b` | 45,360 | 47,318 | `Classical.choice, Quot.sound, propext` |
+| `FindAllLapR` (`19ab0843`) | 18 | 75,119,015 | `d915717a635b95a38885370d660a5dadf62047706e8bf8c74b87cb6ecbe3e4fb` | 16,080 | 17,268 | `Classical.choice, Quot.sound, propext` |
+| `FindAllGeneralHY` (`7fd84da8`) | 8 | 95,800,843 | `7532b8d1b6215763823646754feab912516ae993fba95a98963e0b64cf178505` | 17,198 | 18,408 | `Classical.choice, Quot.sound, propext` |
+| `FindAllGeneralFloor` (`1dab6a3a`) | 9 | 290,255,165 | `fd5c5024e641a2f844e9304125527c855370c988bb4f93b540ce4cd3169362d6` | 42,074 | 43,998 | `Classical.choice, Quot.sound, propext` |
+| `FindAllConcreteCells` (`de81407a`) | 4 | 322,923,390 | `7323a83f73a6cc11cb736c9610150ec4fb984f8e5620dd8e17024d77dd47098b` | 45,360 | 47,318 | `Classical.choice, Quot.sound, propext` |
 
 ### B. Kadlec's Find-Any Modules (`findany/`)
 

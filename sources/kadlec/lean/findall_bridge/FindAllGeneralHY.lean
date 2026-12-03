@@ -18,7 +18,6 @@ import JointFindAllCore
 import LowerBounds.Grover.FindAllJohnsonPotential
 import LowerBounds.Grover.FindAllTrace
 import LowerBounds.Grover.FindAllOracle
-import Mathlib
 
 /-!
 # General Finite-`N` Non-Decomposed Johnson Block Bound (`YpotC_HY_general`) for ALL `(m, k)`

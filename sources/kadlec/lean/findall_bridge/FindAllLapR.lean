@@ -15,7 +15,6 @@ limitations under the License.
 -/
 import LowerBounds.Grover.FindAllJohnson
 import LowerBounds.Grover.FindAllBlockPoly
-import Mathlib
 
 /-!
 # Split-Set Johnson Operators (`upB`, `upR`), Level-Independent `R`-Laplacian (`LapR`),

@@ -5,8 +5,10 @@ This note outlines a concrete, modular path to pair Marlon Moenius's Lean 4.35.0
 Robert Kadlec's non-decomposed parallel Johnson Bose–Mesner bounds (`PARALLEL_ADVERSARY_REPORT.md`),
 targeting the **80 of 110 open `k >= 2` cells** (`26/45` in $2 \le k \le m/2$ and `54/55` in $m \ge 2, k \ge m$)
 where the asymptotic non-decomposed Johnson bound strictly beats `max(relCost_floor_allB, relCost_floor_allC, relCost_floor_allD)`
-(by up to `+33.43%` at `(128, 64)` and `+32.04%` at `(1024, 512)`, lifting `(1024, 512)` from `0.019894` to `0.026269`,
-within `1.90%` of the Lean-verified `0.026769` 14-filter Kraus upper bound).
+(by up to `+33.43%` at `(128, 64)` and `+32.04%` at `(1024, 512)`, lifting `(1024, 512)` from `0.019894` to `0.026269` in 256-bit Arb,
+within `1.90%` of the external `0.026769` 14-filter Kraus upper-bound reference from prior benchmark work — note: not proved in `findall_bridge/`).
+
+> **Status update:** Both remaining Lean tasks outlined below have now been completed unconditionally against `SolvesFindAll` in `../lean/findall_bridge/` (`FindAllLapR.lean`, `FindAllGeneralHY.lean`, `FindAllGeneralFloor.lean`, `FindAllConcreteCells.lean`, 39 five-checker-verified targets, including concrete floors at `(4, 4)`, `(16, 16)`, and `(1024, 512)` at `> 0.026229`).
 
 ## Already Verified in Lean 4.35.0 (`../lean/JointFindAllCore.lean`)
 

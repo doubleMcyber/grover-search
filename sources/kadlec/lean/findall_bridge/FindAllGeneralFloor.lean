@@ -20,7 +20,6 @@ import LowerBounds.Grover.FindAllFloorCoreSlots
 import LowerBounds.Grover.FindAllOneSlotBound
 import LowerBounds.Grover.FindAllSlotsStatement
 import LowerBounds.Grover.ParallelOracle
-import Mathlib
 
 /-!
 # Unconditional End-to-End Non-Decomposed `m`-Slot Find-All Floor Against Google's `SolvesFindAll`
@@ -40,8 +39,8 @@ Completes BOTH halves of the general `(m, k)` Find-All bridge unconditionally ag
 3. Concrete unconditional corollaries against `SolvesFindAll`:
    - `relCost_floor_rational_schur`: generic zero-sqrt rational Schur instantiation for any `(m, k)`.
    - `relCost_floor_4_4_unconditional`: unconditional `(11454 / 10000) * (1 / π) ≤ F.relCost 4 4`.
-   - `relCost_floor_dimer_unconditional`: unconditional dimerization floor for ALL `2 * k ≤ m`
-     (covers all 45 open `2 ≤ k ≤ m / 2` cells, including `+33.43%` at `(128, 64)` and `(1024, 512)`).
+   - `relCost_floor_dimer_unconditional`: unconditional dimerization floor for ALL `2 * k ≤ m + 2`
+     (covers all 45 open `2 ≤ k ≤ m / 2` cells; instantiated at `(1024, 512)` in `FindAllConcreteCells.lean`).
 -/
 
 open QuantumComputation.Specs Operator ResourceCounting Filter Real

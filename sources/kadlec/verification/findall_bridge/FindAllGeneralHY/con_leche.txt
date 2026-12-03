@@ -1,1 +1,3 @@
 con-leche: accepted 17198 declarations (--verified)
+
+con-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul

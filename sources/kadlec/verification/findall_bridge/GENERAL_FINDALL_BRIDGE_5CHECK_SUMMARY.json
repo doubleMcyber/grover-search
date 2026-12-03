@@ -5,7 +5,7 @@
   "modules": [
     {
       "module": "FindAllLapR",
-      "source_sha256": "c9922d064f4430ef510ef04348f23428c2235edfde0b575262daf7001cbdc72b",
+      "source_sha256": "19ab0843739874e25c64e6c8f8860c0eee8bee64e598894d9bd7a67978004c40",
       "toolchain": "leanprover/lean4:v4.35.0",
       "targets": [
         "GroverParallel.up_eq_upB_add_upR",
@@ -31,31 +31,31 @@
       "all_five_passed": true,
       "lean": {
         "exit": 0,
-        "sec": 28.7
+        "sec": 141.097
       },
       "leanchecker": {
         "exit": 0,
-        "sec": 30.349
+        "sec": 51.319
       },
       "export": {
         "exit": 0,
-        "sec": 11.055,
+        "sec": 12.963,
         "bytes": 75119015,
         "sha256": "d915717a635b95a38885370d660a5dadf62047706e8bf8c74b87cb6ecbe3e4fb"
       },
       "con_leche_verified": {
         "exit": 0,
-        "sec": 6.18,
+        "sec": 6.499,
         "accepted": 16080
       },
       "con_ron_verified": {
         "exit": 0,
-        "sec": 3.254,
+        "sec": 3.094,
         "accepted": 16080
       },
       "nanoda_bin": {
         "exit": 0,
-        "sec": 3.431,
+        "sec": 3.326,
         "checked": 17268,
         "axioms": [
           "Classical.choice",
@@ -64,11 +64,11 @@
         ],
         "unpermitted": []
       },
-      "utc_completed": "2026-12-02T19:46:22.260279+00:00"
+      "utc_completed": "2026-12-03T10:35:04.036056+00:00"
     },
     {
       "module": "FindAllGeneralHY",
-      "source_sha256": "8b18987021fe891227eb512ff19a1cacfe45fc124adb93775af040f30dd5b0fe",
+      "source_sha256": "7fd84da88c3fe4de1dbf441b9c002757faf0ff21968fabfce9996d65c2f044ca",
       "toolchain": "leanprover/lean4:v4.35.0",
       "targets": [
         "GroverParallel.YpotC_diag",
@@ -84,31 +84,31 @@
       "all_five_passed": true,
       "lean": {
         "exit": 0,
-        "sec": 51.08
+        "sec": 67.127
       },
       "leanchecker": {
         "exit": 0,
-        "sec": 30.357
+        "sec": 45.891
       },
       "export": {
         "exit": 0,
-        "sec": 11.741,
+        "sec": 12.854,
         "bytes": 95800843,
         "sha256": "7532b8d1b6215763823646754feab912516ae993fba95a98963e0b64cf178505"
       },
       "con_leche_verified": {
         "exit": 0,
-        "sec": 8.707,
+        "sec": 9.959,
         "accepted": 17198
       },
       "con_ron_verified": {
         "exit": 0,
-        "sec": 5.254,
+        "sec": 4.35,
         "accepted": 17198
       },
       "nanoda_bin": {
         "exit": 0,
-        "sec": 6.076,
+        "sec": 5.898,
         "checked": 18408,
         "axioms": [
           "Classical.choice",
@@ -117,11 +117,11 @@
         ],
         "unpermitted": []
       },
-      "utc_completed": "2026-12-02T19:48:15.564695+00:00"
+      "utc_completed": "2026-12-03T10:37:30.217351+00:00"
     },
     {
       "module": "FindAllGeneralFloor",
-      "source_sha256": "5bb14af514f968d031eea50df17f496f2f04d094843ac31654e9f75058494be9",
+      "source_sha256": "1dab6a3a14cee98ca9ba72e030cac0af8c6d580c58ffaf1cdf59d568541c537d",
       "toolchain": "leanprover/lean4:v4.35.0",
       "targets": [
         "GroverParallel.hH_multi_nondecomp",
@@ -138,31 +138,31 @@
       "all_five_passed": true,
       "lean": {
         "exit": 0,
-        "sec": 29.296
+        "sec": 28.286
       },
       "leanchecker": {
         "exit": 0,
-        "sec": 29.968
+        "sec": 45.44
       },
       "export": {
         "exit": 0,
-        "sec": 23.732,
+        "sec": 20.617,
         "bytes": 290255165,
         "sha256": "fd5c5024e641a2f844e9304125527c855370c988bb4f93b540ce4cd3169362d6"
       },
       "con_leche_verified": {
         "exit": 0,
-        "sec": 34.761,
+        "sec": 30.446,
         "accepted": 42074
       },
       "con_ron_verified": {
         "exit": 0,
-        "sec": 19.56,
+        "sec": 19.122,
         "accepted": 42074
       },
       "nanoda_bin": {
         "exit": 0,
-        "sec": 26.944,
+        "sec": 28.018,
         "checked": 43998,
         "axioms": [
           "Classical.choice",
@@ -171,11 +171,11 @@
         ],
         "unpermitted": []
       },
-      "utc_completed": "2026-12-02T19:51:00.049664+00:00"
+      "utc_completed": "2026-12-03T10:40:22.387280+00:00"
     },
     {
       "module": "FindAllConcreteCells",
-      "source_sha256": "fd0cc0f36b54207554f7aa0a4ad410a65384babad6e1f21346f4a46624ef840a",
+      "source_sha256": "de81407a14f1e4592c9dd4d837dd403e4ace5825b9e56195901b2708718aaf1d",
       "toolchain": "leanprover/lean4:v4.35.0",
       "targets": [
         "GroverParallel.harmonicSqrtSum_le_midpoint_tail",
@@ -187,31 +187,31 @@
       "all_five_passed": true,
       "lean": {
         "exit": 0,
-        "sec": 35.102
+        "sec": 34.568
       },
       "leanchecker": {
         "exit": 0,
-        "sec": 49.762
+        "sec": 49.037
       },
       "export": {
         "exit": 0,
-        "sec": 22.614,
+        "sec": 27.098,
         "bytes": 322923390,
         "sha256": "7323a83f73a6cc11cb736c9610150ec4fb984f8e5620dd8e17024d77dd47098b"
       },
       "con_leche_verified": {
         "exit": 0,
-        "sec": 39.644,
+        "sec": 38.538,
         "accepted": 45360
       },
       "con_ron_verified": {
         "exit": 0,
-        "sec": 24.254,
+        "sec": 22.42,
         "accepted": 45360
       },
       "nanoda_bin": {
         "exit": 0,
-        "sec": 32.086,
+        "sec": 23.038,
         "checked": 47318,
         "axioms": [
           "Classical.choice",
@@ -220,8 +220,8 @@
         ],
         "unpermitted": []
       },
-      "utc_completed": "2026-12-02T19:54:23.743644+00:00"
+      "utc_completed": "2026-12-03T10:43:37.335488+00:00"
     }
   ],
-  "utc_completed": "2026-12-02T19:54:23.744119+00:00"
+  "utc_completed": "2026-12-03T10:43:37.336754+00:00"
 }

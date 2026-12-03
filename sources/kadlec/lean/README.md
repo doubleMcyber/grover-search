@@ -9,7 +9,7 @@ All Lean developments below target `leanprover/lean4:v4.35.0` against the frozen
 | Google-spec lower bounds incl. `FindAllJohnson*.lean` | `github.com/doubleMcyber/quantum-specs` | `9274200` | 5 checking paths PASS (`../verification/`) |
 | Find-Any all-positive `IsGLB`, finite sharpenings, and submission bridge (35 files: 4 `P1Upgrade/*` + 31 `Track2Grover/*`) | [`findany/`](findany/) | `a1dfd295` / `a51c5ddb` / `8db17431` / `14b8441d` | 5 checking paths PASS (`../verification/findany/`) |
 | Joint `Find-All` limiting-program algebraic core (15 theorems) | [`JointFindAllCore.lean`](JointFindAllCore.lean) | `4adab766` | 5 checking paths PASS (`../verification/`) |
-| **General unconditional finite-$N$ `Find-All` bridge** (`FindAllLapR`, `FindAllGeneralHY`, `FindAllGeneralFloor`, `FindAllConcreteCells` — 39 exported targets directly against `SolvesFindAll`) | [`findall_bridge/`](findall_bridge/) (imports `quantum-specs@9274200` + `JointFindAllCore.lean`) | `c9922d06` / `8b189870` / `5bb14af5` / `fd0cc0f3` | **5 checking paths PASS**, `0` warnings (`../verification/findall_bridge/`) |
+| **General unconditional finite-$N$ `Find-All` bridge** (`FindAllLapR`, `FindAllGeneralHY`, `FindAllGeneralFloor`, `FindAllConcreteCells` — 39 exported targets directly against `SolvesFindAll`) | [`findall_bridge/`](findall_bridge/) (imports `quantum-specs@9274200` + `JointFindAllCore.lean`) | `19ab0843` / `7fd84da8` / `1dab6a3a` / `de81407a` (pure LF) | **5 checking paths PASS**, `0` Lean linter warnings & `0` direct-Mathlib Lake module notices (`../verification/findall_bridge/`) |
 
 ## Unconditional General Find-All Bridge (`findall_bridge/`)
 
@@ -35,9 +35,12 @@ The 4 modules in `findall_bridge/` close the general finite-$N$ bridge for ALL `
    - `(16, 16)` (`k ≥ m` non-dimer regime): `(11774 / 10000) * ((2 / π) / √16) < F.relCost 16 16`
      (`> +17.74%` over `RelCostFloorAllC`, via 136 exact `ℕ` pivot inequalities).
    - `(1024, 512)` (tightest cell of the 110-cell grid): `26229 / 1000000 < F.relCost 1024 512`
-     (`> 97.98%` of our Lean-verified `0.026769` upper-bound coefficient and `> +31.8%` over
-     `RelCostFloorAllC`, via the mixed-parity dimer witness `ind1024_512` and midpoint telescoping
-     `harmonicSqrtSum_le_midpoint_tail`).
+     (`> 0.026229`, `+31.84%` over `RelCostFloorAllC`, via the mixed-parity dimer witness
+     `ind1024_512` and midpoint telescoping `harmonicSqrtSum_le_midpoint_tail`; reaches `99.85%` of
+     the `0.026269` 256-bit Arb limiting-program optimum `[58, 444]` and `97.98%` of the external
+     `0.026769` 14-filter upper-bound reference, which is prior work not proved in `findall_bridge/`).
+
+*(Note on Lake warnings: all four `findall_bridge/` modules have `0` Lean linter warnings and omit redundant direct `import Mathlib` lines so `lake build` emits `0` module-system import notices on them; `JointFindAllCore.lean` is kept untouched at `4adab766` for compatibility with `lean/moenius_findall/BUNDLE.sha256` and emits 5 Lake module-system notices for its `Mathlib.*` imports.)*
 
 ## Verification Tiers
 

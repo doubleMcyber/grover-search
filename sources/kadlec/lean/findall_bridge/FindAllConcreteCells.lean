@@ -14,7 +14,6 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -/
 import FindAllGeneralFloor
-import Mathlib
 
 /-!
 # Flagship Unconditional Concrete Cell Floors Directly Against Google's `SolvesFindAll`
@@ -31,10 +30,11 @@ open grid:
 
 2. **`relCost_floor_1024_512_unconditional`** (`2 ≤ k ≤ m / 2` dimer regime, tightest cell):
      `(26229 / 1000000 : ℝ) < (F.relCost 1024 512 : ℝ)`
-   Uses the skipped-vertex optimal dimer indicator `r ≤ 215 ? even : odd` and an elementary
-   midpoint telescoping upper bound on `groverHarmonicSqrtSum 512`. Sits at **`97.98%`** of our
-   Lean-verified `0.026769` upper bound (a fully machine-checked two-sided bracket on the
-   tightest cell of the 110-cell grid, beating `RelCostFloorAllC` by `> +31.8%`!).
+   Uses the skipped-vertex dimer indicator `r ≤ 215 ? even : odd` and an elementary midpoint
+   telescoping upper bound on `groverHarmonicSqrtSum 512`. This proves `> 0.026229` (`> +31.84%`
+   over `RelCostFloorAllC`, and `99.85%` of the `0.026269` 256-bit Arb limiting-program optimum
+   using the `[58, 444]` witness). Compared against the external `0.026769` upper-bound reference
+   (prior benchmark work, not proved in this module), `0.026229 / 0.026769 ≈ 97.98%`.
 -/
 
 open QuantumComputation.Specs Real
@@ -342,7 +342,7 @@ theorem relCost_floor_16_16_unconditional (F : FindAllFiller) (hF : SolvesFindAl
     linarith [hH_le, hF_ge, hrat]
   exact hstrict.trans_le hgen
 
-/-! ### 3. Unconditional `(1024, 512)` floor (`> 0.026229`, `97.98%` of Lean `0.026769` UB) -/
+/-! ### 3. Unconditional `(1024, 512)` floor (`> 0.026229` dimer witness vs `0.026269` Arb opt) -/
 
 /-- Optimal skipped-vertex dimer indicator for `(1024, 512)`:
 even indices `0, 2, ..., 214`, then skip `215, 216`, then odd indices `217, 219, ..., 511`. -/
@@ -509,9 +509,9 @@ private lemma chunk_bound_in_Ico (f : ℕ → ℝ) (hf_nn : ∀ r, 0 ≤ f r)
             · exact le_rfl
 
 /-- **Flagship unconditional `(1024, 512)` floor directly against `SolvesFindAll`:**
-Certifies `(26229 / 1000000 : ℝ) < (F.relCost 1024 512 : ℝ)` — sitting at **`97.98%`** of our
-Lean-verified `0.026769` upper bound (a complete two-sided machine-checked bracket on the
-tightest cell of the 110-cell grid, beating `RelCostFloorAllC` by `> +31.8%`!). -/
+Certifies `(26229 / 1000000 : ℝ) < (F.relCost 1024 512 : ℝ)` (`> +31.84%` over `RelCostFloorAllC`,
+reaching `99.85%` of the `0.026269` 256-bit Arb limiting-program optimum and `97.98%` of the
+external `0.026769` upper-bound reference, which is not proved in this module). -/
 theorem relCost_floor_1024_512_unconditional (F : FindAllFiller) (hF : SolvesFindAll F)
     (hcell : F.cells 1024 512 = true) :
     (26229 / 1000000 : ℝ) < (F.relCost 1024 512 : ℝ) := by
