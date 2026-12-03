@@ -36,9 +36,10 @@ The 4 modules in `findall_bridge/` close the general finite-$N$ bridge for ALL `
      (`> +17.74%` over `RelCostFloorAllC`, via 136 exact `ℕ` pivot inequalities).
    - `(1024, 512)` (tightest cell of the 110-cell grid): `26229 / 1000000 < F.relCost 1024 512`
      (`> 0.026229`, `+31.84%` over `RelCostFloorAllC`, via the mixed-parity dimer witness
-     `ind1024_512` and midpoint telescoping `harmonicSqrtSum_le_midpoint_tail`; reaches `99.85%` of
-     the `0.026269` 256-bit Arb limiting-program optimum `[58, 444]` and `97.98%` of the external
-     `0.026769` 14-filter upper-bound reference, which is prior work not proved in `findall_bridge/`).
+     `ind1024_512` and midpoint telescoping `harmonicSqrtSum_le_midpoint_tail`; `≈ 99.85%` of the
+     `0.026268818` [rounded `0.026269`] 256-bit Arb limiting-program value and `≈ 97.98%` of the
+     externally reported `0.026769` 14-filter upper bound from `10.5281/zenodo.24638041`, which is
+     not proved or re-checked in this bundle).
 
 *(Note on Lake warnings: all four `findall_bridge/` modules have `0` Lean linter warnings and omit redundant direct `import Mathlib` lines so `lake build` emits `0` module-system import notices on them; `JointFindAllCore.lean` is kept untouched at `4adab766` for compatibility with `lean/moenius_findall/BUNDLE.sha256` and emits 5 Lake module-system notices for its `Mathlib.*` imports.)*
 
