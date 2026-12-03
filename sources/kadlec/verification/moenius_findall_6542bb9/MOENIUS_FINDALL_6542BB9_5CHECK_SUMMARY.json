@@ -1,0 +1,148 @@
+{
+  "suite": "MoeniusFindAll_6542bb9",
+  "repo": "doubleMcyber/grover-search-joint",
+  "commit": "6542bb9f01f94ba843f1fa1f7336187af6b6fe49",
+  "path": "lean/moenius_findall/",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "modules_built": 54,
+  "total_build_sec": 1240.449,
+  "static_scan_hits": [],
+  "bundle_sha256_verified": true,
+  "spec_inputs_sha256_verified": true,
+  "upstream_grover_sha256": "4f306c514ca117885ffbb11e894708d25cc695b5a8f5dce6c86d48182f9cf59c",
+  "all_five_passed": true,
+  "groups": [
+    {
+      "group": "Moenius_FindAllParity",
+      "root_module": "FindAllParityFloor",
+      "targets": [
+        "GroverParallel.ParitySlots.hH_parallel_parity",
+        "GroverParallel.fa_floor_core_parity"
+      ],
+      "all_five_passed": true,
+      "leanchecker": {
+        "exit": 0,
+        "sec": 46.267
+      },
+      "export": {
+        "exit": 0,
+        "sec": 23.14,
+        "bytes": 264124361,
+        "sha256": "21f7ba278b7d6f48d1fc52657c866a83de58165d54842df76414905346f77ee5"
+      },
+      "con_leche_verified": {
+        "exit": 0,
+        "sec": 29.473,
+        "accepted": 41283
+      },
+      "con_ron_verified": {
+        "exit": 0,
+        "sec": 18.058,
+        "accepted": 41283
+      },
+      "nanoda_bin": {
+        "exit": 0,
+        "sec": 24.202,
+        "checked": 43207,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "unpermitted": []
+      },
+      "utc_completed": "2026-12-03T05:05:47.440456+00:00"
+    },
+    {
+      "group": "Moenius_TwoTwo_Unconditional",
+      "root_module": "AsymptoticTwo",
+      "targets": [
+        "FiniteJohnson.AsymptoticTwo.relCost_floor_of_normalized",
+        "FiniteJohnson.AsymptoticTwo.solvesFindAll_two_two",
+        "FiniteJohnson.AsymptoticTwo.johnson22_closed_form",
+        "FiniteJohnson.AsymptoticTwo.johnson22_gt_allC",
+        "FiniteJohnson.AsymptoticTwo.johnson22_lt_allD"
+      ],
+      "all_five_passed": true,
+      "leanchecker": {
+        "exit": 0,
+        "sec": 44.618
+      },
+      "export": {
+        "exit": 0,
+        "sec": 19.804,
+        "bytes": 277999562,
+        "sha256": "f5c0d53499eaa5e3575a2ef25bcee192c4163b9ffeb34e4b74f972baa321b7e3"
+      },
+      "con_leche_verified": {
+        "exit": 0,
+        "sec": 29.478,
+        "accepted": 42195
+      },
+      "con_ron_verified": {
+        "exit": 0,
+        "sec": 17.05,
+        "accepted": 42195
+      },
+      "nanoda_bin": {
+        "exit": 0,
+        "sec": 29.428,
+        "checked": 44127,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "unpermitted": []
+      },
+      "utc_completed": "2026-12-03T05:08:08.024716+00:00"
+    },
+    {
+      "group": "Moenius_FourFour_Unconditional",
+      "root_module": "QC22Four",
+      "targets": [
+        "FiniteJohnson.AsymptoticFour.remainingTask44",
+        "FiniteJohnson.AsymptoticFour.canonicalRepresentation44",
+        "FiniteJohnson.AsymptoticFour.solvesFindAll_four_four",
+        "FiniteJohnson.AsymptoticFour.solvesFindAll_four_four_of_canonical",
+        "FiniteJohnson.AsymptoticFour.johnson44_closed_form",
+        "FiniteJohnson.AsymptoticFour.johnson44_gt_allC",
+        "FiniteJohnson.AsymptoticFour.johnson44_gt_allD"
+      ],
+      "all_five_passed": true,
+      "leanchecker": {
+        "exit": 0,
+        "sec": 69.726
+      },
+      "export": {
+        "exit": 0,
+        "sec": 31.585,
+        "bytes": 355914002,
+        "sha256": "9b4e91cfbd7baa82e800041c6306ded8de98dc8df8464097edb59c0ae241ced5"
+      },
+      "con_leche_verified": {
+        "exit": 0,
+        "sec": 47.669,
+        "accepted": 47871
+      },
+      "con_ron_verified": {
+        "exit": 0,
+        "sec": 27.263,
+        "accepted": 47871
+      },
+      "nanoda_bin": {
+        "exit": 0,
+        "sec": 39.892,
+        "checked": 49861,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "unpermitted": []
+      },
+      "utc_completed": "2026-12-03T05:11:44.430100+00:00"
+    }
+  ],
+  "utc_completed": "2026-12-03T05:11:44.432290+00:00"
+}

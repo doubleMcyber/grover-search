@@ -7,9 +7,10 @@ with strictly standard axioms `[Classical.choice, Quot.sound, propext]` (`0` unp
 
 ## Verification Scope & Summary
 
-1. **Marlon Moenius's pinned source trees (75 modules rebuilt from source, 8 export closures, 22 targets):**
+1. **Marlon Moenius's pinned source trees (129 modules rebuilt from source, 11 export closures, 36 targets):**
    - `doubleMcyber/theorem-s-lean@c31d3895b6db` (20 modules, 3 export groups, 10 targets): **PASS (5/5)**.
    - `doubleMcyber/quantum-specs@92742002279b` (`LowerBounds/Grover/*`, 55 modules, 5 export groups, 12 targets): **PASS (5/5)**.
+   - `doubleMcyber/grover-search-joint@6542bb9` `lean/moenius_findall/` (54 modules rebuilt fresh from source, `BUNDLE.sha256` 136/136 & `SPEC_INPUTS.sha256` 56/56 verified, 0 static scan hits; 3 export groups, 14 flagship targets covering `FindAllParityFloor`, unconditional `(2, 2)`, and unconditional `(4, 4)`): **3 / 3 PASS (5/5)** — receipts & sanitized `.txt` logs in [`moenius_findall_6542bb9/`](moenius_findall_6542bb9/).
 2. **Joint `Find-All` algebraic core (`../lean/JointFindAllCore.lean`, SHA `4adab766f879`, 15 targets):**
    - **PASS (5/5)**, `0` warnings.
 3. **General unconditional finite-$N$ `Find-All` bridge (`../lean/findall_bridge/`, 4 modules, 39 targets, against `quantum-specs@9274200`):**
@@ -61,3 +62,6 @@ with strictly standard axioms `[Classical.choice, Quot.sound, propext]` (`0` unp
 | `quantum-specs@9274200` | `Grover_FindAll_Slots_allC` | `LowerBounds.Grover.FindAllSlots` (`findAll_floor_FL_m`, `relCost_floor_allC`) | 273,155,796 | `f5d978315642113309ea55359767e1abc074fdfc28b7431fa28e90b0e2bfda6c` | 41,670 | 43,594 | `Classical.choice, Quot.sound, propext` |
 | `quantum-specs@9274200` | `Grover_FindAll_Reveal_allD` | `LowerBounds.Grover.FindAllReveal` (`findAll_floor_reveal`, `relCost_floor_allD`) | 304,120,002 | `0d7dff1e667116224708a0395f606b35014bf25f518d437e351e306877462c4b` | 44,884 | 46,838 | `Classical.choice, Quot.sound, propext` |
 | `../lean/JointFindAllCore.lean` (`4adab76`) | `JointFindAllCore` | `JointFindAllCore` (15 theorems) | 75,684,639 | `8db103397e2e796d02af351fb8f4e930c1cf5b9aa0bb5a410534de62c0a02581` | 16,116 | 17,326 | `Classical.choice, Quot.sound, propext` |
+| `grover-search-joint@6542bb9` (`lean/moenius_findall/`) | `Moenius_FindAllParity` | `FindAllParityFloor` (`hH_parallel_parity`, `fa_floor_core_parity`) | 264,124,361 | `21f7ba278b7d6f48d1fc52657c866a83de58165d54842df76414905346f77ee5` | 41,283 | 43,207 | `Classical.choice, Quot.sound, propext` |
+| `grover-search-joint@6542bb9` (`lean/moenius_findall/`) | `Moenius_TwoTwo_Unconditional` | `AsymptoticTwo` (`relCost_floor_of_normalized`, `solvesFindAll_two_two`, `johnson22_closed_form`, `johnson22_gt_allC`, `johnson22_lt_allD`) | 277,999,562 | `f5c0d53499eaa5e3575a2ef25bcee192c4163b9ffeb34e4b74f972baa321b7e3` | 42,195 | 44,127 | `Classical.choice, Quot.sound, propext` |
+| `grover-search-joint@6542bb9` (`lean/moenius_findall/`) | `Moenius_FourFour_Unconditional` | `QC22Four` (`remainingTask44`, `canonicalRepresentation44`, `solvesFindAll_four_four`, `solvesFindAll_four_four_of_canonical`, `johnson44_closed_form`, `johnson44_gt_allC`, `johnson44_gt_allD`) | 355,914,002 | `9b4e91cfbd7baa82e800041c6306ded8de98dc8df8464097edb59c0ae241ced5` | 47,871 | 49,861 | `Classical.choice, Quot.sound, propext` |

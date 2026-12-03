@@ -1,0 +1,54 @@
+theorem FiniteJohnson.AsymptoticFour.remainingTask44 : FiniteJohnson.GeneralRepresentation.RemainingTask44 := _
+
+theorem FiniteJohnson.AsymptoticFour.canonicalRepresentation44 : FiniteJohnson.FourBlocks.CanonicalRepresentation44 := _
+
+theorem FiniteJohnson.AsymptoticFour.solvesFindAll_four_four (F : GroverParallel.FindAllFiller)
+  (hF : GroverParallel.SolvesFindAll F)
+  (hcell : Eq (GroverParallel.FindAllFiller.cells F (OfNat.ofNat 4) (OfNat.ofNat 4)) Bool.true) :
+  LE.le FiniteJohnson.AsymptoticFour.johnson44
+    (NNRat.cast (GroverParallel.FindAllFiller.relCost F (OfNat.ofNat 4) (OfNat.ofNat 4))) :=
+  _
+
+theorem FiniteJohnson.AsymptoticFour.solvesFindAll_four_four_of_canonical (h :
+    FiniteJohnson.FourBlocks.CanonicalRepresentation44) (F : GroverParallel.FindAllFiller)
+  (hF : GroverParallel.SolvesFindAll F)
+  (hcell : Eq (GroverParallel.FindAllFiller.cells F (OfNat.ofNat 4) (OfNat.ofNat 4)) Bool.true) :
+  LE.le FiniteJohnson.AsymptoticFour.johnson44
+    (NNRat.cast (GroverParallel.FindAllFiller.relCost F (OfNat.ofNat 4) (OfNat.ofNat 4))) :=
+  _
+
+theorem FiniteJohnson.AsymptoticFour.johnson44_closed_form :
+  Eq FiniteJohnson.AsymptoticFour.johnson44
+    (HDiv.hDiv
+      (HMul.hMul (OfNat.ofNat 4)
+        (HAdd.hAdd
+          (HAdd.hAdd
+            (HAdd.hAdd (HDiv.hDiv (OfNat.ofNat 4083) (OfNat.ofNat 20000))
+              (HDiv.hDiv (HDiv.hDiv (OfNat.ofNat 1953) (OfNat.ofNat 10000)) (Real.sqrt (OfNat.ofNat 3))))
+            (HDiv.hDiv (HDiv.hDiv (OfNat.ofNat 1511) (OfNat.ofNat 10000)) (Real.sqrt (OfNat.ofNat 2))))
+          (HDiv.hDiv (OfNat.ofNat 467) (OfNat.ofNat 1250))))
+      (HMul.hMul Real.pi
+        (HAdd.hAdd
+          (HAdd.hAdd (HDiv.hDiv (OfNat.ofNat 3) (OfNat.ofNat 2))
+            (HDiv.hDiv (OfNat.ofNat 1) (Real.sqrt (OfNat.ofNat 2))))
+          (HDiv.hDiv (OfNat.ofNat 1) (Real.sqrt (OfNat.ofNat 3)))))) :=
+  _
+
+theorem FiniteJohnson.AsymptoticFour.johnson44_gt_allC :
+  LT.lt (HMul.hMul (HDiv.hDiv (OfNat.ofNat 11454) (OfNat.ofNat 10000)) (HDiv.hDiv (OfNat.ofNat 1) Real.pi))
+    FiniteJohnson.AsymptoticFour.johnson44 :=
+  _
+
+theorem FiniteJohnson.AsymptoticFour.johnson44_gt_allD :
+  LT.lt
+    (HDiv.hDiv (HAdd.hAdd (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) (HDiv.hDiv (OfNat.ofNat 1) Real.pi))
+      FiniteJohnson.AsymptoticFour.harmonic4) FiniteJohnson.AsymptoticFour.johnson44 :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 49861 declarations with no errors

@@ -16,7 +16,7 @@ Feel free to move, link, or reorganize anything as the joint manuscript comes to
   - `Track2Grover/` (31 modules: `FindAnyLowerBound.lean`, `TighterFindAny.lean`, `UniversalFindAny.lean`, `DenseFindAny.lean`, `Any/*`, and all supporting `Lower*`/`Coupled*` modules).
 - **`lean/JointFindAllCore.lean`** (`4adab76`) — Five-checker-verified limiting-program algebraic core lemmas (15 theorems).
 - **`verification/`** — Five-checking-path verification receipts (`lean 4.35.0`, `leanchecker`, `con-leche --verified`, `con-ron --verified`, `nanoda_bin`) across three kernel lineages for:
-  - `doubleMcyber/theorem-s-lean@c31d389` & `doubleMcyber/quantum-specs@9274200`,
+  - `doubleMcyber/theorem-s-lean@c31d389`, `doubleMcyber/quantum-specs@9274200`, and `lean/moenius_findall/@6542bb9` (`verification/moenius_findall_6542bb9/`: 54 modules, 3 export groups, 14 flagship targets — `FindAllParityFloor`, unconditional `(2, 2)`, unconditional `(4, 4)`),
   - `JointFindAllCore.lean` (`4adab76`),
   - `verification/findall_bridge/` (all 4 unconditional Find-All bridge modules, 39 targets),
   - `verification/findany/` (`P1_ALL_5CHECKER_SUMMARY.json`, all 4 `P1Upgrade_*_VERIFICATION.json` receipts, `external_findany_lowerbound.json`, `external_findany_tighter.json`, and Linux comparator / `leanchecker` logs).

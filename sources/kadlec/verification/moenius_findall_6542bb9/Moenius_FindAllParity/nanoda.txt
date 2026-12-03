@@ -1,0 +1,39 @@
+theorem GroverParallel.ParitySlots.hH_parallel_parity :
+  forall {n m k Q : Nat} (Y : GroverParallel.KSet n k → GroverParallel.KSet n k → Real),
+  (forall (B : Finset (Fin (HPow.hPow (OfNat.ofNat 2) n))),
+    LE.le (Finset.card B) m → GroverParallel.HY Y (GroverParallel.ParitySlots.sigma B)) →
+  (forall (c : Nat) (r : QRegister (HMul.hMul (HAdd.hAdd n (OfNat.ofNat 1)) m) Q)
+    (v : GroverParallel.KSet n k → Fin (HPow.hPow (OfNat.ofNat 2) Q) → Complex),
+  LE.le
+    (HSub.hSub (GroverParallel.gramY Y v)
+      (GroverParallel.gramY Y
+        (fun (S : GroverParallel.KSet n k) => Matrix.mulVec (GroverParallel.GK n m k Q S c r) (v S))))
+    (Finset.sum Finset.univ (fun (S : GroverParallel.KSet n k) => GroverLowerBound.nsq (v S)))) :=
+  _
+
+theorem GroverParallel.fa_floor_core_parity :
+  forall {n m k Q : Nat},
+  LE.le (OfNat.ofNat 1) k → LE.le k (HPow.hPow (OfNat.ofNat 2) n) → (forall (c :
+      OracleDynamicCircuit (Operator.Unitary (HPow.hPow (OfNat.ofNat 2) Q)) QuantumComputation.Specs.Grover.Var Q
+        (HMul.hMul (HAdd.hAdd n (OfNat.ofNat 1)) m)),
+  GroverParallel.MeetsFindAllSpec k c → (forall (Y : GroverParallel.KSet n k → GroverParallel.KSet n k → Real),
+  (forall (B : Finset (Fin (HPow.hPow (OfNat.ofNat 2) n))),
+    LE.le (Finset.card B) m → GroverParallel.HY Y (GroverParallel.ParitySlots.sigma B)) →
+  (forall (S : GroverParallel.KSet n k), LE.le (Y S S) (OfNat.ofNat 0)) → (forall (bound : Real),
+  QuantumComputation.Specs.AvgOracleCostBound k
+      (fun (S : Finset (Fin (HPow.hPow (OfNat.ofNat 2) n))) =>
+      ResourceCounting.CostModel.ofEmbeddedOracle (QuantumComputation.Specs.groverParallelMarkingOracle m S))
+      (fun (S : Finset (Fin (HPow.hPow (OfNat.ofNat 2) n))) => GroverParallel.programOf c S) bound →
+  LE.le
+    (Finset.sum Finset.univ
+      (fun (S : GroverParallel.KSet n k) => Finset.sum Finset.univ (fun (S' : GroverParallel.KSet n k) => Y S S')))
+    (HMul.hMul (Nat.cast (Nat.choose (HPow.hPow (OfNat.ofNat 2) n) k)) bound)))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 43207 declarations with no errors

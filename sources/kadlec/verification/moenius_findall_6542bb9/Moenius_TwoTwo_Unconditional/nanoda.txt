@@ -1,0 +1,43 @@
+theorem FiniteJohnson.AsymptoticTwo.relCost_floor_of_normalized (c₀ c₁ : Real)
+  (hc :
+    LE.le (HMul.hMul (OfNat.ofNat 2) (HAdd.hAdd (HPow.hPow c₀ (OfNat.ofNat 2)) (HPow.hPow c₁ (OfNat.ofNat 2))))
+      (OfNat.ofNat 1)) (F : GroverParallel.FindAllFiller) (hF : GroverParallel.SolvesFindAll F)
+  (hcell : Eq (GroverParallel.FindAllFiller.cells F (OfNat.ofNat 2) (OfNat.ofNat 2)) Bool.true) :
+  LE.le
+    (HDiv.hDiv
+      (HMul.hMul (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2))
+        (HAdd.hAdd (HDiv.hDiv c₀ (Real.sqrt (OfNat.ofNat 2))) c₁)) FiniteJohnson.AsymptoticTwo.baseline22)
+    (NNRat.cast (GroverParallel.FindAllFiller.relCost F (OfNat.ofNat 2) (OfNat.ofNat 2))) :=
+  _
+
+theorem FiniteJohnson.AsymptoticTwo.solvesFindAll_two_two (F : GroverParallel.FindAllFiller)
+  (hF : GroverParallel.SolvesFindAll F)
+  (hcell : Eq (GroverParallel.FindAllFiller.cells F (OfNat.ofNat 2) (OfNat.ofNat 2)) Bool.true) :
+  LE.le FiniteJohnson.AsymptoticTwo.johnson22
+    (NNRat.cast (GroverParallel.FindAllFiller.relCost F (OfNat.ofNat 2) (OfNat.ofNat 2))) :=
+  _
+
+theorem FiniteJohnson.AsymptoticTwo.johnson22_closed_form :
+  Eq FiniteJohnson.AsymptoticTwo.johnson22
+    (HDiv.hDiv (Real.sqrt (OfNat.ofNat 6))
+      (HMul.hMul Real.pi (HAdd.hAdd (OfNat.ofNat 1) (HDiv.hDiv (OfNat.ofNat 1) (Real.sqrt (OfNat.ofNat 2)))))) :=
+  _
+
+theorem FiniteJohnson.AsymptoticTwo.johnson22_gt_allC :
+  LT.lt (HDiv.hDiv (HDiv.hDiv (OfNat.ofNat 2) Real.pi) (Real.sqrt (OfNat.ofNat 2)))
+    FiniteJohnson.AsymptoticTwo.johnson22 :=
+  _
+
+theorem FiniteJohnson.AsymptoticTwo.johnson22_lt_allD :
+  LT.lt FiniteJohnson.AsymptoticTwo.johnson22
+    (HDiv.hDiv (HAdd.hAdd (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) (HDiv.hDiv (OfNat.ofNat 1) Real.pi))
+      (HAdd.hAdd (OfNat.ofNat 1) (HDiv.hDiv (OfNat.ofNat 1) (Real.sqrt (OfNat.ofNat 2))))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 44127 declarations with no errors
