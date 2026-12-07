@@ -1,0 +1,42 @@
+{
+  "title": "Adaptive Parallel Quantum Search: Sharp Find-Any Optimality and Unconditional Find-All Lower Bounds",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "Unified theoretical and multi-kernel Lean 4.35.0 formal treatment of adaptive zero-error parallel quantum Find-Any search (sharp leading constant gamma = pi/8 + 1/4, relative coefficient rho_* = 1/2 + 1/pi across all positive (m,k)) and unconditional eventual parallel quantum Find-All lower bounds against Google DeepMind's frozen SolvesFindAll specification via canonical finite representations at (2,2)/(4,4) and a general level-independent R-Laplacian perturbation theorem for all m,k >= 1, instantiated concretely at (4,4), (16,16), and (1024,512) (r > 0.026229, +31.84% over allC), paired with a standalone zero-optimizer 256-bit FLINT Arb verifier certifying all 110 open k >= 2 grid cells.",
+  "creators": [
+    {
+      "name": "Moenius, Marlon",
+      "affiliation": "Stanford University"
+    },
+    {
+      "name": "Kadlec, Robert",
+      "affiliation": "Masaryk University",
+      "orcid": "0009-0003-9245-8130"
+    }
+  ],
+  "keywords": [
+    "quantum query complexity",
+    "Grover search",
+    "adaptive quantum search",
+    "parallel quantum search",
+    "Johnson scheme",
+    "Lean 4",
+    "formal verification",
+    "interval arithmetic"
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.24730753",
+      "relation": "cites",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.5281/zenodo.24638041",
+      "relation": "cites",
+      "resource_type": "software"
+    }
+  ],
+  "notes": "DRAFT METADATA STAGED FOR CO-AUTHOR REVIEW AND EXPLICIT SIGN-OFF BY MARLON MOENIUS PRIOR TO PUBLIC ZENODO UPLOAD."
+}
