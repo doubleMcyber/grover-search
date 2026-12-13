@@ -4,11 +4,12 @@
 
 ## Contents
 
-- `main.pdf` — 30-page compiled manuscript with 3 vector figures in standard LaTeX formatting (0 LaTeX/hyperref/package warnings, 0 undefined references, 0 overfull hboxes, abstract 1,871 chars).
+- `main.pdf` — 33-page compiled v4 manuscript (incorporating Marlon Moenius's Theorem 11 & Proposition 12 and all five audit fixes) with 3 vector figures in standard LaTeX formatting (0 LaTeX/hyperref/package warnings, 0 undefined references, 0 overfull hboxes).
 - `main.tex` — pure-ASCII LaTeX source (compiles cleanly with Tectonic, XeLaTeX, or pdfLaTeX).
 - `figures/` — colorblind-safe vector PDF figures (`fig1_findany_landscape.pdf`, `fig2_findall_110_heatmap.pdf`, `fig3_spectral_dimer_1024_512.pdf`) so `main.tex` compiles standalone from this archive.
 - `arb_110_cells/` — complete standalone 256-bit FLINT Arb certification package for all 110 open `k >= 2` cells:
-  - `verify_110_cells_arb.py` — zero-optimizer trusted-base verifier (requires ONLY Python 3 + `python-flint`; certifies all 110 cells in ~1.7 seconds).
+  - `verify_110_cells_arb.py` — zero-optimizer trusted-base verifier (requires ONLY Python 3 + `python-flint`; divides all 45 low-density Sturm-checked floors by `1 + 10^-12` so all 110 primal floors are strictly Arb-only, evaluates all roundings and threshold counts purely in 256-bit Arb, and asserts every count in ~1.6 seconds).
+  - `check_c44_finite_N.py` — zero-dependency stdlib script reproducing the exact finite-$N$ dominant block norms of unscaled $c_{44}$ (`1.0656` at $N=10$ down to `1.0280` at $N=18$, remaining `> 1` through $N=50$) directly from the $S_B \times S_{B^c}$ ladder matrices of Appendix B.3.
   - `arb_110_witnesses.json` — complete per-cell witnesses (10 one-slot, 45 balanced intervals `[L, R]`, 55 multi-block primal vectors `c` + active nonnegative LP dual cuts).
   - `google_grid_relcost.json` — all 110 exact rational `gridRelCost` fractions from `formal-quantum-computation`.
   - `low_density_45_intervals.json` — the 45 balanced intervals `[L, R]`.
@@ -22,9 +23,10 @@
 ```bash
 pip install python-flint
 python arb_110_cells/verify_110_cells_arb.py
+python arb_110_cells/check_c44_finite_N.py
 ```
 
-Expected runtime: ~2 seconds (`ALL 110/110 CELLS INDEPENDENTLY VERIFIED IN 256-BIT FLINT ARB!`).
+Expected runtime: ~2 seconds (`ALL 110/110 CELLS INDEPENDENTLY VERIFIED AND ASSERTED IN PURE 256-BIT FLINT ARB!`).
 
 ## Lean 4 Verification Pins
 

@@ -5,24 +5,27 @@ Dependencies: ONLY Python 3 standard library + `python-flint` (ZERO SciPy/NumPy/
 Reads:
   - `arb_110_witnesses.json` (10 one-slot + 45 balanced-interval + 55 multi-block Sturm/LP witnesses)
   - `google_grid_relcost.json` (110 exact rational gridRelCost fractions from formal-quantum-computation)
-Verifies EVERY single cell's primal lower bound and dual upper bound rigorously in 256-bit Arb,
-checks every aggregate table count (80/110, 62 >1%, 43 >5%, 20 strict allD separations,
-33->64, 6->12, 34->65, 7->13, worst ratios 64.83%->71.52% and 67.64%->71.70%),
-and writes `arb_110_verified_report.json`.
+
+Upgrades:
+  - For all 45 low-density cells, divides the certified primal objective by the verified Sturm
+    norm upper bound `M = 1 + 10^-12` (`M.upper()`), making every low-density lower bound
+    strictly Arb-only (independent of any paper proof of Theorem 10(2)).
+  - Performs ALL outward-safe 6-decimal rounding and ALL aggregate threshold comparisons
+    (`> 1%`, `> 5%`, `>= 90%`, `>= 95%`, and strict `allD` separations) purely via 256-bit Arb
+    inequalities (zero binary64 float conversions on certified counts or display endpoints).
+  - Asserts every aggregate count reported in the manuscript.
 """
 from __future__ import annotations
 
 import json
 import sys
 import time
-from decimal import Decimal, ROUND_CEILING, ROUND_FLOOR, getcontext
 from pathlib import Path
 
 import flint
 
 flint.ctx.threads = 1
 flint.ctx.prec = 256
-getcontext().prec = 60
 
 HERE = Path(__file__).resolve().parent
 arb = flint.arb
@@ -36,18 +39,44 @@ V10_ABS_UB = {
     (2, 4): "0.98050057078697317945",
     (4, 4): "0.51456322814035277547",
 }
-TD_12_ABS_LB = (arb(89551161266180340721693139521) / arb(87960930222080000000000000000))
+TD_12_ABS_LB = arb(89551161266180340721693139521) / arb(87960930222080000000000000000)
 EXT_1024_512_UB = arb(26768771052) / arb(10**12)
 
 
 def arb_floor_6(x: flint.arb) -> str:
-    lo_dec = Decimal(x.lower().str(35, radius=False))
-    return str(lo_dec.quantize(Decimal("0.000001"), rounding=ROUND_FLOOR))
+    """Strictly certified outward-safe floor to 6 decimal places using pure Arb inequalities."""
+    lo = x.lower()
+    n = int(float((lo * arb(1000000)).lower()))
+    while arb(n + 1) / arb(1000000) <= lo:
+        n += 1
+    while not (arb(n) / arb(1000000) <= lo):
+        n -= 1
+    assert arb(n) / arb(1000000) <= lo, f"arb_floor_6 failed for {x}"
+    sign = "-" if n < 0 else ""
+    a = abs(n)
+    return f"{sign}{a // 1000000}.{a % 1000000:06d}"
 
 
 def arb_ceil_6(x: flint.arb) -> str:
-    hi_dec = Decimal(x.upper().str(35, radius=False))
-    return str(hi_dec.quantize(Decimal("0.000001"), rounding=ROUND_CEILING))
+    """Strictly certified outward-safe ceiling to 6 decimal places using pure Arb inequalities."""
+    hi = x.upper()
+    n = int(float((hi * arb(1000000)).upper()))
+    while arb(n - 1) / arb(1000000) >= hi:
+        n -= 1
+    while not (arb(n) / arb(1000000) >= hi):
+        n += 1
+    assert arb(n) / arb(1000000) >= hi, f"arb_ceil_6 failed for {x}"
+    sign = "-" if n < 0 else ""
+    a = abs(n)
+    return f"{sign}{a // 1000000}.{a % 1000000:06d}"
+
+
+def arb_gt(a: flint.arb, b: flint.arb) -> bool:
+    return bool(a > b)
+
+
+def arb_ge(a: flint.arb, b: flint.arb) -> bool:
+    return bool(a >= b)
 
 
 def verify_low_density(m: int, k: int, L: int, R: int) -> tuple[flint.arb, flint.arb]:
@@ -104,7 +133,9 @@ def verify_low_density(m: int, k: int, L: int, R: int) -> tuple[flint.arb, flint
         lhs = (y[i - 1] * w[i - 1] if i > 0 else arb(0)) + (y[i] * w[i + 1] if i < k else arb(0))
         assert (lhs - w[i]).contains(0), f"eigenvector residual failed at ({m},{k}) i={i}"
 
-    # Independent Sturm check across all shifted blocks b = 0..k-1 with M = 1 + 1e-12
+    # Independent Sturm check across ALL shifted blocks b = 0..k-1 with M = 1 + 10^-12.
+    # Dividing `primal` by `M_upper` makes every low-density lower bound strictly Arb-only
+    # (no dependence on the paper proof of Theorem 10(2)).
     sw = [(arb(t + 1) * arb(m - t)).sqrt() for t in range(k)]
     c = [y[r] / sw[r] for r in range(k)]
     M = arb(1) + arb(1) / arb(10**12)
@@ -114,11 +145,15 @@ def verify_low_density(m: int, k: int, L: int, R: int) -> tuple[flint.arb, flint
             yt = c[b + t] * sw[t]
             d = M - (yt * yt) / d
             assert d > 0, f"shifted Sturm failed at ({m},{k}) b={b} t={t}"
+    M_upper = arb(M.upper())
 
-    primal = sum((alpha[r] * y[r] for r in range(k)), arb(0))
+    primal_raw = sum((alpha[r] * y[r] for r in range(k)), arb(0))
     dual = sum(u, arb(0))
-    assert (dual - primal).contains(0), f"duality gap does not contain 0 at ({m},{k})"
-    return primal / scale_r, dual / scale_r
+    assert (dual - primal_raw).contains(0), f"duality gap does not contain 0 at ({m},{k})"
+    r_primal = (primal_raw / M_upper) / scale_r
+    r_dual = dual / scale_r
+    assert r_primal <= r_dual, f"primal > dual at ({m},{k})"
+    return r_primal, r_dual
 
 
 def verify_multiblock(m: int, k: int, wdata: dict) -> tuple[flint.arb, flint.arb]:
@@ -144,7 +179,7 @@ def verify_multiblock(m: int, k: int, wdata: dict) -> tuple[flint.arb, flint.arb
             if not ok:
                 break
         if ok:
-            M_upper = M_cand.upper()
+            M_upper = arb(M_cand.upper())
             break
     assert M_upper is not None, f"Sturm primal failed at ({m},{k})"
 
@@ -187,14 +222,15 @@ def verify_multiblock(m: int, k: int, wdata: dict) -> tuple[flint.arb, flint.arb
     for r in range(k):
         assert s_arb[r] > 0, f"nonpositive dual slack at ({m},{k}) r={r}"
         ratio_r = w_arb[r] / s_arb[r]
-        if ratio_r.upper() > K_upper:
-            K_upper = ratio_r.upper()
+        ru = arb(ratio_r.upper())
+        if ru > K_upper:
+            K_upper = ru
     r_dual = (K_upper * rhs_arb) / scale_r
     assert r_primal.lower() <= r_dual.upper(), f"primal > dual at ({m},{k})"
     return r_primal, r_dual
 
 
-def main():
+def main() -> None:
     t0 = time.monotonic()
     google = json.loads((HERE / "google_grid_relcost.json").read_text(encoding="utf-8"))
     witnesses = json.loads((HERE / "arb_110_witnesses.json").read_text(encoding="utf-8"))
@@ -205,11 +241,16 @@ def main():
     ge90_b = ge90_a = ge95_b = ge95_a = 0
     ge90_td_b = ge90_td_a = ge95_td_b = ge95_td_a = 0
     g90_b = g90_a = g95_b = g95_a = 0
-    min_g_b = (10.0, None)
-    min_g_a = (10.0, None)
-    min_u_b = (10.0, None)
-    min_u_a = (10.0, None)
+    min_g_b = (arb(10), None)
+    min_g_a = (arb(10), None)
+    min_u_b = (arb(10), None)
+    min_u_a = (arb(10), None)
     verified_rows = []
+
+    thr_101 = arb(101) / arb(100)
+    thr_105 = arb(105) / arb(100)
+    thr_90 = arb(9) / arb(10)
+    thr_95 = arb(19) / arb(20)
 
     for m in grid:
         for k in grid:
@@ -236,9 +277,10 @@ def main():
             allD = (arb(1) / arb(2) + arb(1) / arb.pi()) / H
             if m == 1:
                 base_arb, base_win = arb(2) / arb.pi(), "B"
-            elif allD.lower() > allC.upper():
+            elif arb_gt(allD, allC):
                 base_arb, base_win = allD, "D"
             else:
+                assert arb_gt(allC, allD), f"ambiguous allC/allD at ({m},{k})"
                 base_arb, base_win = allC, "C"
 
             mode = wdata["mode"]
@@ -249,52 +291,51 @@ def main():
             elif mode == "balanced_interval":
                 L, R = wdata["interval"]
                 r_p, r_d = verify_low_density(m, k, L, R)
-                beats = bool(r_p.lower() > base_arb.upper())
+                beats = arb_gt(r_p, base_arb)
             else:
                 r_p, r_d = verify_multiblock(m, k, wdata)
-                beats = bool(r_p.lower() > base_arb.upper())
+                beats = arb_gt(r_p, base_arb)
 
             if beats:
                 cnt_beats += 1
-            gain_pct = float(((r_p / base_arb - arb(1)) * arb(100)).lower())
-            if beats and gain_pct > 1.0:
-                cnt_gt1 += 1
-            if beats and gain_pct > 5.0:
-                cnt_gt5 += 1
-            if m >= 2 and r_d.upper() < allD.lower():
+                if arb_gt(r_p, base_arb * thr_101):
+                    cnt_gt1 += 1
+                if arb_gt(r_p, base_arb * thr_105):
+                    cnt_gt5 += 1
+            if m >= 2 and arb_gt(allD, r_d):
                 cnt_allD_win += 1
 
-            comb_lo = max(float(base_arb.lower()), float(r_p.lower()))
-            base_lo = float(base_arb.lower())
-            ub_hi = float(ub_arb.upper())
-            g_hi = float(g_arb.upper())
+            comb_arb = r_p if beats else base_arb
+            rb_b = base_arb / ub_arb
+            rb_a = comb_arb / ub_arb
+            rg_b = base_arb / g_arb
+            rg_a = comb_arb / g_arb
 
-            rb_b, rb_a = base_lo / ub_hi, comb_lo / ub_hi
-            rg_b, rg_a = base_lo / g_hi, comb_lo / g_hi
-            if rb_b >= 0.90: ge90_b += 1
-            if rb_a >= 0.90: ge90_a += 1
-            if rb_b >= 0.95: ge95_b += 1
-            if rb_a >= 0.95: ge95_a += 1
-            if rg_b >= 0.90: g90_b += 1
-            if rg_a >= 0.90: g90_a += 1
-            if rg_b >= 0.95: g95_b += 1
-            if rg_a >= 0.95: g95_a += 1
+            if arb_ge(rb_b, thr_90): ge90_b += 1
+            if arb_ge(rb_a, thr_90): ge90_a += 1
+            if arb_ge(rb_b, thr_95): ge95_b += 1
+            if arb_ge(rb_a, thr_95): ge95_a += 1
+            if arb_ge(rg_b, thr_90): g90_b += 1
+            if arb_ge(rg_a, thr_90): g90_a += 1
+            if arb_ge(rg_b, thr_95): g95_b += 1
+            if arb_ge(rg_a, thr_95): g95_a += 1
 
             if (m, k) == (1, 2):
-                td_lo = float((TD_12_ABS_LB / scale_r).lower())
-                if td_lo / ub_hi >= 0.90: ge90_td_b += 1; ge90_td_a += 1
-                if td_lo / ub_hi >= 0.95: ge95_td_b += 1; ge95_td_a += 1
+                td_ratio = (TD_12_ABS_LB / scale_r) / ub_arb
+                if arb_ge(td_ratio, thr_90): ge90_td_b += 1; ge90_td_a += 1
+                if arb_ge(td_ratio, thr_95): ge95_td_b += 1; ge95_td_a += 1
             else:
-                if rb_b >= 0.90: ge90_td_b += 1
-                if rb_a >= 0.90: ge90_td_a += 1
-                if rb_b >= 0.95: ge95_td_b += 1
-                if rb_a >= 0.95: ge95_td_a += 1
+                if arb_ge(rb_b, thr_90): ge90_td_b += 1
+                if arb_ge(rb_a, thr_90): ge90_td_a += 1
+                if arb_ge(rb_b, thr_95): ge95_td_b += 1
+                if arb_ge(rb_a, thr_95): ge95_td_a += 1
 
-            if rg_b < min_g_b[0]: min_g_b = (rg_b, [m, k])
-            if rg_a < min_g_a[0]: min_g_a = (rg_a, [m, k])
-            if rb_b < min_u_b[0]: min_u_b = (rb_b, [m, k])
-            if rb_a < min_u_a[0]: min_u_a = (rb_a, [m, k])
+            if arb_gt(min_g_b[0], rg_b): min_g_b = (rg_b, [m, k])
+            if arb_gt(min_g_a[0], rg_a): min_g_a = (rg_a, [m, k])
+            if arb_gt(min_u_b[0], rb_b): min_u_b = (rb_b, [m, k])
+            if arb_gt(min_u_a[0], rb_a): min_u_a = (rb_a, [m, k])
 
+            gain_pct = float(((r_p / base_arb - arb(1)) * arb(100)).lower())
             gap_pct = max(0.0, float(((r_d / r_p - arb(1)) * arb(100)).upper()))
             verified_rows.append({
                 "m": m,
@@ -311,9 +352,25 @@ def main():
                 "r_hi_exact": r_d.upper().str(20, radius=False),
                 "gain_pct": round(gain_pct, 4),
                 "beats": beats,
-                "comb_over_ub_pct": round(rb_a * 100.0, 4),
+                "comb_over_ub_pct": round(float((rb_a * arb(100)).lower()), 4),
                 "gap_pct_upper": round(gap_pct, 5),
             })
+
+    # Explicit assertions enforcing every aggregate count reported in the manuscript
+    assert len(verified_rows) == 110, f"expected 110 cells, got {len(verified_rows)}"
+    assert cnt_beats == 80, f"expected 80 improvements, got {cnt_beats}"
+    assert cnt_gt1 == 62, f"expected 62 >1% improvements, got {cnt_gt1}"
+    assert cnt_gt5 == 43, f"expected 43 >5% improvements, got {cnt_gt5}"
+    assert cnt_allD_win == 20, f"expected 20 strict allD separations, got {cnt_allD_win}"
+    assert cnt_m1_tie == 10, f"expected 10 m=1 ties, got {cnt_m1_tie}"
+    assert (ge90_b, ge90_a) == (33, 64), f"ge90_best_ub mismatch: {(ge90_b, ge90_a)}"
+    assert (ge95_b, ge95_a) == (6, 12), f"ge95_best_ub mismatch: {(ge95_b, ge95_a)}"
+    assert (g90_b, g90_a) == (33, 64), f"ge90_pure_google mismatch: {(g90_b, g90_a)}"
+    assert (g95_b, g95_a) == (6, 12), f"ge95_pure_google mismatch: {(g95_b, g95_a)}"
+    assert (ge90_td_b, ge90_td_a) == (34, 65), f"ge90_with_td12 mismatch: {(ge90_td_b, ge90_td_a)}"
+    assert (ge95_td_b, ge95_td_a) == (7, 13), f"ge95_with_td12 mismatch: {(ge95_td_b, ge95_td_a)}"
+    assert min_g_b[1] == [4, 4] and min_g_a[1] == [2, 4]
+    assert min_u_b[1] == [4, 4] and min_u_a[1] == [2, 4]
 
     report = {
         "python_version": sys.version.split()[0],
@@ -331,15 +388,25 @@ def main():
         "ge95_pure_google": [g95_b, g95_a],
         "ge90_with_td12": [ge90_td_b, ge90_td_a],
         "ge95_with_td12": [ge95_td_b, ge95_td_a],
-        "min_ratio_google": [round(min_g_b[0] * 100, 2), min_g_b[1], round(min_g_a[0] * 100, 2), min_g_a[1]],
-        "min_ratio_best_ub": [round(min_u_b[0] * 100, 2), min_u_b[1], round(min_u_a[0] * 100, 2), min_u_a[1]],
+        "min_ratio_google": [
+            round(float((min_g_b[0] * arb(100)).lower()), 2),
+            min_g_b[1],
+            round(float((min_g_a[0] * arb(100)).lower()), 2),
+            min_g_a[1],
+        ],
+        "min_ratio_best_ub": [
+            round(float((min_u_b[0] * arb(100)).lower()), 2),
+            min_u_b[1],
+            round(float((min_u_a[0] * arb(100)).lower()), 2),
+            min_u_a[1],
+        ],
         "elapsed_sec": round(time.monotonic() - t0, 2),
         "rows": verified_rows,
     }
     out = HERE / "arb_110_verified_report.json"
     out.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
 
-    print("ALL 110/110 CELLS INDEPENDENTLY VERIFIED IN 256-BIT FLINT ARB!")
+    print("ALL 110/110 CELLS INDEPENDENTLY VERIFIED AND ASSERTED IN PURE 256-BIT FLINT ARB!")
     for k, v in report.items():
         if k != "rows":
             print(f"  {k}: {v}")
