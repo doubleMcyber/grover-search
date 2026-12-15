@@ -7,10 +7,11 @@ with strictly standard axioms `[Classical.choice, Quot.sound, propext]` (`0` unp
 
 ## Verification Scope & Summary
 
-1. **Marlon Moenius's pinned source trees (129 modules rebuilt from source, 11 export closures, 36 targets):**
+1. **Marlon Moenius's pinned source trees (130 modules rebuilt from source, 12 export closures, 61 targets):**
    - `doubleMcyber/theorem-s-lean@c31d3895b6db` (20 modules, 3 export groups, 10 targets): **PASS (5/5)**.
    - `doubleMcyber/quantum-specs@92742002279b` (`LowerBounds/Grover/*`, 55 modules, 5 export groups, 12 targets): **PASS (5/5)**.
    - `doubleMcyber/grover-search-joint@6542bb9` `lean/moenius_findall/` (54 modules rebuilt fresh from source, `BUNDLE.sha256` 136/136 & `SPEC_INPUTS.sha256` 56/56 verified, 0 static scan hits; 3 export groups, 14 flagship targets covering `FindAllParityFloor`, unconditional `(2, 2)`, and unconditional `(4, 4)`): **3 / 3 PASS (5/5)** — receipts & sanitized `.txt` logs in [`moenius_findall_6542bb9/`](moenius_findall_6542bb9/).
+   - `doubleMcyber/grover-search-joint@fbff3aa` `lean/moenius_supremum/` (`JohnsonSupremum.lean`, SHA `ab0ba6ea`, 25 targets covering Theorem 11(2) limiting supremum floor `relCost_floor_johnson_sup` and `PJ_pos`, with negative-control file `JohnsonSupremumControls.lean` rejected, exit 1): **PASS (5/5)** — receipts & sanitized `.txt` logs in [`moenius_supremum_fbff3aa/`](moenius_supremum_fbff3aa/) (commit `2c0903d0`).
 2. **Joint `Find-All` algebraic core (`../lean/JointFindAllCore.lean`, SHA `4adab766f879`, 15 targets):**
    - **PASS (5/5)**, `0` Lean linter warnings *(note: `lake build` emits 5 Lean 4.35 `module`-system import notices for its 5 direct `import Mathlib.*` lines; file kept untouched to match `lean/moenius_findall/BUNDLE.sha256`)*.
 3. **General unconditional finite-$N$ `Find-All` bridge (`../lean/findall_bridge/`, 4 LF-normalized modules, 39 targets, against `quantum-specs@9274200`):**
@@ -65,3 +66,4 @@ with strictly standard axioms `[Classical.choice, Quot.sound, propext]` (`0` unp
 | `grover-search-joint@6542bb9` (`lean/moenius_findall/`) | `Moenius_FindAllParity` | `FindAllParityFloor` (`hH_parallel_parity`, `fa_floor_core_parity`) | 264,124,361 | `21f7ba278b7d6f48d1fc52657c866a83de58165d54842df76414905346f77ee5` | 41,283 | 43,207 | `Classical.choice, Quot.sound, propext` |
 | `grover-search-joint@6542bb9` (`lean/moenius_findall/`) | `Moenius_TwoTwo_Unconditional` | `AsymptoticTwo` (`relCost_floor_of_normalized`, `solvesFindAll_two_two`, `johnson22_closed_form`, `johnson22_gt_allC`, `johnson22_lt_allD`) | 277,999,562 | `f5c0d53499eaa5e3575a2ef25bcee192c4163b9ffeb34e4b74f972baa321b7e3` | 42,195 | 44,127 | `Classical.choice, Quot.sound, propext` |
 | `grover-search-joint@6542bb9` (`lean/moenius_findall/`) | `Moenius_FourFour_Unconditional` | `QC22Four` (`remainingTask44`, `canonicalRepresentation44`, `solvesFindAll_four_four`, `solvesFindAll_four_four_of_canonical`, `johnson44_closed_form`, `johnson44_gt_allC`, `johnson44_gt_allD`) | 355,914,002 | `9b4e91cfbd7baa82e800041c6306ded8de98dc8df8464097edb59c0ae241ced5` | 47,871 | 49,861 | `Classical.choice, Quot.sound, propext` |
+| `grover-search-joint@fbff3aa` (`lean/moenius_supremum/`, `ab0ba6ea`) | `JohnsonSupremum` | `JohnsonSupremum` (25 theorems incl. `relCost_floor_johnson_sup`, `PJ_pos`) | 287,995,159 | `6c45ca8322842b1eeab3f4ff762b4d99e49ead03f5a378297ab3e361a3e4ba0b` | 42,001 | 43,925 | `Classical.choice, Quot.sound, propext` |

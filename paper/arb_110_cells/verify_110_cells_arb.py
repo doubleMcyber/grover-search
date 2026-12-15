@@ -10,9 +10,10 @@ Upgrades:
   - For all 45 low-density cells, divides the certified primal objective by the verified Sturm
     norm upper bound `M = 1 + 10^-12` (`M.upper()`), making every low-density lower bound
     strictly Arb-only (independent of any paper proof of Theorem 10(2)).
-  - Performs ALL outward-safe 6-decimal rounding and ALL aggregate threshold comparisons
-    (`> 1%`, `> 5%`, `>= 90%`, `>= 95%`, and strict `allD` separations) purely via 256-bit Arb
-    inequalities (zero binary64 float conversions on certified counts or display endpoints).
+  - Performs ALL outward-safe 6-decimal roundings (Arb-certified refinement from float initial
+    guesses) and ALL aggregate threshold comparisons (`> 1%`, `> 5%`, `>= 90%`, `>= 95%`, and
+    strict `allD` separations) purely via decided 256-bit Arb inequalities (display summary
+    percentages in the JSON report are formatted via float after Arb certification).
   - Asserts every aggregate count reported in the manuscript.
 """
 from __future__ import annotations
@@ -72,11 +73,19 @@ def arb_ceil_6(x: flint.arb) -> str:
 
 
 def arb_gt(a: flint.arb, b: flint.arb) -> bool:
-    return bool(a > b)
+    """Decided strict Arb comparison: raises if intervals overlap ambiguously."""
+    gt = bool(a > b)
+    le = bool(a <= b)
+    assert gt or le, f"undecided Arb > comparison: {a} vs {b}"
+    return gt
 
 
 def arb_ge(a: flint.arb, b: flint.arb) -> bool:
-    return bool(a >= b)
+    """Decided non-strict Arb comparison: raises if intervals overlap ambiguously."""
+    ge = bool(a >= b)
+    lt = bool(a < b)
+    assert ge or lt, f"undecided Arb >= comparison: {a} vs {b}"
+    return ge
 
 
 def verify_low_density(m: int, k: int, L: int, R: int) -> tuple[flint.arb, flint.arb]:
@@ -404,7 +413,7 @@ def main() -> None:
         "rows": verified_rows,
     }
     out = HERE / "arb_110_verified_report.json"
-    out.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    out.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8", newline="\n")
 
     print("ALL 110/110 CELLS INDEPENDENTLY VERIFIED AND ASSERTED IN PURE 256-BIT FLINT ARB!")
     for k, v in report.items():

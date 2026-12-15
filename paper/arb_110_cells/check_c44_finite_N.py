@@ -4,9 +4,10 @@
 Computes max_{|B| <= 4} ||M_B^(N)(c44)||_op for the rational (4,4) witness
   c44 = (4083, 1953, 1511, 3736) / 10000
 whose limiting shifted tridiagonal block norms satisfy max_b ||T_4^(0,b)(c44)|| <= 0.99957 < 1,
-using the exact S_B x S_{B^c} tridiagonal ladder decomposition of Appendix B.3 (Proposition 12).
-Verifies the remark in Section 8.3 that the unscaled finite-N norm exceeds 1.02 for all N <= 18
-(1.0656 at N = 10 down to 1.0280 at N = 18 and 1.0226 at N = 20, remaining > 1 through N = 50).
+using floating-point Jacobi eigendecompositions of the exact S_B x S_{B^c} tridiagonal ladder
+matrices of Appendix B.3 (Proposition 12). Verifies the remark in Section 8.3 that the unscaled
+finite-N norm exceeds 1.02 for every even N from 10 to 18 (1.0656 at N = 10 down to 1.0280 at
+N = 18) and is still above 1 at N = 20, 30, and 50 (1.0226, 1.0085, 1.0009).
 """
 from __future__ import annotations
 
@@ -92,13 +93,15 @@ def max_finite_N_norm(N: int, m: int = 4, k: int = 4, c: tuple[float, ...] = C44
 
 
 def main() -> None:
-    print("Exact finite-N dominant block norms for unscaled c44 = (4083, 1953, 1511, 3736)/10000:")
+    print("Finite-N dominant block norms (Jacobi eigendecomposition) for unscaled c44 = (4083, 1953, 1511, 3736)/10000:")
     for N in [10, 12, 14, 16, 18, 20, 30, 50, 100, 500, 2000]:
         nrm, lbl = max_finite_N_norm(N)
         print(f"  N = {N:4d}: max_|B|<=4 ||M_B^(N)(c44)||_op = {nrm:.6f}  (attained at (s,a,b)={lbl})")
         if N <= 18:
             assert nrm > 1.02, f"Expected norm > 1.02 at N={N}, got {nrm}"
-    print("PASS: unscaled c44 finite-N operator norm strictly exceeds 1.02 for every even N in [10, 18].")
+        elif N in (20, 30, 50):
+            assert nrm > 1.0, f"Expected norm > 1.0 at N={N}, got {nrm}"
+    print("PASS: unscaled c44 finite-N norm > 1.02 for every even N in [10, 18], and > 1 at N = 20, 30, 50.")
 
 
 if __name__ == "__main__":

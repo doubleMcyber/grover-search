@@ -39,6 +39,9 @@ Results (`evidence/`):
 - `leanchecker`: exit 0.
 - Controls: both deliberately wrong declarations are rejected (exit 1).
 
-Only `lean` and `leanchecker` have been run, so the paper labels Theorem 11(2)
-"Lean verified (2 paths)". The three further checkers (`con-leche`, `con-ron`, `nanoda_bin`)
-have not been run yet.
+All five independent checking paths (`lean 4.35.0`, `leanchecker 4.35.0`, `con-leche --verified`,
+`con-ron --verified`, and `nanoda_bin`) have now been run on `JohnsonSupremum.lean` (25 targets,
+export SHA-256 `6c45ca83...`, `42,001` records / `43,925` constants, standard axioms only, controls
+rejected); the full summary JSON and sanitized checker logs are archived in
+`sources/kadlec/verification/moenius_supremum_fbff3aa/` (commit `2c0903d0`), so the paper labels
+Theorem 11(2) `"Lean 5-checker verified"`.
