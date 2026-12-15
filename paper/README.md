@@ -1,7 +1,5 @@
 # Adaptive Parallel Quantum Search: Sharp Find-Any Optimality and Unconditional Find-All Lower Bounds
 
-> **PRE-RELEASE NOTICE:** This local staging bundle is prepared for co-author review and explicit sign-off by **Marlon Moenius** (first and corresponding author) before any public Zenodo DOI is minted.
-
 ## Contents
 
 - `main.pdf` — 34-page compiled v4 manuscript (incorporating Marlon Moenius's Theorem 11 & Proposition 12, five-checker verification of `JohnsonSupremum.lean`, and all post-audit refinements) with 3 vector figures in standard LaTeX formatting (0 LaTeX/hyperref/package warnings, 0 undefined references, 0 overfull hboxes).
@@ -15,8 +13,8 @@
   - `low_density_45_intervals.json` — the 45 balanced intervals `[L, R]`.
   - `generate_110_witnesses_arb.py` — full witness generator (SciPy/NumPy/HiGHS, outside trusted base).
   - `arb_110_verified_report.json` — verifier output confirming 110/110 cells pass, `80/110` improvements, `62 > 1%`, `43 > 5%`, `20` strict `allD` separations, `33 -> 64` (>=90%) and `6 -> 12` (>=95%) under both best-UB and pure-Google baselines.
-- `.zenodo.json` — draft Zenodo deposit metadata.
-- `SHA256SUMS.txt` — cryptographic SHA-256 manifest of every file in this staging bundle.
+- `.zenodo.json` — Zenodo deposit metadata.
+- `SHA256SUMS.txt` — cryptographic SHA-256 manifest of every file in this paper bundle.
 
 ## Quick Verification
 
@@ -30,4 +28,4 @@ Expected runtime: ~2 seconds (`ALL 110/110 CELLS INDEPENDENTLY VERIFIED AND ASSE
 
 ## Lean 4 Verification Pins
 
-All Lean 4.35.0 sources and five-checker verification receipts (`lean`, `leanchecker`, `con-leche --verified`, `con-ron --verified`, `nanoda_bin`) are pinned in `doubleMcyber/grover-search-joint`, with `lean/moenius_findall/` at `6542bb9f01f94ba843f1fa1f7336187af6b6fe49` (receipts in `5f44095251e67a0a8cab0a8fd8cbaa429c827ca3`), `lean/moenius_supremum/` (`JohnsonSupremum.lean`, 25 targets) at `fbff3aa1a9468f1e865cc3f5b3b28eed37a7df4e` (receipts in `2c0903d02e2771cc9d50d60e829ce3c93498a2f6`), and `sources/kadlec/lean/findall_bridge/` finalized at `b9c852e960d8138044a6e99edc90564cd3f9e2ae`.
+All Lean 4.35.0 sources and five-checker verification receipts (`lean`, `leanchecker`, `con-leche --verified`, `con-ron --verified`, `nanoda_bin`) are archived in the companion repository source snapshot alongside this paper bundle (and pinned in `doubleMcyber/grover-search-joint`), with `lean/moenius_findall/` at `6542bb9f01f94ba843f1fa1f7336187af6b6fe49` (receipts in `5f44095251e67a0a8cab0a8fd8cbaa429c827ca3`), `lean/moenius_supremum/` (`JohnsonSupremum.lean`, 25 targets) at `fbff3aa1a9468f1e865cc3f5b3b28eed37a7df4e` (receipts in `2c0903d02e2771cc9d50d60e829ce3c93498a2f6`), and `sources/kadlec/lean/findall_bridge/` finalized at `b9c852e960d8138044a6e99edc90564cd3f9e2ae`.
