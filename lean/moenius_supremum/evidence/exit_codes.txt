@@ -1,0 +1,4 @@
+compile 0
+axiom audit 0
+leanchecker 0
+controls 1 (expected nonzero: both controls must be rejected)

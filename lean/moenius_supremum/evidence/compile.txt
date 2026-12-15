@@ -1,0 +1,24 @@
+JohnsonSupremum.lean:106:19: warning: This simp argument is unused:
+  ht'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [e01, h2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JohnsonSupremum.lean:113:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+JohnsonSupremum.lean:119:13: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JohnsonSupremum.lean:119:13: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JohnsonSupremum.lean:269:20: warning: This simp argument is unused:
+  h1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [cOne]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

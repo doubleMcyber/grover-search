@@ -1,0 +1,15 @@
+JohnsonSupremumControls.lean:22:2: error: Type mismatch
+  LE.le.trans (div_le_div_of_nonneg_right (PJ_le_PJdom hm) (LT.lt.le (norml_pos hm hk)))
+    (relCost_floor_johnson_sup_dom F hF m k hm hk hcell)
+has type
+  PJ m k / norml m k ≤ ↑(F.relCost m k)
+but is expected to have type
+  PJ m k / norml m k + 1 ≤ ↑(F.relCost m k)
+JohnsonSupremumControls.lean:29:45: error: Application type mismatch: The argument
+  obj_zero k
+has type
+  (obj k fun x => 0) = 0
+but is expected to have type
+  (obj k fun r => |c r|) = 0
+in the application
+  le_of_eq (obj_zero k)
