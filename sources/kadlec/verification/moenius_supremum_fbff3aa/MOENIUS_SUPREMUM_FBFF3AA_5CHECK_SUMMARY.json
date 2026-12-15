@@ -1,0 +1,77 @@
+{
+  "suite": "MoeniusJohnsonSupremum",
+  "source_commit": "fbff3aa",
+  "module": "JohnsonSupremum",
+  "source_path": "lean/moenius_supremum/JohnsonSupremum.lean",
+  "source_sha256_lf": "ab0ba6eab8ffd323b3bc8618fcd6fac7404e1deb1d236ea8e02a849da0db1466",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "targets": [
+    "JohnsonSupremum.tridiagQuad_gauge",
+    "JohnsonSupremum.domFeasible_abs_of_all",
+    "JohnsonSupremum.obj_le_obj_abs",
+    "JohnsonSupremum.quad_e01",
+    "JohnsonSupremum.sqNorm_e01",
+    "JohnsonSupremum.dom_coeff_le_one",
+    "JohnsonSupremum.obj_le_bound_of_dom",
+    "JohnsonSupremum.valDom_bdd",
+    "JohnsonSupremum.valAll_bdd",
+    "JohnsonSupremum.obj_zero",
+    "JohnsonSupremum.zero_allFeasible",
+    "JohnsonSupremum.zero_domFeasible",
+    "JohnsonSupremum.valAll_nonempty",
+    "JohnsonSupremum.valDom_nonempty",
+    "JohnsonSupremum.le_PJ",
+    "JohnsonSupremum.le_PJdom",
+    "JohnsonSupremum.PJ_le_PJdom",
+    "JohnsonSupremum.norml_pos",
+    "JohnsonSupremum.relCost_floor_dom",
+    "JohnsonSupremum.relCost_floor_allBlock",
+    "JohnsonSupremum.relCost_floor_johnson_sup_dom",
+    "JohnsonSupremum.relCost_floor_johnson_sup",
+    "JohnsonSupremum.cOne_allFeasible",
+    "JohnsonSupremum.PJ_pos",
+    "JohnsonSupremum.not_PJ_nonpos"
+  ],
+  "target_count": 25,
+  "all_five_passed": true,
+  "controls_rejected": {
+    "exit": 1,
+    "sec": 12.743
+  },
+  "lean": {
+    "exit": 0,
+    "sec": 196.951
+  },
+  "leanchecker": {
+    "exit": 0,
+    "sec": 21.082
+  },
+  "export": {
+    "exit": 0,
+    "sec": 14.783,
+    "bytes": 287995159,
+    "sha256": "6c45ca8322842b1eeab3f4ff762b4d99e49ead03f5a378297ab3e361a3e4ba0b"
+  },
+  "con_leche_verified": {
+    "exit": 0,
+    "sec": 26.645,
+    "accepted": 42001
+  },
+  "con_ron_verified": {
+    "exit": 0,
+    "sec": 14.586,
+    "accepted": 42001
+  },
+  "nanoda_bin": {
+    "exit": 0,
+    "sec": 17.116,
+    "checked": 43925,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "unpermitted": []
+  },
+  "utc_completed": "2026-12-15T19:19:43.416366+00:00"
+}

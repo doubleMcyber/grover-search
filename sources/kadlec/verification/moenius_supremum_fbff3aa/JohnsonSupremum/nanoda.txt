@@ -1,0 +1,135 @@
+theorem JohnsonSupremum.tridiagQuad_gauge (c w : Nat → Real) (d L : Nat)
+  (x : Fin (HAdd.hAdd L (OfNat.ofNat 1)) → Real) :
+  Eq
+    (JointFindAllCore.tridiagQuad L (fun (t : Nat) => HMul.hMul (c (HAdd.hAdd d t)) (w t))
+      (JointFindAllCore.gaugeVec c d L x))
+    (JointFindAllCore.tridiagQuad L (fun (t : Nat) => HMul.hMul (abs (c (HAdd.hAdd d t))) (w t)) x) :=
+  _
+
+theorem JohnsonSupremum.domFeasible_abs_of_all :
+  forall {m k : Nat} {c : Nat → Real},
+  LE.le (OfNat.ofNat 1) m → JohnsonSupremum.AllFeasible m k c → JohnsonSupremum.DomFeasible m k
+    (fun (r : Nat) => abs (c r)) :=
+  _
+
+theorem JohnsonSupremum.obj_le_obj_abs (k : Nat) (c : Nat → Real) :
+  LE.le (JohnsonSupremum.obj k c) (JohnsonSupremum.obj k (fun (r : Nat) => abs (c r))) :=
+  _
+
+theorem JohnsonSupremum.quad_e01 (L : Nat) (hL : LE.le (OfNat.ofNat 1) L) (y : Nat → Real) :
+  Eq (JointFindAllCore.tridiagQuad L y (JohnsonSupremum.e01 L)) (HMul.hMul (OfNat.ofNat 2) (y (OfNat.ofNat 0))) :=
+  _
+
+theorem JohnsonSupremum.sqNorm_e01 (L : Nat) (hL : LE.le (OfNat.ofNat 1) L) :
+  Eq (JointFindAllCore.sqNorm (JohnsonSupremum.e01 L)) (OfNat.ofNat 2) :=
+  _
+
+theorem JohnsonSupremum.dom_coeff_le_one :
+  forall {m k : Nat} {c : Nat → Real},
+  LE.le (OfNat.ofNat 1) m → JohnsonSupremum.DomFeasible m k c → (forall {r : Nat},
+  LT.lt r k → LE.le (c r) (OfNat.ofNat 1)) :=
+  _
+
+theorem JohnsonSupremum.obj_le_bound_of_dom :
+  forall {m k : Nat} {c : Nat → Real},
+  LE.le (OfNat.ofNat 1) m → JohnsonSupremum.DomFeasible m k c → LE.le (JohnsonSupremum.obj k c)
+    (JohnsonSupremum.bound k) :=
+  _
+
+theorem JohnsonSupremum.valDom_bdd :
+  forall {m k : Nat}, LE.le (OfNat.ofNat 1) m → BddAbove (JohnsonSupremum.valDom m k) :=
+  _
+
+theorem JohnsonSupremum.valAll_bdd :
+  forall {m k : Nat}, LE.le (OfNat.ofNat 1) m → BddAbove (JohnsonSupremum.valAll m k) :=
+  _
+
+theorem JohnsonSupremum.obj_zero (k : Nat) :
+  Eq (JohnsonSupremum.obj k (fun (x._@.JohnsonSupremum.702817235._hygCtx._hyg.14 : Nat) => OfNat.ofNat 0))
+    (OfNat.ofNat 0) :=
+  _
+
+theorem JohnsonSupremum.zero_allFeasible (m k : Nat) :
+  JohnsonSupremum.AllFeasible m k (fun (x._@.JohnsonSupremum.702817235._hygCtx._hyg.14 : Nat) => OfNat.ofNat 0) :=
+  _
+
+theorem JohnsonSupremum.zero_domFeasible (m k : Nat) :
+  JohnsonSupremum.DomFeasible m k (fun (x._@.JohnsonSupremum.702817235._hygCtx._hyg.14 : Nat) => OfNat.ofNat 0) :=
+  _
+
+theorem JohnsonSupremum.valAll_nonempty (m k : Nat) : Set.Nonempty (JohnsonSupremum.valAll m k) := _
+
+theorem JohnsonSupremum.valDom_nonempty (m k : Nat) : Set.Nonempty (JohnsonSupremum.valDom m k) := _
+
+theorem JohnsonSupremum.le_PJ :
+  forall {m k : Nat},
+  LE.le (OfNat.ofNat 1) m → (forall {c : Nat → Real},
+  JohnsonSupremum.AllFeasible m k c → LE.le (JohnsonSupremum.obj k c) (JohnsonSupremum.PJ m k)) :=
+  _
+
+theorem JohnsonSupremum.le_PJdom :
+  forall {m k : Nat},
+  LE.le (OfNat.ofNat 1) m → (forall {c : Nat → Real},
+  JohnsonSupremum.DomFeasible m k c → LE.le (JohnsonSupremum.obj k c) (JohnsonSupremum.PJdom m k)) :=
+  _
+
+theorem JohnsonSupremum.PJ_le_PJdom :
+  forall {m k : Nat}, LE.le (OfNat.ofNat 1) m → LE.le (JohnsonSupremum.PJ m k) (JohnsonSupremum.PJdom m k) :=
+  _
+
+theorem JohnsonSupremum.norml_pos :
+  forall {m k : Nat},
+  LE.le (OfNat.ofNat 1) m → LE.le (OfNat.ofNat 1) k → LT.lt (OfNat.ofNat 0) (JohnsonSupremum.norml m k) :=
+  _
+
+theorem JohnsonSupremum.relCost_floor_dom (F : GroverParallel.FindAllFiller) (hF : GroverParallel.SolvesFindAll F)
+  (m k : Nat) (hm : LE.le (OfNat.ofNat 1) m) (hk : LE.le (OfNat.ofNat 1) k)
+  (hcell : Eq (GroverParallel.FindAllFiller.cells F m k) Bool.true) (c : Nat → Real)
+  (hc : JohnsonSupremum.DomFeasible m k c) :
+  LE.le (HDiv.hDiv (JohnsonSupremum.obj k c) (JohnsonSupremum.norml m k))
+    (NNRat.cast (GroverParallel.FindAllFiller.relCost F m k)) :=
+  _
+
+theorem JohnsonSupremum.relCost_floor_allBlock (F : GroverParallel.FindAllFiller) (hF : GroverParallel.SolvesFindAll F)
+  (m k : Nat) (hm : LE.le (OfNat.ofNat 1) m) (hk : LE.le (OfNat.ofNat 1) k)
+  (hcell : Eq (GroverParallel.FindAllFiller.cells F m k) Bool.true) (c : Nat → Real)
+  (hc : JohnsonSupremum.AllFeasible m k c) :
+  LE.le (HDiv.hDiv (JohnsonSupremum.obj k c) (JohnsonSupremum.norml m k))
+    (NNRat.cast (GroverParallel.FindAllFiller.relCost F m k)) :=
+  _
+
+theorem JohnsonSupremum.relCost_floor_johnson_sup_dom (F : GroverParallel.FindAllFiller)
+  (hF : GroverParallel.SolvesFindAll F) (m k : Nat) (hm : LE.le (OfNat.ofNat 1) m) (hk : LE.le (OfNat.ofNat 1) k)
+  (hcell : Eq (GroverParallel.FindAllFiller.cells F m k) Bool.true) :
+  LE.le (HDiv.hDiv (JohnsonSupremum.PJdom m k) (JohnsonSupremum.norml m k))
+    (NNRat.cast (GroverParallel.FindAllFiller.relCost F m k)) :=
+  _
+
+theorem JohnsonSupremum.relCost_floor_johnson_sup (F : GroverParallel.FindAllFiller)
+  (hF : GroverParallel.SolvesFindAll F) (m k : Nat) (hm : LE.le (OfNat.ofNat 1) m) (hk : LE.le (OfNat.ofNat 1) k)
+  (hcell : Eq (GroverParallel.FindAllFiller.cells F m k) Bool.true) :
+  LE.le (HDiv.hDiv (JohnsonSupremum.PJ m k) (JohnsonSupremum.norml m k))
+    (NNRat.cast (GroverParallel.FindAllFiller.relCost F m k)) :=
+  _
+
+theorem JohnsonSupremum.cOne_allFeasible (m k : Nat) (hm : LE.le (OfNat.ofNat 1) m) :
+  JohnsonSupremum.AllFeasible m k (JohnsonSupremum.cOne m) :=
+  _
+
+theorem JohnsonSupremum.PJ_pos :
+  forall {m k : Nat},
+  LE.le (OfNat.ofNat 1) m → LE.le (OfNat.ofNat 1) k → LT.lt (OfNat.ofNat 0) (JohnsonSupremum.PJ m k) :=
+  _
+
+theorem JohnsonSupremum.not_PJ_nonpos :
+  forall {m k : Nat},
+  LE.le (OfNat.ofNat 1) m → LE.le (OfNat.ofNat 1) k → Not (LE.le (JohnsonSupremum.PJ m k) (OfNat.ofNat 0)) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 43925 declarations with no errors
