@@ -1,9 +1,3 @@
-# Multi-kernel verification
+# Multi-Kernel Verification Receipts
 
-Robert offered to re-check Moenius's Lean exports with LeanXRay (five checkers, three kernel lineages).
-
-To do:
-1. Agree which theorems to export (proposal: the find-any lower bound in theorem-s-lean and the find-all floors in
-   quantum-specs at the commits in ../lean/README.md).
-2. Produce the exports at those pinned commits and record their sha256 here.
-3. Store each checker's receipt in this folder, named `<repo>-<commit>-<checker>.txt`.
+All completed five-checker verification receipts (`lean 4.35.0`, `leanchecker 4.35.0`, `con-leche --verified`, `con-ron --verified`, `nanoda_bin`), full 64-character source and `.ndjson` export SHA-256 digests, and sanitized checker logs are archived in [`sources/kadlec/verification/`](../sources/kadlec/verification/README.md).

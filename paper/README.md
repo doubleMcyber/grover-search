@@ -2,7 +2,7 @@
 
 ## Contents
 
-- `main.pdf` — 34-page compiled v4 manuscript (incorporating Marlon Moenius's Theorem 11 & Proposition 12, five-checker verification of `JohnsonSupremum.lean`, and all post-audit refinements) with 3 vector figures in standard LaTeX formatting (0 LaTeX/hyperref/package warnings, 0 undefined references, 0 overfull hboxes).
+- `main.pdf` — 36-page compiled v4 manuscript (incorporating Marlon Moenius's Theorem 11 & Proposition 12, five-checker verification of `JohnsonSupremum.lean`, concurrent LAIF attribution, and all post-audit refinements) with 3 vector figures in standard LaTeX formatting (0 LaTeX/hyperref/package warnings, 0 undefined references, 0 overfull hboxes).
 - `main.tex` — pure-ASCII LaTeX source (compiles cleanly with Tectonic, XeLaTeX, or pdfLaTeX).
 - `figures/` — colorblind-safe vector PDF figures (`fig1_findany_landscape.pdf`, `fig2_findall_110_heatmap.pdf`, `fig3_spectral_dimer_1024_512.pdf`) so `main.tex` compiles standalone from this archive.
 - `arb_110_cells/` — complete standalone 256-bit FLINT Arb certification package for all 110 open `k >= 2` cells:

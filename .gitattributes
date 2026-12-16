@@ -1,8 +1,25 @@
-# Enforce LF line endings for paper release text files so paper/SHA256SUMS.txt
-# matches Git blobs byte-for-byte across Windows and Unix checkouts.
+# Enforce LF line endings across all text, manifest, Lean, and Python files so
+# paper/SHA256SUMS.txt, lean/moenius_findall/BUNDLE.sha256, SPEC_INPUTS.sha256,
+# and pinned Lean source digests match Git blobs byte-for-byte on Windows and Unix.
+README.md text eol=lf
+verification/**/*.md text eol=lf
 paper/**/*.tex text eol=lf
 paper/**/*.md text eol=lf
 paper/**/*.txt text eol=lf
 paper/**/*.json text eol=lf
 paper/**/*.py text eol=lf
 paper/**/*.pdf binary
+lean/**/*.lean text eol=lf
+lean/**/*.sha256 text eol=lf
+lean/**/*.sh text eol=lf
+lean/**/*.json text eol=lf
+lean/**/*.md text eol=lf
+lean/**/*.txt text eol=lf
+lean/**/*.toml text eol=lf
+sources/**/*.lean text eol=lf
+sources/**/*.json text eol=lf
+sources/**/*.txt text eol=lf
+sources/**/*.md text eol=lf
+sources/**/*.py text eol=lf
+sources/**/*.tex text eol=lf
+sources/**/*.pdf binary
